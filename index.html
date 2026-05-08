@@ -1,1734 +1,836 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rajdhani Tuition Media | #1 Tuition Media in Dhaka, Bangladesh</title>
-    <meta name="description" content="Bangladesh's most trusted tuition media. Find verified home tutors in Dhaka for all classes. Register as a tutor or post a tuition demand — free and fast.">
-    <meta property="og:title" content="Rajdhani Tuition Media | #1 Tuition Media in Dhaka">
-    <meta property="og:description" content="Find verified home tutors in Dhaka for all classes. 1000+ tutors, 500+ active posts.">
-    <meta property="og:type" content="website">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajdhani Tuition Media | #1 Tuition Platform in Dhaka</title>
+<meta name="description" content="Bangladesh's most trusted tuition media. Find verified home tutors in Dhaka for all classes.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --red:#C62828;--red-d:#8B0000;--red-l:#FF5252;
+  --amber:#FF6F00;--amber-l:#FFB300;
+  --bg:#0A0A0B;--bg2:#111113;--bg3:#18181C;
+  --card:#1C1C20;--card2:#222228;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#F0EDE8;--text2:#9A9490;--text3:#5A5652;
+  --success:#00C896;--radius:16px;
+  --glow:rgba(198,40,40,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+/* ── CUSTOM CURSOR ── */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red-l);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(198,40,40,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:screen;}
 
-    <style>
-        :root {
-            --primary: #C62828;
-            --primary-dark: #B71C1C;
-            --primary-light: #EF5350;
-            --accent: #FF8A65;
-            --accent-dark: #e67e22;
-            --accent-light: #fbb84a;
-            --bg: #FFF5F0;
-            --white: #ffffff;
-            --text: #2D2D2D;
-            --muted: #6B6B6B;
-            --border: #FFEBEE;
-            --success: #10b981;
-            --radius: 20px;
-        }
+/* ── NOISE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+/* ── TICKER ── */
+.ticker{background:var(--red-d);padding:7px 0;overflow:hidden;position:fixed;top:0;width:100%;z-index:1100;border-bottom:1px solid rgba(255,82,82,0.2);}
+.ticker-inner{display:flex;gap:4rem;animation:ticker 50s linear infinite;white-space:nowrap;}
+.ticker-inner span{font-size:0.72rem;color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.3px;}
+.ticker-inner span i{color:var(--amber-l);margin-right:6px;font-size:0.5rem;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        body {
-            font-family: 'Lexend', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
+/* ── NAVBAR ── */
+.nav{position:fixed;top:31px;width:100%;z-index:1000;transition:all 0.4s;}
+.nav-inner{max-width:1320px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav.scrolled .nav-inner{background:rgba(10,10,11,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.75rem 2rem;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--amber));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:1rem;position:relative;overflow:hidden;}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:-0.3px;}
+.logo-name em{color:var(--red-l);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:0.25rem;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);}
+.nav-post{background:var(--red)!important;color:#fff!important;padding:9px 20px!important;border-radius:50px!important;font-weight:600!important;transition:all 0.2s!important;}
+.nav-post:hover{background:var(--red-d)!important;transform:translateY(-1px);box-shadow:0 4px 20px var(--glow)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s;}
 
-        /* ─── TICKER ─── */
-        .ticker-wrap {
-            background: var(--primary);
-            padding: 7px 0;
-            overflow: hidden;
-            position: fixed;
-            top: 0; width: 100%;
-            z-index: 1100;
-        }
-        .ticker-track {
-            display: flex;
-            gap: 3.5rem;
-            animation: tick 40s linear infinite;
-            white-space: nowrap;
-        }
-        .ticker-track span { font-size: 0.75rem; color: rgba(255,255,255,0.85); font-weight: 500; }
-        .ticker-track span i { color: var(--accent); margin-right: 5px; }
-        @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0%, black 30%,transparent 80%);}
+.hero-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(198,40,40,0.18) 0%,transparent 65%);pointer-events:none;}
+.hero-glow2{position:absolute;bottom:-100px;right:-200px;width:500px;height:500px;background:radial-gradient(ellipse,rgba(255,111,0,0.08) 0%,transparent 65%);pointer-events:none;}
 
-        /* ─── NAVBAR ─── */
-        .navbar {
-            background: rgba(255,255,255,0.97);
-            backdrop-filter: blur(16px);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%; top: 32px;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .navbar.scrolled {
-            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
-            padding: 0.7rem 5%;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 11px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 900; color: white; font-size: 1.1rem;
-        }
-        .logo-text { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--primary); }
-        .logo-text span { color: var(--accent); }
+.hero-inner{max-width:1320px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(198,40,40,0.12);border:1px solid rgba(198,40,40,0.25);color:var(--red-l);padding:7px 16px;border-radius:50px;font-size:0.75rem;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeSlideUp 0.8s ease both;}
+.hero-tag .pulse{width:7px;height:7px;background:var(--success);border-radius:50%;animation:dot-pulse 1.5s ease-in-out infinite;}
+@keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.5)}}
 
-        .nav-links { display: flex; gap: 1.8rem; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.88rem; transition: color 0.2s; position: relative; }
-        .nav-links a::after { content:''; position: absolute; bottom:-3px; left:0; width:0; height:2px; background: var(--accent); transition: width 0.3s; border-radius: 2px; }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:1.4rem;animation:fadeSlideUp 0.8s 0.1s ease both;}
+.hero-h1 .grad{background:linear-gradient(135deg,var(--red-l),var(--amber-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.05rem;color:var(--text2);line-height:1.75;max-width:460px;margin-bottom:2.2rem;animation:fadeSlideUp 0.8s 0.2s ease both;}
+.hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;margin-bottom:3rem;animation:fadeSlideUp 0.8s 0.3s ease both;}
+.btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;border:none;padding:14px 28px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:600;cursor:pointer;transition:all 0.25s;text-decoration:none;position:relative;overflow:hidden;}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);opacity:0;transition:opacity 0.2s;}
+.btn-primary:hover{background:var(--red-d);transform:translateY(-2px);box-shadow:0 8px 30px var(--glow);}
+.btn-primary:hover::after{opacity:1;}
+.btn-ghost{display:inline-flex;align-items:center;gap:9px;background:var(--card);color:var(--text2);border:1px solid var(--border2);padding:14px 28px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:500;cursor:pointer;transition:all 0.25s;text-decoration:none;}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,0.2);transform:translateY(-2px);}
 
-        .nav-cta {
-            background: var(--accent) !important;
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            font-size: 0.82rem !important;
-            transition: all 0.2s !important;
-        }
-        .nav-cta::after { display: none !important; }
-        .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,112,67,0.35) !important; }
+.hero-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.2rem;border-top:1px solid var(--border);animation:fadeSlideUp 0.8s 0.4s ease both;}
+.hnum-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--text);line-height:1;}
+.hnum-val span{color:var(--red-l);}
+.hnum-label{font-size:0.78rem;color:var(--text3);margin-top:3px;letter-spacing:0.3px;}
 
-        .mobile-menu { display: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+/* ── HERO RIGHT — FLOATING CARD ── */
+.hero-right{position:relative;animation:fadeSlideUp 0.8s 0.2s ease both;}
+.hero-card{background:var(--card);border:1px solid var(--border2);border-radius:22px;padding:1.8rem;position:relative;overflow:hidden;animation:float 6s ease-in-out infinite;box-shadow:0 30px 80px rgba(0,0,0,0.5);}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,82,82,0.4),transparent);}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;}
+.hc-live{display:flex;align-items:center;gap:6px;background:rgba(0,200,150,0.12);border:1px solid rgba(0,200,150,0.2);color:var(--success);font-size:0.7rem;font-weight:700;padding:5px 12px;border-radius:50px;letter-spacing:0.5px;}
+.hc-live::before{content:'';width:6px;height:6px;background:var(--success);border-radius:50%;animation:dot-pulse 1.5s infinite;}
+.hc-salary{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--text);}
+.hc-salary span{color:var(--amber-l);}
+.hc-subject{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.hc-location{font-size:0.82rem;color:var(--text3);display:flex;align-items:center;gap:5px;margin-bottom:1.2rem;}
+.hc-location i{color:var(--red-l);}
+.hc-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.hc-tag{background:var(--bg3);color:var(--text2);padding:5px 13px;border-radius:50px;font-size:0.73rem;font-weight:500;border:1px solid var(--border);}
+.hc-btn{width:100%;background:linear-gradient(135deg,var(--red),var(--amber));color:#fff;border:none;padding:13px;border-radius:12px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.88rem;cursor:pointer;transition:all 0.2s;letter-spacing:0.2px;}
+.hc-btn:hover{opacity:0.9;transform:translateY(-1px);}
 
-        /* ─── HERO ─── */
-        .hero {
-            min-height: 100vh;
-            padding: 9rem 5% 4rem;
-            background: linear-gradient(135deg, #B71C1C 0%, #C62828 40%, #D84315 100%);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-        }
+.badge-float{position:absolute;background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:9px 15px;display:flex;align-items:center;gap:8px;font-size:0.78rem;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,0.3);backdrop-filter:blur(10px);}
+.badge-float i{color:var(--amber-l);}
+.bf1{top:-16px;right:20px;animation:floatB 4s ease-in-out infinite;}
+.bf2{bottom:60px;left:-20px;animation:floatB 4s ease-in-out infinite 1.5s;}
+.bf3{bottom:-14px;right:30px;animation:floatB 4s ease-in-out infinite 0.7s;}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
-        /* animated bg circles */
-        .hero-bg-circle {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-        .hbc1 {
-            width: 600px; height: 600px;
-            background: radial-gradient(circle, rgba(255,138,101,0.12) 0%, transparent 70%);
-            top: -100px; right: -100px;
-            animation: floatCircle 8s ease-in-out infinite;
-        }
-        .hbc2 {
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
-            bottom: 0; left: 10%;
-            animation: floatCircle 10s ease-in-out infinite reverse;
-        }
-        .hbc3 {
-            width: 200px; height: 200px;
-            background: radial-gradient(circle, rgba(255,138,101,0.08) 0%, transparent 70%);
-            top: 30%; left: 40%;
-            animation: floatCircle 6s ease-in-out infinite 2s;
-        }
-        @keyframes floatCircle {
-            0%,100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-30px) scale(1.05); }
-        }
+/* ── SECTION COMMONS ── */
+.sec{padding:6rem 2rem;}
+.sec-inner{max-width:1320px;margin:0 auto;}
+.sec-tag{display:inline-flex;align-items:center;gap:7px;color:var(--red-l);font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:0.7rem;}
+.sec-tag::before{content:'';width:18px;height:2px;background:var(--red-l);border-radius:2px;}
+.sec-h{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-1px;line-height:1.15;margin-bottom:0.7rem;}
+.sec-h span{color:var(--red-l);}
+.sec-sub{color:var(--text2);font-size:0.95rem;line-height:1.7;max-width:540px;}
 
-        /* grid pattern overlay */
-        .hero::after {
-            content: '';
-            position: absolute; inset: 0;
-            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-        }
+/* ── HOW SECTION ── */
+.how-sec{background:var(--bg2);}
+.how-head{text-align:center;margin-bottom:4rem;}
+.how-head .sec-sub{margin:0 auto;}
+.how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;}
+.how-line{position:absolute;top:44px;left:calc(16.66% + 20px);right:calc(16.66% + 20px);height:1px;background:linear-gradient(90deg,var(--amber),var(--red));opacity:0.3;}
+.step{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem 1.6rem;text-align:center;position:relative;transition:all 0.3s;overflow:hidden;}
+.step::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(198,40,40,0.04),transparent);opacity:0;transition:opacity 0.3s;}
+.step:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.step:hover::before{opacity:1;}
+.step-icon{width:88px;height:88px;border-radius:50%;margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;position:relative;}
+.step-icon::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--red),var(--amber),transparent,transparent);opacity:0.25;}
+.s1 .step-icon{background:rgba(255,111,0,0.12);color:var(--amber-l);}
+.s2 .step-icon{background:rgba(198,40,40,0.12);color:var(--red-l);}
+.s3 .step-icon{background:rgba(0,200,150,0.1);color:var(--success);}
+.step h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;}
+.step p{font-size:0.86rem;color:var(--text2);line-height:1.65;}
 
-        .hero-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
+/* ── POSTS SECTION ── */
+.posts-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.view-all{display:flex;align-items:center;gap:7px;color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;border:1px solid var(--border2);padding:9px 18px;border-radius:50px;transition:all 0.2s;}
+.view-all:hover{color:var(--text);border-color:rgba(255,255,255,0.2);}
 
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(255,138,101,0.15);
-            border: 1px solid rgba(255,138,101,0.3);
-            color: var(--accent-light);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            letter-spacing: 0.5px;
-        }
-        .hero-badge i { font-size: 0.65rem; }
+/* Status bar */
+.status-bar{display:flex;align-items:center;gap:10px;font-size:0.8rem;padding:8px 16px;background:var(--card);border:1px solid var(--border);border-radius:50px;margin-bottom:1.5rem;width:fit-content;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--success);animation:dot-pulse 1.5s infinite;}
+.status-dot.loading{background:var(--amber-l);}
+.status-dot.err{background:#ff4444;animation:none;}
 
-        .hero-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3.6rem;
-            font-weight: 900;
-            color: white;
-            line-height: 1.1;
-            margin-bottom: 1.3rem;
-            letter-spacing: -1px;
-        }
-        .hero-title .line2 { color: var(--accent); display: block; }
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1rem;}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.4rem;transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden;}
+.post-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--amber));transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.post-card:hover{border-color:rgba(198,40,40,0.25);transform:translateY(-4px);box-shadow:0 16px 50px rgba(0,0,0,0.35);}
+.post-card:hover::after{transform:scaleX(1);}
+.post-card.urgent{border-color:rgba(255,82,82,0.2);}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.9rem;}
+.pc-badges{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.badge-new{background:rgba(0,200,150,0.12);color:var(--success);font-size:0.67rem;font-weight:700;padding:3px 10px;border-radius:50px;border:1px solid rgba(0,200,150,0.15);}
+.badge-urg{background:rgba(255,82,82,0.12);color:var(--red-l);font-size:0.67rem;font-weight:700;padding:3px 10px;border-radius:50px;border:1px solid rgba(255,82,82,0.2);display:flex;align-items:center;gap:3px;}
+.pc-time{font-size:0.7rem;color:var(--text3);}
+.pc-subject{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:3px;}
+.pc-class{font-size:0.78rem;color:var(--text3);display:flex;align-items:center;gap:5px;margin-bottom:0.9rem;}
+.pc-class i{color:var(--amber-l);font-size:0.72rem;}
+.pc-rows{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem;}
+.pc-row{display:flex;align-items:center;gap:7px;font-size:0.8rem;color:var(--text2);}
+.pc-row i{color:var(--red-l);width:13px;font-size:0.75rem;}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;}
+.pc-salary{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--text);}
+.pc-salary em{font-style:normal;color:var(--text3);font-size:0.72rem;font-weight:400;font-family:'DM Sans',sans-serif;}
+.pc-apply{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:7px 15px;border-radius:50px;font-size:0.76rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.pc-apply:hover{background:var(--red);border-color:var(--red);color:#fff;}
+/* Skeleton */
+.skel{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:300%;animation:skel 1.8s infinite;border-radius:8px;}
+@keyframes skel{0%{background-position:100%}100%{background-position:-100%}}
 
-        .hero-subtitle {
-            font-size: 1rem;
-            color: rgba(255,255,255,0.65);
-            line-height: 1.7;
-            margin-bottom: 2rem;
-            max-width: 480px;
-        }
+/* ── STATS BAND ── */
+.stats-band{background:linear-gradient(135deg,var(--red-d),var(--red));padding:4rem 2rem;position:relative;overflow:hidden;}
+.stats-band::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.05)'/%3E%3C/g%3E%3C/svg%3E");}
+.stats-band-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;}
+.stat-it{text-align:center;}
+.stat-n{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:#fff;line-height:1;}
+.stat-n em{font-style:normal;color:var(--amber-l);}
+.stat-d{font-size:0.83rem;color:rgba(255,255,255,0.55);margin-top:5px;}
 
-        .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+/* ── WHY ── */
+.why-sec{background:var(--bg2);}
+.why-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.why-items{display:flex;flex-direction:column;gap:1rem;}
+.why-item{display:flex;gap:1.2rem;align-items:flex-start;padding:1.2rem;border-radius:14px;border:1px solid var(--border);transition:all 0.25s;cursor:default;}
+.why-item:hover{border-color:rgba(198,40,40,0.25);background:rgba(198,40,40,0.04);transform:translateX(8px);}
+.why-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.wi-a{background:rgba(255,111,0,0.1);color:var(--amber-l);}
+.wi-b{background:rgba(198,40,40,0.1);color:var(--red-l);}
+.wi-c{background:rgba(0,200,150,0.1);color:var(--success);}
+.wi-d{background:rgba(255,82,82,0.08);color:#ff6b6b;}
+.why-txt h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.98rem;margin-bottom:4px;}
+.why-txt p{font-size:0.83rem;color:var(--text2);line-height:1.6;}
+/* Right panel */
+.why-panel{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:2rem;position:relative;overflow:hidden;}
+.why-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(198,40,40,0.5),transparent);}
+.wp-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:4px;}
+.wp-sub{font-size:0.82rem;color:var(--text3);margin-bottom:1.8rem;}
+.wp-steps{display:flex;flex-direction:column;gap:0.75rem;}
+.wp-step{display:flex;align-items:center;gap:1rem;background:var(--bg3);border-radius:12px;padding:0.9rem 1rem;border:1px solid var(--border);}
+.wp-num{width:30px;height:30px;background:linear-gradient(135deg,var(--red),var(--amber));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.85rem;flex-shrink:0;}
+.wp-text strong{display:block;font-size:0.85rem;font-weight:600;margin-bottom:1px;}
+.wp-text span{font-size:0.78rem;color:var(--text3);}
 
-        .btn-hero-primary {
-            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.25s;
-            display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 6px 20px rgba(255,112,67,0.35);
-            text-decoration: none;
-        }
-        .btn-hero-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,112,67,0.45); }
+/* ── REGISTER ── */
+.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.reg-card{border-radius:22px;padding:2.5rem;position:relative;overflow:hidden;transition:transform 0.35s,box-shadow 0.35s;}
+.reg-card:hover{transform:translateY(-8px);box-shadow:0 30px 80px rgba(0,0,0,0.4);}
+.reg-card.tutor{background:linear-gradient(135deg,#1a0a0a 0%,#2d1010 100%);border:1px solid rgba(198,40,40,0.3);}
+.reg-card.student{background:linear-gradient(135deg,#1a1000 0%,#2d2010 100%);border:1px solid rgba(255,111,0,0.25);}
+.reg-card::before{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;}
+.reg-card.tutor::before{background:radial-gradient(circle,rgba(198,40,40,0.15),transparent);}
+.reg-card.student::before{background:radial-gradient(circle,rgba(255,111,0,0.12),transparent);}
+.reg-ico{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.2rem;}
+.reg-card.tutor .reg-ico{background:rgba(198,40,40,0.15);color:var(--red-l);}
+.reg-card.student .reg-ico{background:rgba(255,111,0,0.12);color:var(--amber-l);}
+.reg-title{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:0.5rem;}
+.reg-desc{font-size:0.86rem;color:var(--text2);line-height:1.65;margin-bottom:1.4rem;}
+.reg-perks{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.8rem;}
+.reg-perk{display:flex;align-items:center;gap:8px;font-size:0.83rem;color:var(--text2);}
+.reg-perk i{font-size:0.65rem;color:var(--success);}
+.reg-btn{display:inline-flex;align-items:center;gap:8px;border:none;padding:12px 26px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;transition:all 0.2s;}
+.reg-card.tutor .reg-btn{background:var(--red);color:#fff;}
+.reg-card.tutor .reg-btn:hover{background:var(--red-d);box-shadow:0 6px 20px var(--glow);}
+.reg-card.student .reg-btn{background:var(--amber);color:#fff;}
+.reg-card.student .reg-btn:hover{background:var(--amber-l);box-shadow:0 6px 20px rgba(255,111,0,0.3);}
 
-        .btn-hero-outline {
-            background: rgba(255,255,255,0.08);
-            color: white;
-            border: 1.5px solid rgba(255,255,255,0.25);
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.25s;
-            display: flex; align-items: center; gap: 8px;
-            text-decoration: none;
-        }
-        .btn-hero-outline:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); transform: translateY(-2px); }
+/* ── AREAS ── */
+.areas-sec{background:var(--bg2);}
+.areas-cloud{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-top:2.5rem;}
+.area-pill{background:var(--card);color:var(--text2);padding:9px 18px;border-radius:50px;font-size:0.82rem;font-weight:500;cursor:pointer;transition:all 0.2s;border:1px solid var(--border);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.area-pill:hover{background:var(--red);color:#fff;border-color:var(--red);transform:translateY(-2px);}
+.area-pill .cnt{font-size:0.67rem;background:rgba(255,255,255,0.08);padding:1px 7px;border-radius:50px;}
 
-        /* hero stats strip */
-        .hero-stats {
-            display: flex;
-            gap: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        .hstat { text-align: left; }
-        .hstat-num {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2rem;
-            font-weight: 900;
-            color: var(--accent);
-            line-height: 1;
-        }
-        .hstat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 3px; }
+/* ── REVIEWS ── */
+.reviews-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem;}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.8rem;transition:all 0.3s;}
+.review-card:hover{border-color:rgba(198,40,40,0.2);transform:translateY(-4px);}
+.rv-q{font-size:2.8rem;color:var(--red);opacity:0.2;font-family:Georgia,serif;line-height:1;margin-bottom:0.5rem;}
+.rv-text{font-size:0.87rem;color:var(--text2);line-height:1.72;margin-bottom:1.3rem;font-style:italic;}
+.rv-author{display:flex;align-items:center;gap:0.8rem;}
+.rv-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:0.95rem;}
+.av1{background:linear-gradient(135deg,var(--red),var(--red-d));}
+.av2{background:linear-gradient(135deg,var(--amber),var(--amber-l));}
+.av3{background:linear-gradient(135deg,var(--success),#00a07a);}
+.av4{background:linear-gradient(135deg,#7c3aed,#4c1d95);}
+.rv-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;}
+.rv-role{font-size:0.73rem;color:var(--text3);}
+.rv-stars{color:var(--amber-l);font-size:0.72rem;margin-top:2px;}
 
-        /* hero right: card stack */
-        .hero-right { position: relative; }
+/* ── CTA BANNER ── */
+.cta-sec{padding:6rem 2rem;text-align:center;background:var(--bg);position:relative;overflow:hidden;}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(198,40,40,0.12),transparent);pointer-events:none;}
+.cta-inner{max-width:640px;margin:0 auto;position:relative;}
+.cta-h{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem;line-height:1.1;}
+.cta-sub{font-size:1rem;color:var(--text2);line-height:1.7;margin-bottom:2.2rem;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
 
-        .hero-card-stack {
-            position: relative;
-            height: 480px;
-        }
+/* ── FOOTER ── */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 2rem 2rem;}
+.footer-inner{max-width:1320px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.ft-brand p{font-size:0.84rem;color:var(--text3);line-height:1.7;max-width:250px;margin:1rem 0 1.2rem;}
+.ft-socials{display:flex;gap:0.6rem;}
+.ft-social{width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.88rem;text-decoration:none;transition:all 0.2s;}
+.ft-social:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
+.ft-col h4{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;color:var(--text);margin-bottom:1rem;letter-spacing:0.3px;}
+.ft-col a{display:block;color:var(--text3);text-decoration:none;font-size:0.83rem;margin-bottom:0.5rem;transition:color 0.2s;}
+.ft-col a:hover{color:var(--text);}
+.ft-col p{font-size:0.83rem;color:var(--text3);margin-bottom:0.5rem;}
+.ft-col p i{color:var(--red-l);margin-right:7px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.78rem;color:var(--text3);}
 
-        .hero-main-card {
-            background: white;
-            border-radius: 24px;
-            padding: 1.8rem;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-            position: absolute;
-            top: 40px; left: 20px; right: 20px;
-            animation: cardFloat 5s ease-in-out infinite;
-        }
-        @keyframes cardFloat {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
+/* ── MODALS ── */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:3000;justify-content:center;align-items:center;padding:1rem;}
+.modal.open{display:flex;}
+.modal-box{background:var(--card2);border:1px solid var(--border2);border-radius:22px;padding:2rem;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes modalIn{from{opacity:0;transform:scale(0.88) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.m-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.m-hdr h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--text);}
+.m-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;color:var(--text2);font-size:0.9rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.m-close:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:0.8rem;font-weight:600;color:var(--text2);margin-bottom:0.4rem;letter-spacing:0.3px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 15px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.87rem;color:var(--text);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus{border-color:var(--red-l);box-shadow:0 0 0 3px rgba(198,40,40,0.1);}
+.fg select option{background:var(--card2);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.m-submit{width:100%;background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;border:none;padding:14px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.92rem;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;position:relative;overflow:hidden;}
+.m-submit::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.08),transparent);}
+.m-submit:hover{transform:translateY(-1px);box-shadow:0 6px 25px var(--glow);}
+.m-submit.amber{background:linear-gradient(135deg,var(--amber),var(--amber-l));}
 
-        .hero-card-stack::before {
-            content: '';
-            position: absolute;
-            top: 20px; left: 10px; right: 30px; bottom: -10px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 24px;
-            z-index: -1;
-        }
+/* ── SCROLL ANIMATIONS ── */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
+.reveal-d4{transition-delay:0.4s;}
 
-        .card-header-strip {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 1.2rem;
-        }
-        .card-new-badge {
-            background: rgba(16,185,129,0.1);
-            color: var(--success);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 50px;
-            display: flex; align-items: center; gap: 4px;
-        }
-        .card-new-badge::before {
-            content: '';
-            width: 6px; height: 6px;
-            background: var(--success);
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
-
-        .card-salary {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-        .card-title-hero {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text);
-            margin-bottom: 0.3rem;
-        }
-        .card-area-hero { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.2rem; }
-        .card-area-hero i { color: var(--accent); }
-
-        .card-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
-        .chip {
-            background: var(--bg);
-            color: var(--primary);
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .card-apply-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 11px;
-            border-radius: 12px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        /* floating badges around card */
-        .float-badge {
-            position: absolute;
-            background: white;
-            border-radius: 14px;
-            padding: 10px 16px;
-            display: flex; align-items: center; gap: 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-            white-space: nowrap;
-        }
-        .float-badge i { color: var(--accent); font-size: 1rem; }
-        .fb1 { top: 0; right: 0; animation: floatBadge 4s ease-in-out infinite; }
-        .fb2 { bottom: 60px; left: 0; animation: floatBadge 4s ease-in-out infinite 1.5s; }
-        .fb3 { bottom: 0; right: 20px; animation: floatBadge 4s ease-in-out infinite 0.8s; }
-        @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-
-        /* ─── SECTION SHARED ─── */
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--accent-dark);
-            font-weight: 700;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.6rem;
-        }
-        .section-label::before {
-            content: '';
-            width: 20px; height: 2px;
-            background: var(--accent);
-            border-radius: 2px;
-        }
-        .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.4rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.2;
-            margin-bottom: 0.6rem;
-        }
-        .section-title span { color: var(--accent); }
-        .section-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 560px; }
-
-        /* ─── HOW IT WORKS ─── */
-        .how-section {
-            padding: 6rem 5%;
-            background: white;
-        }
-        .how-inner { max-width: 1300px; margin: 0 auto; }
-        .how-header { text-align: center; margin-bottom: 4rem; }
-        .how-header .section-desc { margin: 0 auto; }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            position: relative;
-        }
-        .steps-grid::before {
-            content: '';
-            position: absolute;
-            top: 40px; left: 16.66%; right: 16.66%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent), var(--primary));
-            z-index: 0;
-        }
-
-        .step-card {
-            text-align: center;
-            padding: 0 2rem 2rem;
-            position: relative;
-            z-index: 1;
-        }
-        .step-num {
-            width: 80px; height: 80px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            margin: 0 auto 1.5rem;
-            position: relative;
-        }
-        .step-card:nth-child(1) .step-num { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; box-shadow: 0 8px 25px rgba(255,112,67,0.35); }
-        .step-card:nth-child(2) .step-num { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 8px 25px rgba(198,40,40,0.25); }
-        .step-card:nth-child(3) .step-num { background: linear-gradient(135deg, var(--success), #059669); color: white; box-shadow: 0 8px 25px rgba(16,185,129,0.3); }
-        .step-title { font-family: 'Outfit', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.6rem; }
-        .step-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-
-        /* ─── LATEST POSTS ─── */
-        .latest-section {
-            padding: 6rem 5%;
-            background: var(--bg);
-        }
-        .latest-inner { max-width: 1300px; margin: 0 auto; }
-        .latest-header {
-            display: flex; justify-content: space-between; align-items: flex-end;
-            margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
-        }
-        .view-all-link {
-            display: flex; align-items: center; gap: 6px;
-            color: var(--accent-dark);
-            font-weight: 600; font-size: 0.88rem;
-            text-decoration: none;
-            border: 1.5px solid var(--accent);
-            padding: 8px 18px;
-            border-radius: 50px;
-            transition: all 0.2s;
-        }
-        .view-all-link:hover { background: var(--accent); color: white; }
-
-        .latest-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-        }
-
-        .latest-card {
-            background: white;
-            border-radius: 18px;
-            padding: 1.4rem;
-            border: 1.5px solid var(--border);
-            transition: all 0.25s;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .latest-card::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--primary));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s;
-        }
-        .latest-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(0,0,0,0.08); border-color: transparent; }
-        .latest-card:hover::after { transform: scaleX(1); }
-
-        .lc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
-        .lc-badge { font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; }
-        .lc-badge.new { background: rgba(16,185,129,0.1); color: var(--success); }
-        .lc-badge.urgent { background: rgba(239,68,68,0.1); color: #ef4444; }
-        .lc-time { font-size: 0.72rem; color: var(--muted); }
-
-        .lc-subject {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.1rem; font-weight: 700;
-            color: var(--primary); margin-bottom: 0.2rem;
-        }
-        .lc-class { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; }
-
-        .lc-details { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
-        .lc-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); }
-        .lc-row i { color: var(--accent); width: 14px; font-size: 0.78rem; }
-
-        .lc-footer { display: flex; justify-content: space-between; align-items: center; }
-        .lc-salary {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem; font-weight: 800; color: var(--primary);
-        }
-        .lc-apply {
-            background: var(--bg);
-            border: 1.5px solid var(--border);
-            color: var(--primary);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: 'Lexend', sans-serif;
-        }
-        .lc-apply:hover { background: var(--accent); border-color: var(--accent); color: white; }
-
-        /* loading skeleton */
-        .skeleton { background: linear-gradient(90deg, #f0f4f8 25%, #e8edf2 50%, #f0f4f8 75%); background-size: 200%; animation: shimmer 1.5s infinite; border-radius: 8px; }
-        @keyframes shimmer { 0%{background-position:200%} 100%{background-position:-200%} }
-
-        /* ─── STATS BANNER ─── */
-        .stats-banner {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            padding: 4rem 5%;
-            position: relative;
-            overflow: hidden;
-        }
-        .stats-banner::before {
-            content: '';
-            position: absolute; inset: 0;
-            background-image: radial-gradient(circle at 20% 50%, rgba(255,138,101,0.1) 0%, transparent 50%),
-                              radial-gradient(circle at 80% 50%, rgba(255,255,255,0.04) 0%, transparent 50%);
-        }
-        .stats-banner-inner {
-            max-width: 1300px; margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            position: relative;
-        }
-        .stat-item { text-align: center; }
-        .stat-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3rem; font-weight: 900;
-            color: white; line-height: 1;
-            margin-bottom: 0.3rem;
-        }
-        .stat-number span { color: var(--accent); }
-        .stat-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); }
-        .stat-divider { width: 1px; background: rgba(255,255,255,0.1); margin: 0 auto; }
-
-        /* ─── WHY US ─── */
-        .why-section { padding: 6rem 5%; background: white; }
-        .why-inner { max-width: 1300px; margin: 0 auto; }
-        .why-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
-        .why-item {
-            display: flex; gap: 1.2rem; align-items: flex-start;
-            padding: 1.2rem;
-            border-radius: 16px;
-            border: 1.5px solid var(--border);
-            transition: all 0.25s;
-            cursor: default;
-        }
-        .why-item:hover { border-color: var(--accent); background: #fffbf3; transform: translateX(6px); }
-        .why-icon {
-            width: 48px; height: 48px;
-            border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.3rem;
-            flex-shrink: 0;
-        }
-        .wi1 { background: rgba(255,112,67,0.1); color: var(--accent); }
-        .wi2 { background: rgba(198,40,40,0.08); color: var(--primary); }
-        .wi3 { background: rgba(16,185,129,0.1); color: var(--success); }
-        .wi4 { background: rgba(239,68,68,0.08); color: #ef4444; }
-        .why-text h4 { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--primary); margin-bottom: 0.3rem; }
-        .why-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-
-        .why-visual {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            border-radius: 28px;
-            padding: 2.5rem;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-        .why-visual::before {
-            content: '';
-            position: absolute;
-            top: -60px; right: -60px;
-            width: 250px; height: 250px;
-            background: radial-gradient(circle, rgba(255,138,101,0.15), transparent 70%);
-        }
-        .wv-title { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
-        .wv-sub { font-size: 0.85rem; opacity: 0.6; margin-bottom: 2rem; }
-
-        .wv-steps { display: flex; flex-direction: column; gap: 1rem; }
-        .wv-step {
-            display: flex; align-items: center; gap: 1rem;
-            background: rgba(255,255,255,0.08);
-            border-radius: 14px;
-            padding: 0.9rem 1.1rem;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .wv-step-num {
-            width: 32px; height: 32px;
-            background: var(--accent);
-            border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 800; font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-        .wv-step-text { font-size: 0.85rem; opacity: 0.85; line-height: 1.4; }
-        .wv-step-text strong { display: block; opacity: 1; font-weight: 600; margin-bottom: 1px; }
-
-        /* ─── REGISTER SECTION ─── */
-        .register-section { padding: 6rem 5%; background: var(--bg); }
-        .register-inner { max-width: 1300px; margin: 0 auto; }
-        .register-header { text-align: center; margin-bottom: 3rem; }
-        .register-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-
-        .reg-card {
-            border-radius: 24px;
-            padding: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s;
-        }
-        .reg-card:hover { transform: translateY(-6px); }
-        .reg-card.tutor { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
-        .reg-card.student { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; }
-
-        .reg-card::before {
-            content: '';
-            position: absolute;
-            top: -80px; right: -80px;
-            width: 250px; height: 250px;
-            background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
-        }
-
-        .reg-icon {
-            width: 64px; height: 64px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 18px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.2rem;
-        }
-        .reg-title { font-family: 'Outfit', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; }
-        .reg-desc { font-size: 0.88rem; opacity: 0.75; line-height: 1.6; margin-bottom: 1.5rem; }
-        .reg-perks { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.8rem; }
-        .reg-perk { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; opacity: 0.9; }
-        .reg-perk i { font-size: 0.7rem; }
-        .reg-btn {
-            background: white;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex; align-items: center; gap: 7px;
-        }
-        .reg-card.tutor .reg-btn { color: var(--primary); }
-        .reg-card.student .reg-btn { color: var(--accent-dark); }
-        .reg-btn:hover { transform: scale(1.03); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
-
-        /* ─── AREAS ─── */
-        .areas-section { padding: 6rem 5%; background: white; }
-        .areas-inner { max-width: 1300px; margin: 0 auto; }
-        .areas-header { text-align: center; margin-bottom: 3rem; }
-        .areas-grid { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
-        .area-pill {
-            background: var(--bg);
-            color: var(--primary);
-            padding: 9px 18px;
-            border-radius: 50px;
-            font-size: 0.83rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1.5px solid transparent;
-            text-decoration: none;
-            display: inline-flex; align-items: center; gap: 5px;
-        }
-        .area-pill:hover { background: var(--primary); color: white; transform: translateY(-2px); }
-        .area-pill .count { font-size: 0.7rem; background: rgba(255,112,67,0.2); color: var(--accent-dark); padding: 1px 6px; border-radius: 50px; }
-
-        /* ─── TESTIMONIALS ─── */
-        .reviews-section { padding: 6rem 5%; background: var(--bg); }
-        .reviews-inner { max-width: 1300px; margin: 0 auto; }
-        .reviews-header { text-align: center; margin-bottom: 3rem; }
-        .swiper { padding-bottom: 3rem !important; }
-        .review-card {
-            background: white;
-            border-radius: 20px;
-            padding: 1.8rem;
-            border: 1.5px solid var(--border);
-            height: 100%;
-        }
-        .review-quote { font-size: 2.5rem; color: var(--accent); opacity: 0.3; font-family: Georgia, serif; line-height: 1; margin-bottom: 0.5rem; }
-        .review-text { font-size: 0.88rem; color: var(--text); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
-        .review-author-row { display: flex; align-items: center; gap: 0.8rem; }
-        .review-avatar {
-            width: 42px; height: 42px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 800; color: white; font-size: 1rem;
-        }
-        .av1 { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
-        .av2 { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
-        .av3 { background: linear-gradient(135deg, var(--success), #059669); }
-        .av4 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-        .review-name { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--primary); font-size: 0.9rem; }
-        .review-role { font-size: 0.75rem; color: var(--muted); }
-        .review-stars { color: var(--accent); font-size: 0.75rem; margin-top: 2px; }
-
-        /* ─── CTA BANNER ─── */
-        .cta-banner {
-            padding: 5rem 5%;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-        .cta-banner::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-        .cta-inner { max-width: 700px; margin: 0 auto; position: relative; }
-        .cta-title { font-family: 'Outfit', sans-serif; font-size: 2.5rem; font-weight: 900; color: white; margin-bottom: 0.8rem; }
-        .cta-sub { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 2rem; line-height: 1.6; }
-        .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .btn-cta-white {
-            background: white;
-            color: var(--accent-dark);
-            border: none;
-            padding: 13px 28px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex; align-items: center; gap: 7px;
-            text-decoration: none;
-        }
-        .btn-cta-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
-        .btn-cta-outline {
-            background: transparent;
-            color: white;
-            border: 2px solid rgba(255,255,255,0.6);
-            padding: 13px 28px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex; align-items: center; gap: 7px;
-            text-decoration: none;
-        }
-        .btn-cta-outline:hover { background: rgba(255,255,255,0.15); border-color: white; transform: translateY(-2px); }
-
-        /* ─── FOOTER ─── */
-        .footer {
-            background: var(--primary-dark);
-            color: rgba(255,255,255,0.55);
-            padding: 4rem 5% 2rem;
-        }
-        .footer-inner { max-width: 1300px; margin: 0 auto; }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
-
-        .footer-brand .logo { margin-bottom: 1rem; }
-        .footer-brand .logo-text { color: white; }
-        .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 260px; margin-bottom: 1.2rem; color: rgba(255,255,255,0.7); }
-
-        .social-row { display: flex; gap: 0.7rem; }
-        .social-btn {
-            width: 36px; height: 36px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            color: rgba(255,255,255,0.6);
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .social-btn:hover { background: var(--accent); color: white; transform: translateY(-2px); }
-
-        .footer-col h4 { color: white; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem; }
-        .footer-col a { display: block; color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.85rem; margin-bottom: 0.5rem; transition: color 0.2s; }
-        .footer-col a:hover { color: var(--accent); }
-        .footer-col p { font-size: 0.85rem; margin-bottom: 0.5rem; }
-        .footer-col p i { color: var(--accent); margin-right: 6px; }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.08);
-            padding-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-        }
-
-        /* ─── MODALS ─── */
-        .modal {
-            display: none;
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-        .modal.open { display: flex; }
-        .modal-box {
-            background: white;
-            border-radius: 24px;
-            padding: 2rem;
-            max-width: 480px; width: 100%;
-            max-height: 90vh; overflow-y: auto;
-            animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
-        }
-        @keyframes popIn { from{opacity:0;transform:scale(0.88)} to{opacity:1;transform:scale(1)} }
-        .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-        .modal-hdr h3 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--primary); }
-        .modal-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--bg); cursor: pointer; font-size: 1rem; color: var(--muted); }
-        .modal-close:hover { background: var(--border); }
-        .form-group { margin-bottom: 1rem; }
-        .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 0.4rem; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            font-family: 'Lexend', sans-serif;
-            font-size: 0.85rem; outline: none;
-            transition: border-color 0.2s;
-            background: white;
-        }
-        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white; border: none;
-            padding: 13px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 700; font-size: 0.9rem;
-            cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
-        }
-        .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-        .submit-btn.gold-btn { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
-
-        /* ─── RESPONSIVE ─── */
-        @media (max-width: 1024px) {
-            .hero-title { font-size: 2.8rem; }
-            .steps-grid::before { display: none; }
-            .why-grid { grid-template-columns: 1fr; }
-            .why-visual { display: none; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 4%; }
-            .nav-links { display: none; }
-            .mobile-menu { display: block; }
-            .nav-links.open {
-                display: flex; flex-direction: column;
-                position: absolute; top: 62px; left: 0;
-                width: 100%; background: white;
-                padding: 1rem 4%; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-                gap: 1rem;
-            }
-            .hero { padding: 8rem 4% 4rem; }
-            .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-            .hero-title { font-size: 2.2rem; }
-            .hero-right { display: none; }
-            .hero-stats { gap: 1.5rem; }
-            .steps-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .stats-banner-inner { grid-template-columns: 1fr 1fr; }
-            .register-grid { grid-template-columns: 1fr; }
-            .section-title { font-size: 1.9rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-            .latest-grid { grid-template-columns: 1fr; }
-            .form-row { grid-template-columns: 1fr; }
-            .cta-title { font-size: 1.9rem; }
-        }
-    </style>
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.hero-inner{grid-template-columns:1fr;}.hero-right{display:none;}.why-inner{grid-template-columns:1fr;}.why-panel{display:none;}.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.nav-links{display:none;}.hamburger{display:flex;}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--bg2);border:1px solid var(--border);padding:1rem 1.5rem;gap:0.25rem;}.how-steps{grid-template-columns:1fr;}.how-line{display:none;}.stats-band-inner{grid-template-columns:1fr 1fr;}.reg-grid{grid-template-columns:1fr;}.fg-row{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
 
-<!-- ═══ TICKER ═══ -->
-<div class="ticker-wrap">
-    <div class="ticker-track">
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Dhanmondi — Class 9 Science</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 3 tutors registered from BUET & DU today</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Urgent tuition in Uttara — Class 8 Math</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Post a tuition free — get matched in 24 hours</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 12 active posts in Dhanmondi right now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor found in Banani — O Level Physics</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Mirpur — Class 6 All Subjects</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Dhanmondi — Class 9 Science</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 3 tutors registered from BUET & DU today</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Urgent tuition in Uttara — Class 8 Math</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Post a tuition free — get matched in 24 hours</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 12 active posts in Dhanmondi right now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor found in Banani — O Level Physics</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Mirpur — Class 6 All Subjects</span>
-    </div>
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span><i class="fas fa-circle"></i> New post in Dhanmondi — Class 9 Science</span>
+    <span><i class="fas fa-circle"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
+    <span><i class="fas fa-circle"></i> 3 tutors from BUET &amp; DU registered today</span>
+    <span><i class="fas fa-circle"></i> Urgent tuition in Uttara — Class 8 Math</span>
+    <span><i class="fas fa-circle"></i> Post a tuition free — matched in 24 hours</span>
+    <span><i class="fas fa-circle"></i> 12 active posts in Dhanmondi right now</span>
+    <span><i class="fas fa-circle"></i> Tutor found in Banani — O Level Physics</span>
+    <span><i class="fas fa-circle"></i> New post in Mirpur — Class 6 All Subjects</span>
+    <span><i class="fas fa-circle"></i> New post in Dhanmondi — Class 9 Science</span>
+    <span><i class="fas fa-circle"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
+    <span><i class="fas fa-circle"></i> 3 tutors from BUET &amp; DU registered today</span>
+    <span><i class="fas fa-circle"></i> Urgent tuition in Uttara — Class 8 Math</span>
+    <span><i class="fas fa-circle"></i> Post a tuition free — matched in 24 hours</span>
+    <span><i class="fas fa-circle"></i> 12 active posts in Dhanmondi right now</span>
+    <span><i class="fas fa-circle"></i> Tutor found in Banani — O Level Physics</span>
+    <span><i class="fas fa-circle"></i> New post in Mirpur — Class 6 All Subjects</span>
+  </div>
 </div>
 
-<!-- ═══ NAVBAR ═══ -->
-<nav class="navbar" id="navbar">
+<!-- NAVBAR -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
     <a href="index.html" class="logo">
-        <div class="logo-icon">R</div>
-        <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
+      <div class="logo-mark">R</div>
+      <span class="logo-name">Rajdhani <em>Tuition</em></span>
     </a>
     <div class="nav-links" id="navLinks">
-        <a href="index.html" class="active">Home</a>
-        <a href="tuition.html">Tuition Posts</a>
-        <a href="blog.html">Blog</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-cta"><i class="fas fa-plus"></i> Post Tuition</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="tuition.html">Posts</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-post"><i class="fas fa-plus"></i> Post Tuition</a>
     </div>
-    <div class="mobile-menu" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+    <div class="hamburger" onclick="toggleNav()" id="hamBtn">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
 
-<!-- ═══ HERO ═══ -->
+<!-- HERO -->
 <section class="hero" id="home">
-    <div class="hero-bg-circle hbc1"></div>
-    <div class="hero-bg-circle hbc2"></div>
-    <div class="hero-bg-circle hbc3"></div>
-
-    <div class="hero-inner">
-        <!-- LEFT -->
-        <div data-aos="fade-right" data-aos-duration="800">
-            <div class="hero-badge">
-                <i class="fas fa-shield-check"></i>
-                #1 Trusted Tuition Media in Dhaka
-            </div>
-            <h1 class="hero-title">
-                Find Your Perfect
-                <span class="line2">Home Tutor<br>in Dhaka</span>
-            </h1>
-            <p class="hero-subtitle">
-                Connecting students with verified, qualified tutors across all 30+ areas of Dhaka city. Fast matching, trusted tutors, zero hassle.
-            </p>
-            <div class="hero-btns">
-                <button class="btn-hero-primary" onclick="openModal('tutor')">
-                    <i class="fas fa-chalkboard-user"></i> Register as Tutor
-                </button>
-                <button class="btn-hero-outline" onclick="openModal('student')">
-                    <i class="fas fa-graduation-cap"></i> Find a Tutor
-                </button>
-            </div>
-            <div class="hero-stats">
-                <div class="hstat">
-                    <div class="hstat-num" id="heroTutors">1000+</div>
-                    <div class="hstat-label">Verified Tutors</div>
-                </div>
-                <div class="hstat">
-                    <div class="hstat-num" id="heroPosts">500+</div>
-                    <div class="hstat-label">Active Posts</div>
-                </div>
-                <div class="hstat">
-                    <div class="hstat-num">2K+</div>
-                    <div class="hstat-label">Happy Families</div>
-                </div>
-                <div class="hstat">
-                    <div class="hstat-num">24h</div>
-                    <div class="hstat-label">Avg Response</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT: Floating card -->
-        <div class="hero-right" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
-            <div class="hero-card-stack">
-                <div class="hero-main-card">
-                    <div class="card-header-strip">
-                        <span class="card-new-badge">NEW POST</span>
-                        <span class="card-salary">৳ 4,500/mo</span>
-                    </div>
-                    <div class="card-title-hero">Higher Math + Physics</div>
-                    <div class="card-area-hero"><i class="fas fa-map-marker-alt"></i> Dhanmondi, Dhaka</div>
-                    <div class="card-chips">
-                        <span class="chip">Class 9</span>
-                        <span class="chip">Science Group</span>
-                        <span class="chip">5 days/week</span>
-                        <span class="chip">Male Tutor</span>
-                    </div>
-                    <button class="card-apply-btn" onclick="window.location.href='tuition.html'"><i class="fas fa-hand-point-right"></i> Apply for This Tuition</button>
-                </div>
-
-                <div class="float-badge fb1">
-                    <i class="fas fa-user-check"></i>
-                    <span>100% Verified Tutors</span>
-                </div>
-                <div class="float-badge fb2">
-                    <i class="fas fa-bolt"></i>
-                    <span>Matched in 24 hours</span>
-                </div>
-                <div class="float-badge fb3">
-                    <i class="fas fa-shield-halved"></i>
-                    <span>Safe & Trusted</span>
-                </div>
-            </div>
-        </div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><div class="pulse"></div> #1 Tuition Platform in Dhaka</div>
+      <h1 class="hero-h1">Find Your<br><span class="grad">Perfect Tutor</span><br>in Dhaka</h1>
+      <p class="hero-sub">Connecting students with verified, qualified home tutors across all 30+ areas of Dhaka. Fast matching, trusted tutors, zero hassle.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openModal('tutor')"><i class="fas fa-chalkboard-user"></i> Register as Tutor</button>
+        <button class="btn-ghost" onclick="openModal('student')"><i class="fas fa-graduation-cap"></i> Find a Tutor</button>
+      </div>
+      <div class="hero-nums">
+        <div><div class="hnum-val">1000<span>+</span></div><div class="hnum-label">Verified Tutors</div></div>
+        <div><div class="hnum-val" id="heroPosts">—</div><div class="hnum-label">Active Posts</div></div>
+        <div><div class="hnum-val">2K<span>+</span></div><div class="hnum-label">Happy Families</div></div>
+      </div>
     </div>
+    <div class="hero-right">
+      <div class="badge-float bf1"><i class="fas fa-user-check"></i><span>100% Verified</span></div>
+      <div class="hero-card">
+        <div class="hc-top">
+          <div class="hc-live">LIVE POST</div>
+          <div class="hc-salary">৳ <span>4,500</span>/mo</div>
+        </div>
+        <div class="hc-subject">Higher Math + Physics</div>
+        <div class="hc-location"><i class="fas fa-map-marker-alt"></i> Dhanmondi, Dhaka</div>
+        <div class="hc-tags">
+          <span class="hc-tag">Class 9</span>
+          <span class="hc-tag">Science Group</span>
+          <span class="hc-tag">5 days/week</span>
+          <span class="hc-tag">Male Tutor</span>
+        </div>
+        <button class="hc-btn" onclick="location.href='tuition.html'"><i class="fas fa-arrow-right"></i> Apply for This Tuition</button>
+      </div>
+      <div class="badge-float bf2"><i class="fas fa-bolt"></i><span>Matched in 24h</span></div>
+      <div class="badge-float bf3"><i class="fas fa-shield-check"></i><span>Safe & Trusted</span></div>
+    </div>
+  </div>
 </section>
 
-<!-- ═══ HOW IT WORKS ═══ -->
-<section class="how-section" id="how">
-    <div class="how-inner">
-        <div class="how-header" data-aos="fade-up">
-            <div class="section-label">Simple Process</div>
-            <h2 class="section-title">How It <span>Works</span></h2>
-            <p class="section-desc">Get matched with the perfect tutor in 3 simple steps. No complicated process, no hidden fees.</p>
-        </div>
-        <div class="steps-grid">
-            <div class="step-card" data-aos="fade-up" data-aos-delay="0">
-                <div class="step-num">1</div>
-                <div class="step-title">Post Your Tuition</div>
-                <p class="step-desc">Fill out our simple Google Form with your requirements — class, subject, area, and preferred tutor type. Takes less than 2 minutes.</p>
-            </div>
-            <div class="step-card" data-aos="fade-up" data-aos-delay="150">
-                <div class="step-num">2</div>
-                <div class="step-title">We Find Tutors</div>
-                <p class="step-desc">Our team reviews your post and shares it with qualified, verified tutors in your area. Tutors apply directly with their details.</p>
-            </div>
-            <div class="step-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="step-num">3</div>
-                <div class="step-title">Start Learning</div>
-                <p class="step-desc">We connect you with the best matched tutor. Take a demo class and confirm. Most families get matched within 24 hours!</p>
-            </div>
-        </div>
+<!-- HOW IT WORKS -->
+<section class="sec how-sec" id="how">
+  <div class="sec-inner">
+    <div class="how-head reveal">
+      <div class="sec-tag">Simple Process</div>
+      <h2 class="sec-h">How It <span>Works</span></h2>
+      <p class="sec-sub">Get matched with the perfect tutor in 3 simple steps. No complicated process, no hidden fees.</p>
     </div>
+    <div class="how-steps">
+      <div class="how-line"></div>
+      <div class="step s1 reveal reveal-d1">
+        <div class="step-icon">01</div>
+        <h3>Post Your Tuition</h3>
+        <p>Fill our simple Google Form with your requirements — class, subject, area, preferred tutor type. Takes under 2 minutes.</p>
+      </div>
+      <div class="step s2 reveal reveal-d2">
+        <div class="step-icon">02</div>
+        <h3>We Find Tutors</h3>
+        <p>Our team reviews your post and shares it with qualified, verified tutors in your area. Tutors apply directly with their profiles.</p>
+      </div>
+      <div class="step s3 reveal reveal-d3">
+        <div class="step-icon">03</div>
+        <h3>Start Learning</h3>
+        <p>We connect you with the best matched tutor. Take a demo class and confirm. Most families get matched within 24 hours!</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ═══ LATEST POSTS ═══ -->
-<section class="latest-section" id="latest">
-    <div class="latest-inner">
-        <div class="latest-header" data-aos="fade-up">
-            <div>
-                <div class="section-label">Live Posts</div>
-                <h2 class="section-title">Recent <span>Tuition Posts</span></h2>
-            </div>
-            <a href="tuition.html" class="view-all-link">
-                View All Posts <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-        <div class="latest-grid" id="latestGrid">
-            <div style="background:white;border-radius:18px;padding:1.4rem;border:1.5px solid var(--border)">
-                <div class="skeleton" style="height:14px;width:40%;margin-bottom:10px"></div>
-                <div class="skeleton" style="height:20px;width:70%;margin-bottom:8px"></div>
-                <div class="skeleton" style="height:12px;width:50%;margin-bottom:16px"></div>
-                <div class="skeleton" style="height:70px;width:100%"></div>
-            </div>
-            <div style="background:white;border-radius:18px;padding:1.4rem;border:1.5px solid var(--border)">
-                <div class="skeleton" style="height:14px;width:35%;margin-bottom:10px"></div>
-                <div class="skeleton" style="height:20px;width:65%;margin-bottom:8px"></div>
-                <div class="skeleton" style="height:12px;width:45%;margin-bottom:16px"></div>
-                <div class="skeleton" style="height:70px;width:100%"></div>
-            </div>
-            <div style="background:white;border-radius:18px;padding:1.4rem;border:1.5px solid var(--border)">
-                <div class="skeleton" style="height:14px;width:30%;margin-bottom:10px"></div>
-                <div class="skeleton" style="height:20px;width:75%;margin-bottom:8px"></div>
-                <div class="skeleton" style="height:12px;width:55%;margin-bottom:16px"></div>
-                <div class="skeleton" style="height:70px;width:100%"></div>
-            </div>
-        </div>
+<!-- RECENT POSTS -->
+<section class="sec" id="latest">
+  <div class="sec-inner">
+    <div class="posts-head reveal">
+      <div>
+        <div class="sec-tag">Live Posts</div>
+        <h2 class="sec-h">Recent <span>Tuition Posts</span></h2>
+      </div>
+      <a href="tuition.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
     </div>
+    <div class="status-bar" id="homeStatusBar">
+      <div class="status-dot loading" id="homeStatusDot"></div>
+      <span id="homeStatusTxt">Loading live posts...</span>
+    </div>
+    <div class="posts-grid" id="homePostsGrid">
+      <div style="background:var(--card);border-radius:18px;padding:1.4rem;border:1px solid var(--border)">
+        <div class="skel" style="height:12px;width:35%;margin-bottom:10px"></div>
+        <div class="skel" style="height:18px;width:65%;margin-bottom:8px"></div>
+        <div class="skel" style="height:11px;width:45%;margin-bottom:14px"></div>
+        <div class="skel" style="height:60px;width:100%"></div>
+      </div>
+      <div style="background:var(--card);border-radius:18px;padding:1.4rem;border:1px solid var(--border)">
+        <div class="skel" style="height:12px;width:30%;margin-bottom:10px"></div>
+        <div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div>
+        <div class="skel" style="height:11px;width:50%;margin-bottom:14px"></div>
+        <div class="skel" style="height:60px;width:100%"></div>
+      </div>
+      <div style="background:var(--card);border-radius:18px;padding:1.4rem;border:1px solid var(--border)">
+        <div class="skel" style="height:12px;width:40%;margin-bottom:10px"></div>
+        <div class="skel" style="height:18px;width:60%;margin-bottom:8px"></div>
+        <div class="skel" style="height:11px;width:55%;margin-bottom:14px"></div>
+        <div class="skel" style="height:60px;width:100%"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ═══ STATS BANNER ═══ -->
-<div class="stats-banner">
-    <div class="stats-banner-inner">
-        <div class="stat-item" data-aos="zoom-in" data-aos-delay="0">
-            <div class="stat-number" id="countTutors">0<span>+</span></div>
-            <div class="stat-desc">Verified Tutors Registered</div>
-        </div>
-        <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
-            <div class="stat-number" id="countPosts">0<span>+</span></div>
-            <div class="stat-desc">Active Tuition Posts</div>
-        </div>
-        <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
-            <div class="stat-number">2<span>K+</span></div>
-            <div class="stat-desc">Families Successfully Matched</div>
-        </div>
-        <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
-            <div class="stat-number">30<span>+</span></div>
-            <div class="stat-desc">Areas Covered in Dhaka</div>
-        </div>
-    </div>
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-band-inner">
+    <div class="stat-it reveal"><div class="stat-n" id="sn1">1000<em>+</em></div><div class="stat-d">Verified Tutors Registered</div></div>
+    <div class="stat-it reveal reveal-d1"><div class="stat-n" id="sn2">—</div><div class="stat-d">Active Tuition Posts</div></div>
+    <div class="stat-it reveal reveal-d2"><div class="stat-n">2<em>K+</em></div><div class="stat-d">Families Successfully Matched</div></div>
+    <div class="stat-it reveal reveal-d3"><div class="stat-n">30<em>+</em></div><div class="stat-d">Areas Covered in Dhaka</div></div>
+  </div>
 </div>
 
-<!-- ═══ WHY US ═══ -->
-<section class="why-section">
+<!-- WHY US -->
+<section class="sec why-sec">
+  <div class="sec-inner">
     <div class="why-inner">
-        <div class="why-grid">
-            <div data-aos="fade-right">
-                <div class="section-label">Why Choose Us</div>
-                <h2 class="section-title" style="margin-bottom:1rem">Why <span>Rajdhani Tuition Media</span>?</h2>
-                <p class="section-desc" style="margin-bottom:2rem">We're not just a listing site — we actively match students with the right tutors and follow up until both sides are satisfied.</p>
-                <div class="why-list">
-                    <div class="why-item">
-                        <div class="why-icon wi1"><i class="fas fa-user-shield"></i></div>
-                        <div class="why-text">
-                            <h4>100% Verified Tutors</h4>
-                            <p>Every tutor is manually verified with their university ID and contact number before being listed on our platform.</p>
-                        </div>
-                    </div>
-                    <div class="why-item">
-                        <div class="why-icon wi2"><i class="fas fa-bolt"></i></div>
-                        <div class="why-text">
-                            <h4>Fast 24-Hour Matching</h4>
-                            <p>Most tuition posts are matched within 24 hours. Our team works every day to find the right tutor for you.</p>
-                        </div>
-                    </div>
-                    <div class="why-item">
-                        <div class="why-icon wi3"><i class="fas fa-hand-holding-heart"></i></div>
-                        <div class="why-text">
-                            <h4>Post for Free, Pay After Success</h4>
-                            <p>Posting a tuition is 100% free. Tutors only pay a small fee after they successfully get the tuition confirmed.</p>
-                        </div>
-                    </div>
-                    <div class="why-item">
-                        <div class="why-icon wi4"><i class="fas fa-map-marked-alt"></i></div>
-                        <div class="why-text">
-                            <h4>All 30+ Areas of Dhaka</h4>
-                            <p>We cover every major area — from Dhanmondi and Gulshan to Mirpur, Uttara, Mohammadpur and beyond.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div data-aos="fade-left">
-                <div class="why-visual">
-                    <div class="wv-title">How Tutors Get Matched</div>
-                    <div class="wv-sub">Our step-by-step process ensures quality</div>
-                    <div class="wv-steps">
-                        <div class="wv-step">
-                            <div class="wv-step-num">1</div>
-                            <div class="wv-step-text"><strong>Tutor Registers</strong> We verify their university ID and contact info</div>
-                        </div>
-                        <div class="wv-step">
-                            <div class="wv-step-num">2</div>
-                            <div class="wv-step-text"><strong>Post Goes Live</strong> Guardian's post is shared with eligible tutors in the area</div>
-                        </div>
-                        <div class="wv-step">
-                            <div class="wv-step-num">3</div>
-                            <div class="wv-step-text"><strong>Tutor Applies</strong> Interested tutors apply via our platform with their profile</div>
-                        </div>
-                        <div class="wv-step">
-                            <div class="wv-step-num">4</div>
-                            <div class="wv-step-text"><strong>We Connect</strong> We share the best CVs with the guardian and facilitate intro</div>
-                        </div>
-                        <div class="wv-step">
-                            <div class="wv-step-num">5</div>
-                            <div class="wv-step-text"><strong>Demo & Confirm</strong> Guardian takes a demo class and confirms the tutor</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <div>
+        <div class="sec-tag reveal">Why Choose Us</div>
+        <h2 class="sec-h reveal" style="margin-bottom:1rem">Why <span>Rajdhani?</span></h2>
+        <p class="sec-sub reveal" style="margin-bottom:2rem">We're not just a listing site — we actively match students with the right tutors and follow up until both sides are satisfied.</p>
+        <div class="why-items">
+          <div class="why-item reveal">
+            <div class="why-ico wi-a"><i class="fas fa-user-shield"></i></div>
+            <div class="why-txt"><h4>100% Verified Tutors</h4><p>Every tutor is manually verified with their university ID and contact number before listing.</p></div>
+          </div>
+          <div class="why-item reveal reveal-d1">
+            <div class="why-ico wi-b"><i class="fas fa-bolt"></i></div>
+            <div class="why-txt"><h4>Fast 24-Hour Matching</h4><p>Most tuition posts are matched within 24 hours. Our team works every day for you.</p></div>
+          </div>
+          <div class="why-item reveal reveal-d2">
+            <div class="why-ico wi-c"><i class="fas fa-hand-holding-heart"></i></div>
+            <div class="why-txt"><h4>Post Free, Pay After Success</h4><p>Posting is 100% free. Tutors pay only a small fee after tuition is confirmed.</p></div>
+          </div>
+          <div class="why-item reveal reveal-d3">
+            <div class="why-ico wi-d"><i class="fas fa-map-marked-alt"></i></div>
+            <div class="why-txt"><h4>All 30+ Areas of Dhaka</h4><p>From Dhanmondi and Gulshan to Mirpur, Uttara, Mohammadpur and beyond.</p></div>
+          </div>
         </div>
+      </div>
+      <div class="why-panel reveal">
+        <div class="wp-title">How Matching Works</div>
+        <div class="wp-sub">Our step-by-step process ensures quality</div>
+        <div class="wp-steps">
+          <div class="wp-step"><div class="wp-num">1</div><div class="wp-text"><strong>Tutor Registers</strong><span>We verify university ID & contact info</span></div></div>
+          <div class="wp-step"><div class="wp-num">2</div><div class="wp-text"><strong>Post Goes Live</strong><span>Guardian's post shared with eligible tutors</span></div></div>
+          <div class="wp-step"><div class="wp-num">3</div><div class="wp-text"><strong>Tutor Applies</strong><span>Interested tutors apply with full profile</span></div></div>
+          <div class="wp-step"><div class="wp-num">4</div><div class="wp-text"><strong>We Connect</strong><span>Best CVs shared with guardian</span></div></div>
+          <div class="wp-step"><div class="wp-num">5</div><div class="wp-text"><strong>Demo & Confirm</strong><span>Guardian takes demo class and confirms</span></div></div>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ═══ REGISTER ═══ -->
-<section class="register-section" id="register">
-    <div class="register-inner">
-        <div class="register-header" data-aos="fade-up">
-            <div class="section-label">Join Us Today</div>
-            <h2 class="section-title">Start Your <span>Journey</span></h2>
-            <p class="section-desc" style="margin:0 auto">Whether you're a tutor looking for students or a parent looking for a tutor — we've got you covered.</p>
-        </div>
-        <div class="register-grid">
-            <div class="reg-card tutor" data-aos="flip-left">
-                <div class="reg-icon"><i class="fas fa-chalkboard-user"></i></div>
-                <div class="reg-title">Are You a Tutor?</div>
-                <div class="reg-desc">Join 1000+ tutors already on our platform and start getting tuition leads in your area within 24 hours.</div>
-                <div class="reg-perks">
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Free registration, no upfront cost</div>
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Get leads in your exact area</div>
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Verified badge on your profile</div>
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Pay only after tuition is confirmed</div>
-                </div>
-                <button class="reg-btn" onclick="openModal('tutor')">
-                    <i class="fas fa-arrow-right"></i> Register as Tutor
-                </button>
-            </div>
-            <div class="reg-card student" data-aos="flip-right">
-                <div class="reg-icon"><i class="fas fa-user-graduate"></i></div>
-                <div class="reg-title">Need a Tutor?</div>
-                <div class="reg-desc">Post your tuition demand for free and let us find the best verified tutor in your area — fast.</div>
-                <div class="reg-perks">
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Post your demand 100% free</div>
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Get matched within 24 hours</div>
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Only verified tutors apply</div>
-                    <div class="reg-perk"><i class="fas fa-check-circle"></i> Take a free demo class first</div>
-                </div>
-                <button class="reg-btn" onclick="openModal('student')">
-                    <i class="fas fa-arrow-right"></i> Post Tuition Demand
-                </button>
-            </div>
-        </div>
+<!-- REGISTER -->
+<section class="sec" id="register">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <div class="sec-tag">Join Us Today</div>
+      <h2 class="sec-h">Start Your <span>Journey</span></h2>
+      <p class="sec-sub" style="margin:0 auto">Whether you're a tutor looking for students or a parent looking for a tutor — we've got you covered.</p>
     </div>
+    <div class="reg-grid">
+      <div class="reg-card tutor reveal">
+        <div class="reg-ico"><i class="fas fa-chalkboard-user"></i></div>
+        <div class="reg-title">Are You a Tutor?</div>
+        <div class="reg-desc">Join 1000+ tutors already on our platform and start getting tuition leads in your area within 24 hours.</div>
+        <div class="reg-perks">
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Free registration, no upfront cost</div>
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Get leads in your exact area</div>
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Verified badge on your profile</div>
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Pay only after tuition is confirmed</div>
+        </div>
+        <button class="reg-btn" onclick="openModal('tutor')"><i class="fas fa-arrow-right"></i> Register Free</button>
+      </div>
+      <div class="reg-card student reveal reveal-d2">
+        <div class="reg-ico"><i class="fas fa-user-graduate"></i></div>
+        <div class="reg-title">Need a Tutor?</div>
+        <div class="reg-desc">Post your tuition demand for free and let us find the best verified tutor in your area — fast.</div>
+        <div class="reg-perks">
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Post your demand 100% free</div>
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Get matched within 24 hours</div>
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Only verified tutors apply</div>
+          <div class="reg-perk"><i class="fas fa-check-circle"></i> Take a free demo class first</div>
+        </div>
+        <button class="reg-btn" onclick="openModal('student')"><i class="fas fa-arrow-right"></i> Post Tuition</button>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- ═══ AREAS ═══ -->
-<section class="areas-section">
-    <div class="areas-inner">
-        <div class="areas-header" data-aos="fade-up">
-            <div class="section-label">We Cover All Dhaka</div>
-            <h2 class="section-title">Our <span>Service Areas</span></h2>
-            <p class="section-desc" style="margin:0 auto">Active tuition posts and verified tutors in every major area of Dhaka city.</p>
-        </div>
-        <div class="areas-grid" data-aos="fade-up" data-aos-delay="100">
-            <a href="tuition.html" class="area-pill">Dhanmondi <span class="count">12</span></a>
-            <a href="tuition.html" class="area-pill">Gulshan <span class="count">9</span></a>
-            <a href="tuition.html" class="area-pill">Banani <span class="count">7</span></a>
-            <a href="tuition.html" class="area-pill">Uttara <span class="count">11</span></a>
-            <a href="tuition.html" class="area-pill">Mirpur <span class="count">8</span></a>
-            <a href="tuition.html" class="area-pill">Mohammadpur <span class="count">6</span></a>
-            <a href="tuition.html" class="area-pill">Bashundhara R/A <span class="count">5</span></a>
-            <a href="tuition.html" class="area-pill">Motijheel <span class="count">4</span></a>
-            <a href="tuition.html" class="area-pill">Malibagh <span class="count">5</span></a>
-            <a href="tuition.html" class="area-pill">Moghbazar <span class="count">3</span></a>
-            <a href="tuition.html" class="area-pill">Wari</a>
-            <a href="tuition.html" class="area-pill">Lalbagh</a>
-            <a href="tuition.html" class="area-pill">Agargaon</a>
-            <a href="tuition.html" class="area-pill">Banasree</a>
-            <a href="tuition.html" class="area-pill">Aftab Nagar</a>
-            <a href="tuition.html" class="area-pill">Baridhara</a>
-            <a href="tuition.html" class="area-pill">Basabo</a>
-            <a href="tuition.html" class="area-pill">Kalabagan</a>
-            <a href="tuition.html" class="area-pill">Shahbagh</a>
-            <a href="tuition.html" class="area-pill">Ramna</a>
-            <a href="tuition.html" class="area-pill">Hazaribagh</a>
-            <a href="tuition.html" class="area-pill">Kamrangirchar</a>
-            <a href="tuition.html" class="area-pill">Sadarghat</a>
-            <a href="tuition.html" class="area-pill">Chowk Bazar</a>
-            <a href="tuition.html" class="area-pill">Paltan</a>
-            <a href="tuition.html" class="area-pill">Dilkusha</a>
-            <a href="tuition.html" class="area-pill">Kakrail</a>
-            <a href="tuition.html" class="area-pill">Armanitola</a>
-            <a href="tuition.html" class="area-pill">Kamalapur</a>
-            <a href="tuition.html" class="area-pill">Bangla Bazar</a>
-        </div>
+<!-- AREAS -->
+<section class="sec areas-sec">
+  <div class="sec-inner">
+    <div style="text-align:center" class="reveal">
+      <div class="sec-tag">We Cover All Dhaka</div>
+      <h2 class="sec-h">Our <span>Service Areas</span></h2>
+      <p class="sec-sub" style="margin:0 auto">Active tuition posts and verified tutors in every major area of Dhaka.</p>
     </div>
+    <div class="areas-cloud reveal">
+      <a href="tuition.html" class="area-pill">Dhanmondi <span class="cnt">12</span></a>
+      <a href="tuition.html" class="area-pill">Gulshan <span class="cnt">9</span></a>
+      <a href="tuition.html" class="area-pill">Banani <span class="cnt">7</span></a>
+      <a href="tuition.html" class="area-pill">Uttara <span class="cnt">11</span></a>
+      <a href="tuition.html" class="area-pill">Mirpur <span class="cnt">8</span></a>
+      <a href="tuition.html" class="area-pill">Mohammadpur <span class="cnt">6</span></a>
+      <a href="tuition.html" class="area-pill">Bashundhara R/A <span class="cnt">5</span></a>
+      <a href="tuition.html" class="area-pill">Motijheel <span class="cnt">4</span></a>
+      <a href="tuition.html" class="area-pill">Malibagh <span class="cnt">5</span></a>
+      <a href="tuition.html" class="area-pill">Moghbazar <span class="cnt">3</span></a>
+      <a href="tuition.html" class="area-pill">Wari</a>
+      <a href="tuition.html" class="area-pill">Lalbagh</a>
+      <a href="tuition.html" class="area-pill">Agargaon</a>
+      <a href="tuition.html" class="area-pill">Banasree</a>
+      <a href="tuition.html" class="area-pill">Aftab Nagar</a>
+      <a href="tuition.html" class="area-pill">Baridhara</a>
+      <a href="tuition.html" class="area-pill">Basabo</a>
+      <a href="tuition.html" class="area-pill">Kalabagan</a>
+      <a href="tuition.html" class="area-pill">Shahbagh</a>
+      <a href="tuition.html" class="area-pill">Ramna</a>
+      <a href="tuition.html" class="area-pill">Hazaribagh</a>
+      <a href="tuition.html" class="area-pill">Kamrangirchar</a>
+      <a href="tuition.html" class="area-pill">Sadarghat</a>
+      <a href="tuition.html" class="area-pill">Chowk Bazar</a>
+      <a href="tuition.html" class="area-pill">Paltan</a>
+      <a href="tuition.html" class="area-pill">Dilkusha</a>
+      <a href="tuition.html" class="area-pill">Kakrail</a>
+      <a href="tuition.html" class="area-pill">Kamalapur</a>
+      <a href="tuition.html" class="area-pill">Bangla Bazar</a>
+    </div>
+  </div>
 </section>
 
-<!-- ═══ REVIEWS ═══ -->
-<section class="reviews-section">
-    <div class="reviews-inner">
-        <div class="reviews-header" data-aos="fade-up">
-            <div class="section-label">Testimonials</div>
-            <h2 class="section-title">What Our <span>Community Says</span></h2>
-        </div>
-        <div class="swiper mySwiper" data-aos="fade-up">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="review-card">
-                        <div class="review-quote">"</div>
-                        <p class="review-text">Found an excellent Math and Physics tutor for my son in Motijheel within just 2 days. The tutor is from BUET and explains very well. Highly recommended!</p>
-                        <div class="review-author-row">
-                            <div class="review-avatar av1">K</div>
-                            <div>
-                                <div class="review-name">Md. Kamal Hossain</div>
-                                <div class="review-role">Parent · Motijheel</div>
-                                <div class="review-stars">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="review-card">
-                        <div class="review-quote">"</div>
-                        <p class="review-text">As a tutor, I received 5 tuition requests in just one week after registering. The Pro plan is absolutely worth it — I got the guardian's number directly!</p>
-                        <div class="review-author-row">
-                            <div class="review-avatar av2">S</div>
-                            <div>
-                                <div class="review-name">Sumaiya Akter</div>
-                                <div class="review-role">Tutor · DU Student · Gulshan</div>
-                                <div class="review-stars">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="review-card">
-                        <div class="review-quote">"</div>
-                        <p class="review-text">Best tuition media in Dhaka. Found a female English tutor for my daughter in Dhanmondi in less than 24 hours. The process was so simple and quick!</p>
-                        <div class="review-author-row">
-                            <div class="review-avatar av3">F</div>
-                            <div>
-                                <div class="review-name">Farhana Begum</div>
-                                <div class="review-role">Parent · Dhanmondi</div>
-                                <div class="review-stars">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="review-card">
-                        <div class="review-quote">"</div>
-                        <p class="review-text">I was looking for an O Level tutor in Banani. Got 3 CVs within a day, all from NSU and BRAC students. Demo went great and my daughter confirmed one!</p>
-                        <div class="review-author-row">
-                            <div class="review-avatar av4">R</div>
-                            <div>
-                                <div class="review-name">Rafiqul Islam</div>
-                                <div class="review-role">Parent · Banani</div>
-                                <div class="review-stars">★★★★★</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="swiper-pagination"></div>
-        </div>
+<!-- REVIEWS -->
+<section class="sec">
+  <div class="sec-inner">
+    <div style="text-align:center;margin-bottom:2.5rem" class="reveal">
+      <div class="sec-tag">Testimonials</div>
+      <h2 class="sec-h">What Our <span>Community Says</span></h2>
     </div>
+    <div class="reviews-track">
+      <div class="review-card reveal"><div class="rv-q">"</div><p class="rv-text">Found an excellent Math and Physics tutor for my son in Motijheel within just 2 days. The tutor is from BUET and explains very well. Highly recommended!</p><div class="rv-author"><div class="rv-av av1">K</div><div><div class="rv-name">Md. Kamal Hossain</div><div class="rv-role">Parent · Motijheel</div><div class="rv-stars">★★★★★</div></div></div></div>
+      <div class="review-card reveal reveal-d1"><div class="rv-q">"</div><p class="rv-text">As a tutor, I received 5 tuition requests in just one week after registering. The Pro plan is absolutely worth it — I got the guardian's number directly!</p><div class="rv-author"><div class="rv-av av2">S</div><div><div class="rv-name">Sumaiya Akter</div><div class="rv-role">Tutor · DU Student · Gulshan</div><div class="rv-stars">★★★★★</div></div></div></div>
+      <div class="review-card reveal reveal-d2"><div class="rv-q">"</div><p class="rv-text">Best tuition media in Dhaka. Found a female English tutor for my daughter in Dhanmondi in less than 24 hours. So simple and quick!</p><div class="rv-author"><div class="rv-av av3">F</div><div><div class="rv-name">Farhana Begum</div><div class="rv-role">Parent · Dhanmondi</div><div class="rv-stars">★★★★★</div></div></div></div>
+      <div class="review-card reveal reveal-d3"><div class="rv-q">"</div><p class="rv-text">Got 3 CVs within a day for an O Level tutor in Banani — all from NSU and BRAC students. Demo went great and my daughter confirmed one!</p><div class="rv-author"><div class="rv-av av4">R</div><div><div class="rv-name">Rafiqul Islam</div><div class="rv-role">Parent · Banani</div><div class="rv-stars">★★★★★</div></div></div></div>
+    </div>
+  </div>
 </section>
 
-<!-- ═══ CTA ═══ -->
-<section class="cta-banner">
-    <div class="cta-inner" data-aos="zoom-in">
-        <h2 class="cta-title">Ready to Get Started?</h2>
-        <p class="cta-sub">Join thousands of tutors and families in Dhaka who trust Rajdhani Tuition Media for their education needs. It's free to post and free to register.</p>
-        <div class="cta-btns">
-            <button class="btn-cta-white" onclick="openModal('tutor')">
-                <i class="fas fa-chalkboard-user"></i> Register as Tutor
-            </button>
-            <button class="btn-cta-outline" onclick="openModal('student')">
-                <i class="fas fa-graduation-cap"></i> Post Tuition Demand
-            </button>
-        </div>
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-glow"></div>
+  <div class="cta-inner reveal">
+    <h2 class="cta-h">Ready to Get <span style="color:var(--red-l)">Started?</span></h2>
+    <p class="cta-sub">Join thousands of tutors and families in Dhaka who trust Rajdhani Tuition Media. Free to post, free to register.</p>
+    <div class="cta-btns">
+      <button class="btn-primary" onclick="openModal('tutor')"><i class="fas fa-chalkboard-user"></i> Register as Tutor</button>
+      <button class="btn-ghost" onclick="openModal('student')"><i class="fas fa-graduation-cap"></i> Post Tuition</button>
     </div>
+  </div>
 </section>
 
-<!-- ═══ FOOTER ═══ -->
+<!-- FOOTER -->
 <footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex">
-                    <div class="logo-icon">R</div>
-                    <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
-                </a>
-                <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
-                <div class="social-row">
-                    <a href="https://www.facebook.com/share/18Lwyd93w1/" class="social-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://wa.me/8801748914228" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:rajdhanituitionmedia@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="tuition.html">Tuition Posts</a>
-                <a href="blog.html">Blog</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="footer-col">
-                <h4>For Tutors</h4>
-                <a href="#register" onclick="openModal('tutor')">Register Free</a>
-                <a href="tuition.html">Browse Posts</a>
-                <a href="blog.html">Tutor Tips</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <p><i class="fab fa-whatsapp"></i> +880 1748-914228</p>
-                <p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p>
-                <p><i class="fab fa-facebook-f"></i> fb.com/RajdhaniTuitionMedia</p>
-            </div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">R</div><span class="logo-name">Rajdhani <em>Tuition</em></span></a>
+        <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
+        <div class="ft-socials">
+          <a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank" class="ft-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/8801748914228" target="_blank" class="ft-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:rajdhanituitionmedia@gmail.com" class="ft-social"><i class="fas fa-envelope"></i></a>
         </div>
-        <div class="footer-bottom">
-            <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
-            <span>Made with <i class="fas fa-heart" style="color:var(--accent)"></i> in Dhaka, Bangladesh</span>
-        </div>
+      </div>
+      <div class="ft-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="tuition.html">Tuition Posts</a><a href="blog.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="ft-col"><h4>For Tutors</h4><a href="#register" onclick="openModal('tutor')">Register Free</a><a href="tuition.html">Browse Posts</a><a href="blog.html">Tutor Tips</a></div>
+      <div class="ft-col"><h4>Contact</h4><p><i class="fab fa-whatsapp"></i>+880 1748-914228</p><p><i class="fas fa-envelope"></i>rajdhanituitionmedia@gmail.com</p><p><i class="fab fa-facebook-f"></i>fb.com/RajdhaniTuitionMedia</p></div>
     </div>
+    <div class="footer-bottom">
+      <span>© 2025 Rajdhani Tuition Media · All Rights Reserved</span>
+      <span>Made with <i class="fas fa-heart" style="color:var(--red-l)"></i> in Dhaka, Bangladesh</span>
+    </div>
+  </div>
 </footer>
 
-<!-- ═══ TUTOR MODAL ═══ -->
+<!-- TUTOR MODAL -->
 <div class="modal" id="tutorModal">
-    <div class="modal-box">
-        <div class="modal-hdr">
-            <h3><i class="fas fa-chalkboard-user" style="color:var(--accent);margin-right:8px"></i>Tutor Registration</h3>
-            <button class="modal-close" onclick="closeModal('tutorModal')"><i class="fas fa-times"></i></button>
-        </div>
-        <form id="tutorForm">
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Full Name *</label>
-                    <input type="text" id="tutorName" placeholder="Your full name" required>
-                </div>
-                <div class="form-group">
-                    <label>WhatsApp Number *</label>
-                    <input type="tel" id="tutorPhone" placeholder="01XXXXXXXXX" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>University / Institution (with ID) *</label>
-                <input type="text" id="tutorUniversity" placeholder="e.g. BUET - Student ID: 2001234" required>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Your Area *</label>
-                    <select id="tutorArea" required>
-                        <option value="">Select Area</option>
-                        <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option>
-                        <option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option>
-                        <option>Bashundhara R/A</option><option>Motijheel</option><option>Malibagh</option>
-                        <option>Moghbazar</option><option>Baridhara</option><option>Wari</option>
-                        <option>Lalbagh</option><option>Agargaon</option><option>Banasree</option>
-                        <option>Aftab Nagar</option><option>Basabo</option><option>Kalabagan</option>
-                        <option>Shahbagh</option><option>Ramna</option><option>Hazaribagh</option>
-                        <option>Kamrangirchar</option><option>Sadarghat</option><option>Chowk Bazar</option>
-                        <option>Paltan</option><option>Dilkusha</option><option>Kakrail</option>
-                        <option>Armanitola</option><option>Kamalapur</option><option>Bangla Bazar</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Subjects You Teach *</label>
-                    <input type="text" id="tutorSubjects" placeholder="e.g. Math, Physics, English" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>High School & College</label>
-                <input type="text" id="tutorSchool" placeholder="e.g. Dhaka College, Notre Dame">
-            </div>
-            <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Register Now — It's Free</button>
-        </form>
+  <div class="modal-box">
+    <div class="m-hdr">
+      <h3><i class="fas fa-chalkboard-user" style="color:var(--red-l);margin-right:8px"></i>Tutor Registration</h3>
+      <button class="m-close" onclick="closeModal('tutorModal')"><i class="fas fa-times"></i></button>
     </div>
+    <form id="tutorForm">
+      <div class="fg-row">
+        <div class="fg"><label>Full Name *</label><input type="text" id="tutorName" placeholder="Your full name" required></div>
+        <div class="fg"><label>WhatsApp *</label><input type="tel" id="tutorPhone" placeholder="01XXXXXXXXX" required></div>
+      </div>
+      <div class="fg"><label>University / Institution *</label><input type="text" id="tutorUniversity" placeholder="e.g. BUET — Student ID: 2001234" required></div>
+      <div class="fg-row">
+        <div class="fg"><label>Your Area *</label>
+          <select id="tutorArea" required>
+            <option value="">Select Area</option>
+            <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option><option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option><option>Bashundhara R/A</option><option>Motijheel</option><option>Malibagh</option><option>Moghbazar</option><option>Baridhara</option><option>Wari</option><option>Lalbagh</option><option>Agargaon</option><option>Banasree</option><option>Kalabagan</option><option>Shahbagh</option><option>Ramna</option>
+          </select>
+        </div>
+        <div class="fg"><label>Subjects *</label><input type="text" id="tutorSubjects" placeholder="e.g. Math, Physics" required></div>
+      </div>
+      <div class="fg"><label>High School & College</label><input type="text" id="tutorSchool" placeholder="e.g. Notre Dame, Dhaka College"></div>
+      <button type="submit" class="m-submit"><i class="fas fa-paper-plane"></i> Register Now — It's Free</button>
+    </form>
+  </div>
 </div>
 
-<!-- ═══ STUDENT MODAL ═══ -->
+<!-- STUDENT MODAL -->
 <div class="modal" id="studentModal">
-    <div class="modal-box">
-        <div class="modal-hdr">
-            <h3><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:8px"></i>Post Tuition Demand</h3>
-            <button class="modal-close" onclick="closeModal('studentModal')"><i class="fas fa-times"></i></button>
-        </div>
-        <form id="studentForm">
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Your Name *</label>
-                    <input type="text" id="studentName" placeholder="Guardian / Student name" required>
-                </div>
-                <div class="form-group">
-                    <label>WhatsApp Number *</label>
-                    <input type="tel" id="studentPhone" placeholder="01XXXXXXXXX" required>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Area *</label>
-                    <select id="studentArea" required>
-                        <option value="">Select Area</option>
-                        <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option>
-                        <option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option>
-                        <option>Bashundhara R/A</option><option>Motijheel</option><option>Malibagh</option>
-                        <option>Moghbazar</option><option>Baridhara</option><option>Wari</option>
-                        <option>Lalbagh</option><option>Agargaon</option><option>Banasree</option>
-                        <option>Aftab Nagar</option><option>Basabo</option><option>Kalabagan</option>
-                        <option>Shahbagh</option><option>Ramna</option><option>Hazaribagh</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Class / Level *</label>
-                    <input type="text" id="studentClass" placeholder="e.g. Class 9, HSC, O Level" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Subjects Needed *</label>
-                <input type="text" id="studentSubject" placeholder="e.g. Math, Physics, English" required>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Tutor Preference</label>
-                    <select id="studentGender">
-                        <option>Any</option><option>Male</option><option>Female</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Expected Salary (TK)</label>
-                    <input type="text" id="studentSalary" placeholder="e.g. 3000-4000">
-                </div>
-            </div>
-            <button type="submit" class="submit-btn gold-btn"><i class="fas fa-paper-plane"></i> Submit Demand — Free</button>
-        </form>
+  <div class="modal-box">
+    <div class="m-hdr">
+      <h3><i class="fas fa-graduation-cap" style="color:var(--amber-l);margin-right:8px"></i>Post Tuition Demand</h3>
+      <button class="m-close" onclick="closeModal('studentModal')"><i class="fas fa-times"></i></button>
     </div>
+    <form id="studentForm">
+      <div class="fg-row">
+        <div class="fg"><label>Your Name *</label><input type="text" id="studentName" placeholder="Guardian/Student name" required></div>
+        <div class="fg"><label>WhatsApp *</label><input type="tel" id="studentPhone" placeholder="01XXXXXXXXX" required></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Area *</label>
+          <select id="studentArea" required>
+            <option value="">Select Area</option>
+            <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option><option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option><option>Bashundhara R/A</option><option>Motijheel</option><option>Malibagh</option><option>Moghbazar</option><option>Baridhara</option><option>Wari</option><option>Lalbagh</option><option>Agargaon</option><option>Banasree</option><option>Kalabagan</option><option>Shahbagh</option><option>Ramna</option>
+          </select>
+        </div>
+        <div class="fg"><label>Class / Level *</label><input type="text" id="studentClass" placeholder="e.g. Class 9, HSC" required></div>
+      </div>
+      <div class="fg"><label>Subjects Needed *</label><input type="text" id="studentSubject" placeholder="e.g. Math, Physics, English" required></div>
+      <div class="fg-row">
+        <div class="fg"><label>Tutor Preference</label><select id="studentGender"><option>Any</option><option>Male</option><option>Female</option></select></div>
+        <div class="fg"><label>Expected Salary (TK)</label><input type="text" id="studentSalary" placeholder="e.g. 3000-4000"></div>
+      </div>
+      <button type="submit" class="m-submit amber"><i class="fas fa-paper-plane"></i> Submit — Free</button>
+    </form>
+  </div>
 </div>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script>
-// ── CONFIGURATION for Rajdhani Tuition Media ──
-const API_URL = "https://script.google.com/macros/s/AKfycbz8VkiGUnVsUxMaKS1B9ZVg5kaUuzQOytcNqrWaIA7nDedHGk3EZtPXXqheS7Kx0uZL/exec";
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8VkiGUnVsUxMaKS1B9ZVg5kaUuzQOytcNqrWaIA7nDedHGk3EZtPXXqheS7Kx0uZL/exec";
+// ═══════════════════════════════════════════════
+// RAJDHANI TUITION MEDIA — FIXED & UPGRADED JS
+// API URL: correct and single source of truth
+// ═══════════════════════════════════════════════
+const API = "https://script.google.com/macros/s/AKfycby2tWzYR2DfFLcTOMwgBWmX66SdXVfw3xcYHqRojZVtBd4TmwsAzb_MJDW5xR7hLmi3/exec";
 
-// ── DUMMY POSTS ──
-const DUMMY_POSTS = [
-    { id:'D1', className:'Class 9', subjects:'Higher Math, Physics', area:'Dhanmondi', duration:'5 days/week', gender:'Male', salaryRange:'4000-5000 TK/month', timestamp: new Date(Date.now()-20*60000).toISOString(), urgent:true },
-    { id:'D2', className:'HSC 1st Year', subjects:'Chemistry, Biology', area:'Gulshan 2', duration:'4 days/week', gender:'Female', salaryRange:'5000-6000 TK/month', timestamp: new Date(Date.now()-2*3600000).toISOString(), urgent:false },
-    { id:'D3', className:'O Level', subjects:'Mathematics, Physics', area:'Banani', duration:'3 days/week', gender:'Male', salaryRange:'8000-10000 TK/month', timestamp: new Date(Date.now()-4*3600000).toISOString(), urgent:true },
-    { id:'D4', className:'Class 7', subjects:'All Subjects', area:'Uttara', duration:'6 days/week', gender:'Any', salaryRange:'3000-3500 TK/month', timestamp: new Date(Date.now()-7*3600000).toISOString(), urgent:false },
-    { id:'D5', className:'Class 10 (SSC)', subjects:'Bangla, English, Math', area:'Mirpur-10', duration:'5 days/week', gender:'Female', salaryRange:'3500-4000 TK/month', timestamp: new Date(Date.now()-10*3600000).toISOString(), urgent:false },
-    { id:'D6', className:'A Level', subjects:'Economics, Accounting', area:'Baridhara', duration:'3 days/week', gender:'Any', salaryRange:'10000-12000 TK/month', timestamp: new Date(Date.now()-14*3600000).toISOString(), urgent:false },
+const DUMMY = [
+  {id:'D1',className:'Class 9',subjects:'Higher Math, Physics',area:'Dhanmondi',duration:'5 days/week',gender:'Male',salaryRange:'4000-5000 TK/month',timestamp:new Date(Date.now()-20*6e4).toISOString(),urgent:true},
+  {id:'D2',className:'HSC 1st Year',subjects:'Chemistry, Biology',area:'Gulshan 2',duration:'4 days/week',gender:'Female',salaryRange:'5000-6000 TK/month',timestamp:new Date(Date.now()-2*36e5).toISOString(),urgent:false},
+  {id:'D3',className:'O Level',subjects:'Mathematics, Physics',area:'Banani',duration:'3 days/week',gender:'Male',salaryRange:'8000-10000 TK/month',timestamp:new Date(Date.now()-4*36e5).toISOString(),urgent:true},
+  {id:'D4',className:'Class 7',subjects:'All Subjects',area:'Uttara',duration:'6 days/week',gender:'Any',salaryRange:'3000-3500 TK/month',timestamp:new Date(Date.now()-7*36e5).toISOString(),urgent:false},
+  {id:'D5',className:'SSC',subjects:'Bangla, English, Math',area:'Mirpur',duration:'5 days/week',gender:'Female',salaryRange:'3500-4000 TK/month',timestamp:new Date(Date.now()-10*36e5).toISOString(),urgent:false},
+  {id:'D6',className:'A Level',subjects:'Economics, Accounting',area:'Baridhara',duration:'3 days/week',gender:'Any',salaryRange:'10000-12000 TK/month',timestamp:new Date(Date.now()-14*36e5).toISOString(),urgent:false},
 ];
 
-// ── TIME AGO ──
-function timeAgo(ts) {
-    if (!ts) return 'Recently';
-    const diff = Date.now() - new Date(ts);
-    const m = Math.floor(diff/60000), h = Math.floor(diff/3600000), d = Math.floor(diff/86400000);
-    if (m < 1) return '<span style="color:var(--success);font-weight:700">Just now</span>';
-    if (m < 60) return `<span style="color:var(--success);font-weight:700">${m}m ago</span>`;
-    if (h < 24) return `${h}h ago`;
-    return `${d}d ago`;
+// ── cursor ──
+const cur=document.getElementById('cursor'),curR=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-5+'px';cur.style.top=my-5+'px';});
+(function animCur(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;curR.style.left=rx-19+'px';curR.style.top=ry-19+'px';requestAnimationFrame(animCur);})();
+document.querySelectorAll('a,button,.area-pill').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2)';curR.style.transform='scale(1.5)';curR.style.borderColor='rgba(198,40,40,0.8)';});el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';curR.style.transform='scale(1)';curR.style.borderColor='rgba(198,40,40,0.5)';});});
+
+// ── scroll reveal ──
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── navbar ──
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>60));
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');}
+
+// ── time ago ──
+function ago(ts){
+  if(!ts)return'Recently';
+  const d=Date.now()-new Date(ts),m=Math.floor(d/6e4),h=Math.floor(d/36e5),dy=Math.floor(d/864e5);
+  if(m<1)return'<span style="color:#00C896;font-weight:600">Just now</span>';
+  if(m<60)return`<span style="color:#00C896;font-weight:600">${m}m ago</span>`;
+  if(h<24)return`${h}h ago`;
+  return`${dy}d ago`;
+}
+function isNew(ts){return ts&&(Date.now()-new Date(ts))<864e5;}
+
+// ── render post card (home) ──
+function renderHomeCard(p){
+  const subj=(p.subjects||'N/A').split(',').map(s=>s.trim()).slice(0,2).join(' · ');
+  const badge=p.urgent?`<span class="badge-urg"><i class="fas fa-fire"></i> URGENT</span>`:isNew(p.timestamp)?`<span class="badge-new">● NEW</span>`:'';
+  const sal=(p.salaryRange||'Negotiable').replace(/\s?TK\/month/gi,'');
+  return`<div class="post-card${p.urgent?' urgent':''}" onclick="location.href='tuition.html'">
+    <div class="pc-top"><div class="pc-badges">${badge}</div><div class="pc-time">${ago(p.timestamp)}</div></div>
+    <div class="pc-subject">${subj}</div>
+    <div class="pc-class"><i class="fas fa-graduation-cap"></i>${p.className||p.classLevel||'N/A'}</div>
+    <div class="pc-rows">
+      <div class="pc-row"><i class="fas fa-map-marker-alt"></i>${p.area||'Dhaka'}</div>
+      <div class="pc-row"><i class="fas fa-calendar-week"></i>${p.duration||'N/A'}</div>
+      <div class="pc-row"><i class="fas fa-venus-mars"></i>${p.gender||'Any'} Tutor</div>
+    </div>
+    <div class="pc-foot">
+      <div class="pc-salary">${sal}<em> TK/mo</em></div>
+      <button class="pc-apply">Apply Now</button>
+    </div>
+  </div>`;
 }
 
-function isNew(ts) { return ts && (Date.now() - new Date(ts)) < 24*3600000; }
-function isUrgent(p) { return p.urgent || false; }
-
-// ── RENDER LATEST CARDS ──
-function renderLatest(posts) {
-    const grid = document.getElementById('latestGrid');
-    const show = posts.slice(0, 6);
-    grid.innerHTML = show.map(post => {
-        const subjects = (post.subjects||'N/A').split(',').map(s=>s.trim()).slice(0,2).join(' & ');
-        const badge = isUrgent(post) ? '<span class="lc-badge urgent"><i class="fas fa-fire"></i> URGENT</span>'
-                    : isNew(post.timestamp) ? '<span class="lc-badge new"><i class="fas fa-circle" style="font-size:.45rem"></i> NEW</span>'
-                    : '';
-        return `
-        <div class="latest-card" onclick="window.location.href='tuition.html'">
-            <div class="lc-top">
-                <div>${badge}</div>
-                <div class="lc-time">${timeAgo(post.timestamp)}</div>
-            </div>
-            <div class="lc-subject">${subjects}</div>
-            <div class="lc-class"><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:5px"></i>${post.className||post.classLevel||'N/A'}</div>
-            <div class="lc-details">
-                <div class="lc-row"><i class="fas fa-map-marker-alt"></i> ${post.area||'Dhaka'}</div>
-                <div class="lc-row"><i class="fas fa-calendar-week"></i> ${post.duration||'N/A'}</div>
-                <div class="lc-row"><i class="fas fa-venus-mars"></i> ${post.gender||'Any'} Tutor</div>
-            </div>
-            <div class="lc-footer">
-                <div class="lc-salary">${(post.salaryRange||'Negotiable').replace(' TK/month','').replace('TK/month','')}<span style="font-size:0.7rem;font-weight:400;color:var(--muted)"> TK/mo</span></div>
-                <button class="lc-apply">Apply Now</button>
-            </div>
-        </div>`;
-    }).join('');
-}
-
-// ── COUNTER ANIMATION ──
-function animateCount(el, target, suffix='') {
-    let start = 0;
-    const duration = 2000;
-    const step = target / (duration / 16);
-    const timer = setInterval(() => {
-        start += step;
-        if (start >= target) { start = target; clearInterval(timer); }
-        el.innerHTML = Math.floor(start) + '<span>' + suffix + '</span>';
-    }, 16);
-}
-
-let counted = false;
-function tryCount() {
-    if (counted) return;
-    const el = document.getElementById('countTutors');
-    const rect = el?.getBoundingClientRect();
-    if (rect && rect.top < window.innerHeight) {
-        counted = true;
-        animateCount(document.getElementById('countTutors'), 1000, '+');
-        animateCount(document.getElementById('countPosts'), 500, '+');
+// ── load home posts ──
+async function loadHomePosts(){
+  const grid=document.getElementById('homePostsGrid');
+  const dot=document.getElementById('homeStatusDot');
+  const txt=document.getElementById('homeStatusTxt');
+  // show dummies first
+  grid.innerHTML=DUMMY.slice(0,6).map(renderHomeCard).join('');
+  try{
+    const res=await fetch(`${API}?action=getPosts&t=${Date.now()}`,{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    if(Array.isArray(data)&&data.length>0){
+      const merged=[...data,...DUMMY];
+      grid.innerHTML=merged.slice(0,6).map(renderHomeCard).join('');
+      document.getElementById('heroPosts').innerHTML=data.length+'<span style="color:var(--red-l)">+</span>';
+      document.getElementById('sn2').innerHTML=data.length+'<em>+</em>';
+      dot.className='status-dot';
+      txt.textContent=`${data.length} live posts loaded`;
+      // re-observe new cards
+      document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+      console.log('✅',data.length,'posts from Google Sheets');
+    }else{
+      document.getElementById('heroPosts').innerHTML=DUMMY.length+'<span style="color:var(--red-l)">+</span>';
+      document.getElementById('sn2').innerHTML=DUMMY.length+'<em>+</em>';
+      dot.className='status-dot';txt.textContent='Sample posts shown';
     }
+  }catch(e){
+    console.warn('API error:',e.message);
+    dot.className='status-dot err';txt.textContent='Showing sample posts';
+    document.getElementById('heroPosts').innerHTML=DUMMY.length+'<span style="color:var(--red-l)">+</span>';
+  }
 }
 
-// ── LOAD POSTS ──
-async function loadLatest() {
-    let posts = [...DUMMY_POSTS];
-    renderLatest(posts);
-    document.getElementById('heroPosts').textContent = posts.length + '+';
+// ── modals ──
+function openModal(t){document.getElementById(t+'Modal').classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
 
-    if (API_URL !== "#") {
-        try {
-            const res = await fetch(API_URL + '?action=getPosts&t=' + Date.now());
-            const real = await res.json();
-            if (real && real.length > 0) {
-                posts = [...real, ...DUMMY_POSTS];
-                renderLatest(posts);
-                document.getElementById('heroPosts').textContent = posts.length + '+';
-            }
-        } catch(e) {}
-    }
-}
-
-// ── MODALS ──
-function openModal(type) {
-    document.getElementById(type + 'Modal').classList.add('open');
-}
-function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-}
-document.querySelectorAll('.modal').forEach(m => {
-    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+// ── tutor form ──
+document.getElementById('tutorForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=this.querySelector('button');btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Submitting...';btn.disabled=true;
+  const d={type:'tutor',name:document.getElementById('tutorName').value,phone:document.getElementById('tutorPhone').value,university:document.getElementById('tutorUniversity').value,area:document.getElementById('tutorArea').value,subjects:document.getElementById('tutorSubjects').value,highSchool:document.getElementById('tutorSchool').value,timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})};
+  try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});}catch(err){}
+  closeModal('tutorModal');this.reset();
+  btn.innerHTML='<i class="fas fa-paper-plane"></i> Register Now — It\'s Free';btn.disabled=false;
+  alert('✅ Registration successful!\n\nWelcome to Rajdhani Tuition Media! We will contact you on WhatsApp within 24 hours.');
 });
 
-// ── FORM SUBMIT ──
-document.getElementById('tutorForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('button'); btn.textContent = 'Submitting...'; btn.disabled = true;
-    const data = {
-        type: 'tutor',
-        name: document.getElementById('tutorName').value,
-        phone: document.getElementById('tutorPhone').value,
-        university: document.getElementById('tutorUniversity').value,
-        area: document.getElementById('tutorArea').value,
-        subjects: document.getElementById('tutorSubjects').value,
-        highSchool: document.getElementById('tutorSchool').value,
-        timestamp: new Date().toLocaleString('en-BD', {timeZone:'Asia/Dhaka'})
-    };
-    
-    let tutors = JSON.parse(localStorage.getItem('rajdhani_tutors') || '[]');
-    tutors.push(data);
-    localStorage.setItem('rajdhani_tutors', JSON.stringify(tutors));
-    
-    if (GOOGLE_SCRIPT_URL !== "#") {
-        try { await fetch(GOOGLE_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }); } catch(err) {}
-    }
-    
-    closeModal('tutorModal');
-    this.reset();
-    btn.textContent = 'Register Now — It\'s Free'; btn.disabled = false;
-    alert('✅ Registration successful!\n\nWelcome to Rajdhani Tuition Media! We will contact you on WhatsApp within 24 hours with tuition opportunities in your area.');
+// ── student form ──
+document.getElementById('studentForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=this.querySelector('button');btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Submitting...';btn.disabled=true;
+  const d={type:'student',name:document.getElementById('studentName').value,phone:document.getElementById('studentPhone').value,area:document.getElementById('studentArea').value,className:document.getElementById('studentClass').value,subject:document.getElementById('studentSubject').value,gender:document.getElementById('studentGender').value,salary:document.getElementById('studentSalary').value,timestamp:new Date().toLocaleString('en-BD',{timeZone:'Asia/Dhaka'})};
+  try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});}catch(err){}
+  closeModal('studentModal');this.reset();
+  btn.innerHTML='<i class="fas fa-paper-plane"></i> Submit — Free';btn.disabled=false;
+  alert('✅ Tuition demand submitted!\n\nWe will find the best tutor and contact you on WhatsApp within 24 hours.');
 });
 
-document.getElementById('studentForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('button'); btn.textContent = 'Submitting...'; btn.disabled = true;
-    const data = {
-        type: 'student',
-        name: document.getElementById('studentName').value,
-        phone: document.getElementById('studentPhone').value,
-        area: document.getElementById('studentArea').value,
-        className: document.getElementById('studentClass').value,
-        subject: document.getElementById('studentSubject').value,
-        gender: document.getElementById('studentGender').value,
-        salary: document.getElementById('studentSalary').value,
-        timestamp: new Date().toLocaleString('en-BD', {timeZone:'Asia/Dhaka'})
-    };
-    
-    let students = JSON.parse(localStorage.getItem('rajdhani_students') || '[]');
-    students.push(data);
-    localStorage.setItem('rajdhani_students', JSON.stringify(students));
-    
-    if (GOOGLE_SCRIPT_URL !== "#") {
-        try { await fetch(GOOGLE_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }); } catch(err) {}
-    }
-    
-    closeModal('studentModal');
-    this.reset();
-    btn.textContent = 'Submit Demand — Free'; btn.disabled = false;
-    alert('✅ Tuition demand submitted!\n\nWe will find the best tutor for you and contact you on WhatsApp within 24 hours. Thank you!');
-});
-
-// ── NAV ──
-function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
-
-window.addEventListener('scroll', () => {
-    const nav = document.getElementById('navbar');
-    nav.classList.toggle('scrolled', window.scrollY > 50);
-    tryCount();
-});
-
-// NOTE: Post Tuition button already has direct link in HTML
-// No JavaScript needed for it - it opens Google Form directly
-
-// ── AOS + SWIPER ──
-AOS.init({ duration: 750, once: true, offset: 80 });
-
-new Swiper('.mySwiper', {
-    slidesPerView: 1,
-    spaceBetween: 20,
-    pagination: { el: '.swiper-pagination', clickable: true },
-    autoplay: { delay: 4000, disableOnInteraction: false },
-    breakpoints: {
-        640: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 }
-    }
-});
-
-// ── INIT ──
-loadLatest();
+loadHomePosts();
+setInterval(loadHomePosts,120000);
 </script>
 </body>
 </html>

@@ -1,576 +1,294 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>About Us - Rajdhani Tuition Media | Trusted Tuition Media in Dhaka</title>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #D84315;
-            --primary-dark: #BF360C;
-            --primary-light: #FF7043;
-            --primary-soft: #FFAB91;
-            --accent: #FFAB91;
-            --bg: #FFF5F0;
-            --white: #ffffff;
-            --text: #3E2723;
-            --muted: #8D6E63;
-            --border: #FBE9E7;
-            --success: #10b981;
-            --radius: 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Rajdhani Tuition Media | Trusted Tuition Platform in Dhaka</title>
+<meta name="description" content="Learn about Rajdhani Tuition Media - Bangladesh's most trusted tuition media platform connecting verified tutors with students across Dhaka.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --red:#C62828;--red-d:#8B0000;--red-l:#FF5252;
+  --amber:#FF6F00;--amber-l:#FFB300;
+  --bg:#0A0A0B;--bg2:#111113;--bg3:#18181C;
+  --card:#1C1C20;--card2:#222228;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#F0EDE8;--text2:#9A9490;--text3:#5A5652;
+  --success:#00C896;--radius:16px;
+  --glow:rgba(198,40,40,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* Custom cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red-l);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(198,40,40,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:screen;}
 
-        body {
-            font-family: 'Lexend', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 
-        /* Ticker - Softer */
-        .ticker-wrap {
-            background: var(--primary-dark);
-            padding: 8px 0;
-            overflow: hidden;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1100;
-        }
-        .ticker-track {
-            display: flex;
-            gap: 3.5rem;
-            animation: tick 40s linear infinite;
-            white-space: nowrap;
-        }
-        .ticker-track span { font-size: 0.75rem; color: rgba(255,255,255,0.88); font-weight: 500; letter-spacing: 0.3px; }
-        .ticker-track span i { color: var(--primary-soft); margin-right: 5px; }
-        @keyframes tick {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
+/* Ticker */
+.ticker{background:var(--red-d);padding:7px 0;overflow:hidden;position:fixed;top:0;width:100%;z-index:1100;border-bottom:1px solid rgba(255,82,82,0.2);}
+.ticker-inner{display:flex;gap:4rem;animation:ticker 50s linear infinite;white-space:nowrap;}
+.ticker-inner span{font-size:0.72rem;color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.3px;}
+.ticker-inner span i{color:var(--amber-l);margin-right:6px;font-size:0.5rem;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        /* Navbar - Softer */
-        .navbar {
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(16px);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 32px;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .navbar.scrolled {
-            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
-            padding: 0.7rem 5%;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            border-radius: 11px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 900; color: white; font-size: 1.1rem;
-        }
-        .logo-text { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
-        .logo-text span { color: var(--primary); }
-        .nav-links { display: flex; gap: 1.8rem; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.88rem; transition: color 0.2s; position: relative; }
-        .nav-links a::after {
-            content:''; position: absolute; bottom:-3px; left:0; width:0; height:2px;
-            background: var(--primary); transition: width 0.3s; border-radius: 2px;
-        }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
-        .mobile-menu { display: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+/* Navbar */
+.nav{position:fixed;top:31px;width:100%;z-index:1000;transition:all 0.4s;}
+.nav-inner{max-width:1320px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav.scrolled .nav-inner{background:rgba(10,10,11,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.75rem 2rem;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--amber));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:1rem;position:relative;overflow:hidden;}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:-0.3px;}
+.logo-name em{color:var(--red-l);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:0.25rem;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);}
+.nav-post{background:var(--red)!important;color:#fff!important;padding:9px 20px!important;border-radius:50px!important;font-weight:600!important;transition:all 0.2s!important;}
+.nav-post:hover{background:var(--red-d)!important;transform:translateY(-1px);box-shadow:0 4px 20px var(--glow)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s;}
 
-        /* Page Header - Softer Gradient */
-        .page-header {
-            padding: 9rem 5% 3rem;
-            margin-top: 32px;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-        .page-header::before {
-            content: '';
-            position: absolute;
-            top: -50%; right: -10%;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(255,171,145,0.2) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .page-header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: white;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .page-header p {
-            color: rgba(255,255,255,0.9);
-            font-size: 1rem;
-            position: relative;
-            z-index: 1;
-        }
+/* Page Header */
+.page-header{padding:8rem 2rem 3rem;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,black 30%,transparent 80%);}
+.header-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(198,40,40,0.12) 0%,transparent 65%);pointer-events:none;}
+.page-header-inner{max-width:1320px;margin:0 auto;position:relative;z-index:1;text-align:center;}
+.page-header h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;}
+.page-header h1 span{color:var(--red-l);}
+.page-header p{color:var(--text3);font-size:0.9rem;margin-top:0.5rem;}
 
-        /* About Content */
-        .about-content {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
+/* About Content */
+.about-content{max-width:1320px;margin:0 auto;padding:2rem 2rem 4rem;}
 
-        /* About Section - Softer Cards */
-        .about-section {
-            background: var(--white);
-            border-radius: 24px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .about-section:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(216,67,21,0.08);
-            border-color: var(--primary-soft);
-        }
-        .about-section h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .about-section h2 i {
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
-        .about-section p {
-            color: var(--muted);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
+/* Mission Vision Grid */
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem;}
+.mission-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;text-align:center;transition:all 0.3s;}
+.mission-card:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.mission-card i{font-size:2.5rem;color:var(--red-l);margin-bottom:1rem;}
+.mission-card h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:0.8rem;}
+.mission-card p{color:var(--text2);font-size:0.88rem;line-height:1.7;}
 
-        /* Mission Vision Cards - Softer */
-        .mission-vision {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-        .mv-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .mv-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--primary-light);
-            box-shadow: 0 15px 30px rgba(216,67,21,0.08);
-        }
-        .mv-card i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-        .mv-card h3 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 0.75rem;
-        }
-        .mv-card p {
-            color: var(--muted);
-            line-height: 1.6;
-            font-size: 0.9rem;
-        }
+/* Stats Container */
+.stats-container{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:3rem;}
+.stat-box{background:linear-gradient(135deg,var(--bg3),var(--card));border:1px solid var(--border);border-radius:20px;padding:2rem;text-align:center;transition:all 0.3s;}
+.stat-box:hover{border-color:var(--red-l);transform:translateY(-4px);}
+.stat-box .number{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;color:var(--text);}
+.stat-box .number span{color:var(--red-l);}
+.stat-box .label{font-size:0.8rem;color:var(--text3);margin-top:8px;}
 
-        /* Stats Container - Softer Gradient */
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 3rem 0;
-        }
-        .stat-box {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            padding: 2rem;
-            border-radius: 24px;
-            text-align: center;
-            color: white;
-            transition: all 0.3s;
-            box-shadow: 0 8px 20px rgba(216,67,21,0.2);
-        }
-        .stat-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(216,67,21,0.3);
-        }
-        .stat-box .number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-        }
-        .stat-box .label {
-            font-size: 0.9rem;
-            opacity: 0.92;
-        }
+/* About Section */
+.about-section{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2rem;margin-bottom:2rem;transition:all 0.3s;}
+.about-section:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-4px);}
+.about-section h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:1.2rem;display:flex;align-items:center;gap:10px;}
+.about-section h2 i{color:var(--red-l);font-size:1.6rem;}
+.about-section p{color:var(--text2);font-size:0.92rem;line-height:1.7;margin-bottom:1rem;}
 
-        /* Why Choose Us List - Softer */
-        .why-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        .why-item {
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-            padding: 1rem;
-            background: var(--bg);
-            border-radius: 16px;
-            transition: all 0.3s;
-        }
-        .why-item:hover {
-            background: var(--white);
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-        }
-        .why-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(216,67,21,0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: var(--primary);
-            flex-shrink: 0;
-        }
-        .why-text h4 {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 0.3rem;
-            font-size: 1rem;
-        }
-        .why-text p {
-            font-size: 0.85rem;
-            color: var(--muted);
-            line-height: 1.5;
-        }
+/* Why Choose Us Grid */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem;}
+.why-item{display:flex;gap:1rem;align-items:flex-start;padding:1rem;background:var(--bg3);border-radius:16px;transition:all 0.3s;}
+.why-item:hover{transform:translateX(5px);background:rgba(198,40,40,0.05);}
+.why-icon{width:48px;height:48px;background:rgba(198,40,40,0.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--red-l);flex-shrink:0;}
+.why-text h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.3rem;font-size:0.95rem;}
+.why-text p{font-size:0.8rem;color:var(--text3);line-height:1.5;}
 
-        /* Footer - Softer */
-        .footer {
-            background: var(--primary-dark);
-            color: rgba(255,255,255,0.7);
-            padding: 3rem 5% 1.5rem;
-            margin-top: 2rem;
-        }
-        .footer-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-        .footer-brand .logo { margin-bottom: 1rem; display: inline-flex; }
-        .footer-brand .logo-text { color: white; }
-        .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 260px; margin-bottom: 1rem; color: rgba(255,255,255,0.75); }
-        .social-row { display: flex; gap: 0.7rem; }
-        .social-btn {
-            width: 36px; height: 36px;
-            background: rgba(255,255,255,0.12);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.8);
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .social-btn:hover { background: var(--primary-light); color: white; transform: translateY(-2px); }
-        .footer-col h4 { color: white; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem; }
-        .footer-col a { display: block; color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; margin-bottom: 0.5rem; transition: color 0.2s; }
-        .footer-col a:hover { color: var(--primary-soft); }
-        .footer-col p { font-size: 0.85rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.65); }
-        .footer-col p i { color: var(--primary-soft); margin-right: 6px; }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-        }
+/* Footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 2rem;margin-top:3rem;}
+.footer-inner{max-width:1320px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.ft-brand p{font-size:0.82rem;color:var(--text3);line-height:1.6;max-width:260px;margin:1rem 0 1rem;}
+.ft-socials{display:flex;gap:0.6rem;}
+.ft-social{width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.85rem;text-decoration:none;transition:all 0.2s;}
+.ft-social:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
+.ft-col h4{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:1rem;}
+.ft-col a{display:block;color:var(--text3);text-decoration:none;font-size:0.8rem;margin-bottom:0.4rem;transition:color 0.2s;}
+.ft-col a:hover{color:var(--text);}
+.ft-col p{font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem;}
+.ft-col p i{color:var(--red-l);margin-right:6px;width:16px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.75rem;color:var(--text3);}
 
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-        }
-        @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 4%; }
-            .nav-links { display: none; }
-            .mobile-menu { display: block; }
-            .nav-links.open {
-                display: flex; flex-direction: column;
-                position: absolute; top: 62px; left: 0;
-                width: 100%; background: white;
-                padding: 1rem 4%; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-                gap: 1rem;
-            }
-            .page-header { padding: 7rem 4% 2rem; }
-            .page-header h1 { font-size: 1.8rem; }
-            .about-section { padding: 1.5rem; }
-            .about-section h2 { font-size: 1.3rem; }
-            .stats-container { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .stat-box .number { font-size: 2rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-            .mission-vision { grid-template-columns: 1fr; }
-        }
-    </style>
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
+.reveal-d4{transition-delay:0.4s;}
+
+/* Responsive */
+@media(max-width:1024px){
+  .mission-grid{grid-template-columns:repeat(3,1fr);}
+  .stats-container{grid-template-columns:repeat(4,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--bg2);border:1px solid var(--border);padding:1rem 1.5rem;gap:0.25rem;}
+  .page-header{padding:7rem 1.5rem 2rem;}
+  .about-content{padding:1.5rem;gap:1.5rem;}
+  .mission-grid{grid-template-columns:1fr;gap:1rem;}
+  .stats-container{grid-template-columns:1fr 1fr;gap:1rem;}
+  .stats-container .stat-box{padding:1.2rem;}
+  .stats-container .number{font-size:1.8rem;}
+  .why-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem;}
+}
+</style>
 </head>
 <body>
 
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <!-- TICKER -->
-<div class="ticker-wrap">
-    <div class="ticker-track">
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 1000+ Verified Tutors Across 30+ Areas</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 500+ Active Tuition Posts Right Now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Free Registration for Tutors & Students</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24-Hour Fast Matching Guarantee</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 2000+ Happy Families Served</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 30+ Areas Covered in Dhaka City</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 1000+ Verified Tutors Across 30+ Areas</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 500+ Active Tuition Posts Right Now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Free Registration for Tutors & Students</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24-Hour Fast Matching Guarantee</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 2000+ Happy Families Served</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 30+ Areas Covered in Dhaka City</span>
-    </div>
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><i class="fas fa-circle"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
+    <span><i class="fas fa-circle"></i> 1000+ Verified Tutors Across 30+ Areas</span>
+    <span><i class="fas fa-circle"></i> 500+ Active Tuition Posts Right Now</span>
+    <span><i class="fas fa-circle"></i> Free Registration for Tutors & Students</span>
+    <span><i class="fas fa-circle"></i> 24-Hour Fast Matching Guarantee</span>
+    <span><i class="fas fa-circle"></i> 2000+ Happy Families Served</span>
+    <span><i class="fas fa-circle"></i> 100% Verified Tutors</span>
+    <span><i class="fas fa-circle"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
+    <span><i class="fas fa-circle"></i> 1000+ Verified Tutors Across 30+ Areas</span>
+    <span><i class="fas fa-circle"></i> 500+ Active Tuition Posts Right Now</span>
+    <span><i class="fas fa-circle"></i> Free Registration for Tutors & Students</span>
+    <span><i class="fas fa-circle"></i> 24-Hour Fast Matching Guarantee</span>
+    <span><i class="fas fa-circle"></i> 2000+ Happy Families Served</span>
+    <span><i class="fas fa-circle"></i> 100% Verified Tutors</span>
+  </div>
 </div>
 
 <!-- NAVBAR -->
-<nav class="navbar" id="navbar">
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
     <a href="index.html" class="logo">
-        <div class="logo-icon">R</div>
-        <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
+      <div class="logo-mark">R</div>
+      <span class="logo-name">Rajdhani <em>Tuition</em></span>
     </a>
     <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="tuition.html">Tuition Posts</a>
-        <a href="blog.html">Blog</a>
-        <a href="about.html" class="active">About</a>
-        <a href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="tuition.html">Posts</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-post"><i class="fas fa-plus"></i> Post Tuition</a>
     </div>
-    <div class="mobile-menu" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
 
 <!-- PAGE HEADER -->
-<div class="page-header" data-aos="fade-up">
-    <h1>📖 About Rajdhani Tuition Media</h1>
+<div class="page-header">
+  <div class="header-glow"></div>
+  <div class="page-header-inner">
+    <h1>📖 <span>About</span> Us</h1>
     <p>Bangladesh's Most Trusted Tuition Media Platform</p>
+  </div>
 </div>
 
+<!-- ABOUT CONTENT -->
 <div class="about-content">
-    <!-- Who We Are -->
-    <div class="about-section" data-aos="fade-up">
-        <h2><i class="fas fa-globe"></i> Who We Are</h2>
-        <p>Rajdhani Tuition Media is Bangladesh's most innovative and trusted tuition media platform, dedicated to connecting qualified tutors with students across all areas of Dhaka city. Founded with a vision to revolutionize the tuition industry, we leverage technology to make the matching process seamless, transparent, and efficient.</p>
-        <p>Our platform serves thousands of students, parents, and tutors, helping them find the perfect educational match based on subjects, location, availability, and teaching preferences. With a commitment to quality education, we ensure that every tutor on our platform is thoroughly verified before being connected with families.</p>
+  <!-- Mission & Vision -->
+  <div class="mission-grid">
+    <div class="mission-card reveal">
+      <i class="fas fa-bullseye"></i>
+      <h3>Our Mission</h3>
+      <p>To provide every student in Dhaka access to quality education by connecting them with verified, qualified tutors who can help them achieve academic excellence.</p>
     </div>
+    <div class="mission-card reveal reveal-d1">
+      <i class="fas fa-eye"></i>
+      <h3>Our Vision</h3>
+      <p>To become the most trusted and largest tuition media platform in Bangladesh, empowering educators and learners across the nation.</p>
+    </div>
+    <div class="mission-card reveal reveal-d2">
+      <i class="fas fa-heart"></i>
+      <h3>Our Values</h3>
+      <p>Integrity, transparency, quality education, customer satisfaction, and innovation drive everything we do at Rajdhani Tuition Media.</p>
+    </div>
+  </div>
 
-    <!-- Mission & Vision -->
-    <div class="mission-vision">
-        <div class="mv-card" data-aos="fade-up" data-aos-delay="0">
-            <i class="fas fa-bullseye"></i>
-            <h3>Our Mission</h3>
-            <p>To provide every student in Dhaka access to quality education by connecting them with verified, qualified tutors who can help them achieve academic excellence.</p>
-        </div>
-        <div class="mv-card" data-aos="fade-up" data-aos-delay="100">
-            <i class="fas fa-eye"></i>
-            <h3>Our Vision</h3>
-            <p>To become the most trusted and largest tuition media platform in Bangladesh, empowering educators and learners across the nation.</p>
-        </div>
-        <div class="mv-card" data-aos="fade-up" data-aos-delay="200">
-            <i class="fas fa-heart"></i>
-            <h3>Our Values</h3>
-            <p>Integrity, transparency, quality education, customer satisfaction, and innovation drive everything we do at Rajdhani Tuition Media.</p>
-        </div>
-    </div>
+  <!-- Statistics -->
+  <div class="stats-container">
+    <div class="stat-box reveal"><div class="number">1000<span>+</span></div><div class="label">Verified Tutors</div></div>
+    <div class="stat-box reveal reveal-d1"><div class="number">500<span>+</span></div><div class="label">Monthly Tuition Posts</div></div>
+    <div class="stat-box reveal reveal-d2"><div class="number">2000<span>+</span></div><div class="label">Happy Families</div></div>
+    <div class="stat-box reveal reveal-d3"><div class="number">30<span>+</span></div><div class="label">Areas Covered</div></div>
+  </div>
 
-    <!-- Statistics -->
-    <div class="stats-container">
-        <div class="stat-box" data-aos="zoom-in" data-aos-delay="0">
-            <div class="number">1000+</div>
-            <div class="label">Verified Tutors</div>
-        </div>
-        <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
-            <div class="number">500+</div>
-            <div class="label">Monthly Tuition Posts</div>
-        </div>
-        <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
-            <div class="number">2000+</div>
-            <div class="label">Happy Families</div>
-        </div>
-        <div class="stat-box" data-aos="zoom-in" data-aos-delay="300">
-            <div class="number">30+</div>
-            <div class="label">Areas Covered</div>
-        </div>
-    </div>
+  <!-- Who We Are -->
+  <div class="about-section reveal">
+    <h2><i class="fas fa-globe"></i> Who We Are</h2>
+    <p>Rajdhani Tuition Media is Bangladesh's most innovative and trusted tuition media platform, dedicated to connecting qualified tutors with students across all areas of Dhaka city. Founded with a vision to revolutionize the tuition industry, we leverage technology to make the matching process seamless, transparent, and efficient.</p>
+    <p>Our platform serves thousands of students, parents, and tutors, helping them find the perfect educational match based on subjects, location, availability, and teaching preferences. With a commitment to quality education, we ensure that every tutor on our platform is thoroughly verified before being connected with families.</p>
+  </div>
 
-    <!-- Why Choose Us -->
-    <div class="about-section" data-aos="fade-up">
-        <h2><i class="fas fa-check-circle"></i> Why Choose Rajdhani Tuition Media</h2>
-        <div class="why-list">
-            <div class="why-item">
-                <div class="why-icon"><i class="fas fa-user-shield"></i></div>
-                <div class="why-text">
-                    <h4>100% Verified Tutors</h4>
-                    <p>Every tutor undergoes thorough background verification including university ID and contact number verification before joining our platform.</p>
-                </div>
-            </div>
-            <div class="why-item">
-                <div class="why-icon"><i class="fas fa-bolt"></i></div>
-                <div class="why-text">
-                    <h4>Fast 24-Hour Matching</h4>
-                    <p>Most tuition posts are matched with qualified tutors within 24 hours. Our dedicated team works round the clock to find the perfect match.</p>
-                </div>
-            </div>
-            <div class="why-item">
-                <div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div>
-                <div class="why-text">
-                    <h4>Free Registration</h4>
-                    <p>Both tutors and students can register for free. There are no hidden charges or upfront fees. Pay only after successful matching.</p>
-                </div>
-            </div>
-            <div class="why-item">
-                <div class="why-icon"><i class="fas fa-map-marked-alt"></i></div>
-                <div class="why-text">
-                    <h4>Complete Dhaka Coverage</h4>
-                    <p>We serve all major areas including Dhanmondi, Gulshan, Banani, Uttara, Mirpur, Mohammadpur, Motijheel, and 30+ other locations.</p>
-                </div>
-            </div>
-            <div class="why-item">
-                <div class="why-icon"><i class="fas fa-headset"></i></div>
-                <div class="why-text">
-                    <h4>24/7 Customer Support</h4>
-                    <p>Our dedicated support team is always available to assist you with any questions or concerns via WhatsApp, phone, or email.</p>
-                </div>
-            </div>
-            <div class="why-item">
-                <div class="why-icon"><i class="fas fa-chart-line"></i></div>
-                <div class="why-text">
-                    <h4>Proven Track Record</h4>
-                    <p>With over 2000+ successful matches and hundreds of satisfied families, our results speak for themselves.</p>
-                </div>
-            </div>
-        </div>
+  <!-- Why Choose Us -->
+  <div class="about-section reveal reveal-d1">
+    <h2><i class="fas fa-check-circle"></i> Why Choose Rajdhani Tuition Media</h2>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-icon"><i class="fas fa-user-shield"></i></div><div class="why-text"><h4>100% Verified Tutors</h4><p>Every tutor undergoes thorough background verification including university ID and contact number.</p></div></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-bolt"></i></div><div class="why-text"><h4>Fast 24-Hour Matching</h4><p>Most tuition posts are matched with qualified tutors within 24 hours.</p></div></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div><div class="why-text"><h4>Free Registration</h4><p>Both tutors and students can register for free. Pay only after successful matching.</p></div></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-map-marked-alt"></i></div><div class="why-text"><h4>Complete Dhaka Coverage</h4><p>We serve all major areas including Dhanmondi, Gulshan, Banani, Uttara, Mirpur, and 30+ other locations.</p></div></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-headset"></i></div><div class="why-text"><h4>24/7 Customer Support</h4><p>Our dedicated support team is always available to assist you via WhatsApp, phone, or email.</p></div></div>
+      <div class="why-item"><div class="why-icon"><i class="fas fa-chart-line"></i></div><div class="why-text"><h4>Proven Track Record</h4><p>With over 2000+ successful matches and hundreds of satisfied families, our results speak for themselves.</p></div></div>
     </div>
+  </div>
 </div>
 
 <!-- FOOTER -->
 <footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex">
-                    <div class="logo-icon">R</div>
-                    <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
-                </a>
-                <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
-                <div class="social-row">
-                    <a href="https://www.facebook.com/share/18Lwyd93w1/" class="social-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://wa.me/8801748914228" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:rajdhanituitionmedia@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="tuition.html">Tuition Posts</a>
-                <a href="blog.html">Blog</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="footer-col">
-                <h4>For Tutors</h4>
-                <a href="index.html#register">Register Free</a>
-                <a href="tuition.html">Browse Posts</a>
-                <a href="blog.html">Tutor Tips</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <p><i class="fab fa-whatsapp"></i> +880 1748-914228</p>
-                <p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p>
-                <p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p>
-            </div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">R</div><span class="logo-name">Rajdhani <em>Tuition</em></span></a>
+        <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
+        <div class="ft-socials">
+          <a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank" class="ft-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/8801748914228" target="_blank" class="ft-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:rajdhanituitionmedia@gmail.com" class="ft-social"><i class="fas fa-envelope"></i></a>
         </div>
-        <div class="footer-bottom">
-            <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
-            <span>Made with <i class="fas fa-heart" style="color:var(--primary-soft)"></i> in Dhaka, Bangladesh</span>
-        </div>
+      </div>
+      <div class="ft-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="tuition.html">Tuition Posts</a><a href="blog.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="ft-col"><h4>For Tutors</h4><a href="index.html#register">Register Free</a><a href="tuition.html">Browse Posts</a><a href="blog.html">Tutor Tips</a></div>
+      <div class="ft-col"><h4>Contact Us</h4><p><i class="fab fa-whatsapp"></i> +880 1748-914228</p><p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p><p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p></div>
     </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
+      <span>Made with <i class="fas fa-heart" style="color:var(--red-l)"></i> in Dhaka, Bangladesh</span>
+    </div>
+  </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init({ duration: 800, once: true, offset: 100 });
+// Custom cursor
+const cur = document.getElementById('cursor');
+const curR = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx - 5 + 'px'; cur.style.top = my - 5 + 'px'; });
+(function animCur() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; curR.style.left = rx - 19 + 'px'; curR.style.top = ry - 19 + 'px'; requestAnimationFrame(animCur); })();
+document.querySelectorAll('a, button, .ft-social, .mission-card, .stat-box').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'scale(2)'; curR.style.transform = 'scale(1.5)'; curR.style.borderColor = 'rgba(198,40,40,0.8)'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'scale(1)'; curR.style.transform = 'scale(1)'; curR.style.borderColor = 'rgba(198,40,40,0.5)'; });
+});
 
-    function toggleNav() {
-        document.getElementById('navLinks').classList.toggle('open');
-    }
+// Scroll reveal
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    window.addEventListener('scroll', () => {
-        const nav = document.getElementById('navbar');
-        if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
-    });
+// Navbar scroll
+window.addEventListener('scroll', () => document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 60));
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
 </script>
 </body>
 </html>

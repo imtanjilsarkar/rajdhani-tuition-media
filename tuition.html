@@ -1,990 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tuition Posts - Rajdhani Tuition Media | Latest Home Tuition Jobs in Dhaka</title>
-    <meta name="description" content="Browse 500+ active tuition posts in Dhaka. Find home tuition jobs in Gulshan, Dhanmondi, Uttara, Mirpur and all areas of Dhaka. Apply now!">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuition Posts - Rajdhani Tuition Media | Latest Home Tuition Jobs in Dhaka</title>
+<meta name="description" content="Browse 500+ active tuition posts in Dhaka. Find home tuition jobs in Gulshan, Dhanmondi, Uttara, Mirpur and all areas of Dhaka. Apply now!">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --red:#C62828;--red-d:#8B0000;--red-l:#FF5252;
+  --amber:#FF6F00;--amber-l:#FFB300;
+  --bg:#0A0A0B;--bg2:#111113;--bg3:#18181C;
+  --card:#1C1C20;--card2:#222228;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#F0EDE8;--text2:#9A9490;--text3:#5A5652;
+  --success:#00C896;--radius:16px;
+  --glow:rgba(198,40,40,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
 
-    <style>
-        :root {
-            --primary: #C62828;
-            --primary-dark: #B71C1C;
-            --primary-light: #EF5350;
-            --accent: #FF8A65;
-            --accent-dark: #e67e22;
-            --accent-light: #fbb84a;
-            --bg: #FFF5F0;
-            --white: #ffffff;
-            --text: #2D2D2D;
-            --muted: #6B6B6B;
-            --border: #FFEBEE;
-            --success: #10b981;
-            --urgent: #ef4444;
-            --radius: 20px;
-        }
+/* Custom cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red-l);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(198,40,40,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:screen;}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 
-        body {
-            font-family: 'Lexend', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
+/* Ticker */
+.ticker{background:var(--red-d);padding:7px 0;overflow:hidden;position:fixed;top:0;width:100%;z-index:1100;border-bottom:1px solid rgba(255,82,82,0.2);}
+.ticker-inner{display:flex;gap:4rem;animation:ticker 50s linear infinite;white-space:nowrap;}
+.ticker-inner span{font-size:0.72rem;color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.3px;}
+.ticker-inner span i{color:var(--amber-l);margin-right:6px;font-size:0.5rem;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        /* ─── TICKER ─── */
-        .ticker-wrap {
-            background: var(--primary);
-            padding: 7px 0;
-            overflow: hidden;
-            position: fixed;
-            top: 0; width: 100%;
-            z-index: 1100;
-        }
-        .ticker-track {
-            display: flex;
-            gap: 3.5rem;
-            animation: tick 40s linear infinite;
-            white-space: nowrap;
-        }
-        .ticker-track span { font-size: 0.75rem; color: rgba(255,255,255,0.85); font-weight: 500; }
-        .ticker-track span i { color: var(--accent); margin-right: 5px; }
-        @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Navbar */
+.nav{position:fixed;top:31px;width:100%;z-index:1000;transition:all 0.4s;}
+.nav-inner{max-width:1320px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav.scrolled .nav-inner{background:rgba(10,10,11,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.75rem 2rem;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--amber));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:1rem;position:relative;overflow:hidden;}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:-0.3px;}
+.logo-name em{color:var(--red-l);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:0.25rem;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);}
+.nav-post{background:var(--red)!important;color:#fff!important;padding:9px 20px!important;border-radius:50px!important;font-weight:600!important;transition:all 0.2s!important;}
+.nav-post:hover{background:var(--red-d)!important;transform:translateY(-1px);box-shadow:0 4px 20px var(--glow)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s;}
 
-        /* ─── NAVBAR ─── */
-        .navbar {
-            background: rgba(255,255,255,0.97);
-            backdrop-filter: blur(16px);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%; top: 32px;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .navbar.scrolled {
-            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
-            padding: 0.7rem 5%;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 11px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 900; color: white; font-size: 1.1rem;
-        }
-        .logo-text { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--primary); }
-        .logo-text span { color: var(--accent); }
+/* Page Header */
+.page-header{padding:8rem 2rem 3rem;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,black 30%,transparent 80%);}
+.header-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(198,40,40,0.12) 0%,transparent 65%);pointer-events:none;}
+.page-header-inner{max-width:1320px;margin:0 auto;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;}
+.page-header h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-1px;}
+.page-header h1 span{color:var(--red-l);}
+.page-header p{color:var(--text3);font-size:0.9rem;margin-top:0.3rem;}
+.header-stats{display:flex;gap:2rem;}
+.hstat{text-align:center;}
+.hstat-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--text);}
+.hstat-num span{color:var(--red-l);}
+.hstat-label{font-size:0.7rem;color:var(--text3);margin-top:2px;}
 
-        .nav-links { display: flex; gap: 1.8rem; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.88rem; transition: color 0.2s; position: relative; }
-        .nav-links a::after { content:''; position: absolute; bottom:-3px; left:0; width:0; height:2px; background: var(--accent); transition: width 0.3s; border-radius: 2px; }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+/* Status Bar */
+.status-bar{display:flex;align-items:center;gap:10px;font-size:0.8rem;padding:8px 18px;background:var(--card);border:1px solid var(--border);border-radius:50px;margin:1rem 0 1.5rem;width:fit-content;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--success);animation:dot-pulse 1.5s infinite;}
+.status-dot.loading{background:var(--amber-l);}
+.status-dot.err{background:#ff4444;animation:none;}
+@keyframes dot-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.5)}}
 
-        .nav-cta {
-            background: var(--accent) !important;
-            color: white !important;
-            padding: 8px 20px;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            font-size: 0.82rem !important;
-            transition: all 0.2s !important;
-        }
-        .nav-cta::after { display: none !important; }
-        .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,112,67,0.35) !important; }
+/* Filter Bar */
+.filter-bar{background:var(--card);border:1px solid var(--border);border-radius:60px;padding:0.4rem;margin-bottom:2rem;position:sticky;top:95px;z-index:90;backdrop-filter:blur(10px);}
+.filter-inner{display:flex;flex-wrap:wrap;gap:0.3rem;align-items:center;justify-content:space-between;}
+.filter-group{display:flex;flex-wrap:wrap;gap:0.3rem;flex:1;}
+.search-box{position:relative;min-width:200px;flex:1;}
+.search-box i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:0.8rem;}
+.search-box input{width:100%;padding:10px 14px 10px 38px;background:var(--bg3);border:1px solid var(--border2);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.82rem;color:var(--text);outline:none;transition:all 0.2s;}
+.search-box input:focus{border-color:var(--red-l);}
+.filter-select{padding:10px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--text);cursor:pointer;outline:none;}
+.filter-chip{padding:8px 18px;background:var(--bg3);border:1px solid var(--border2);border-radius:50px;font-size:0.78rem;font-weight:500;cursor:pointer;transition:all 0.2s;color:var(--text2);}
+.filter-chip:hover,.filter-chip.active{background:var(--red);border-color:var(--red);color:#fff;}
+.result-count{font-size:0.8rem;color:var(--text3);white-space:nowrap;padding:0 12px;}
+.result-count strong{color:var(--text);}
 
-        .mobile-menu { display: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+/* Main Layout */
+.main-content{max-width:1320px;margin:0 auto;padding:0 2rem 4rem;display:grid;grid-template-columns:1fr 320px;gap:2rem;}
+.single-post .sidebar{display:none;}
+.single-post .main-content{grid-template-columns:1fr;max-width:760px;}
 
-        /* ─── PAGE HEADER ─── */
-        .page-header {
-            padding: 9rem 5% 3rem;
-            margin-top: 32px;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 40%, var(--primary-light) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        .page-header::before {
-            content: '';
-            position: absolute;
-            top: -50%; right: -10%;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(255,138,101,0.15) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .page-header::after {
-            content: '';
-            position: absolute; inset: 0;
-            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-        }
-        .page-header-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            position: relative;
-            z-index: 1;
-        }
-        .page-header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: white;
-            margin-bottom: 0.4rem;
-        }
-        .page-header h1 span { color: var(--accent); }
-        .page-header p { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
-        .header-stats { display: flex; gap: 2rem; }
-        .hstat { text-align: center; }
-        .hstat-num {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--accent);
-            line-height: 1;
-        }
-        .hstat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+/* Post Cards */
+.posts-grid{display:flex;flex-direction:column;gap:1rem;}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem;transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden;}
+.post-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--amber));transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.post-card:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3);}
+.post-card:hover::after{transform:scaleX(1);}
+.post-card.urgent{border-left:3px solid var(--red-l);}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.9rem;}
+.pc-badges{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.badge-new{background:rgba(0,200,150,0.12);color:var(--success);font-size:0.68rem;font-weight:700;padding:3px 12px;border-radius:50px;border:1px solid rgba(0,200,150,0.15);}
+.badge-urg{background:rgba(255,82,82,0.12);color:var(--red-l);font-size:0.68rem;font-weight:700;padding:3px 12px;border-radius:50px;border:1px solid rgba(255,82,82,0.2);display:flex;align-items:center;gap:5px;}
+.pc-time{font-size:0.7rem;color:var(--text3);}
+.pc-subject{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:3px;}
+.pc-class{font-size:0.8rem;color:var(--text3);display:flex;align-items:center;gap:6px;margin-bottom:0.9rem;}
+.pc-class i{color:var(--amber-l);font-size:0.7rem;}
+.pc-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.6rem;margin-bottom:1rem;padding:0.8rem;background:var(--bg3);border-radius:12px;}
+.pc-detail{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text2);}
+.pc-detail i{color:var(--red-l);width:14px;font-size:0.75rem;}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;}
+.pc-salary{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);}
+.pc-salary em{font-style:normal;color:var(--text3);font-size:0.7rem;font-weight:400;}
+.pc-apply{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);padding:8px 18px;border-radius:50px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.pc-apply:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);padding:10px 20px;border-radius:50px;color:var(--text);font-weight:500;font-size:0.85rem;cursor:pointer;margin-bottom:1.5rem;transition:all 0.2s;}
+.back-btn:hover{background:var(--red);border-color:var(--red);color:#fff;}
 
-        /* ─── LIVE BAR ─── */
-        .live-bar {
-            background: white;
-            border-bottom: 1px solid var(--border);
-            padding: 0.6rem 5%;
-            position: sticky;
-            top: 100px;
-            z-index: 90;
-        }
-        .live-bar-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .live-dot {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            color: var(--success);
-            font-weight: 600;
-        }
-        .live-dot::before {
-            content: '';
-            width: 8px; height: 8px;
-            background: var(--success);
-            border-radius: 50%;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.3); }
-        }
-        .last-updated { font-size: 0.78rem; color: var(--muted); }
+/* Sidebar */
+.sidebar{display:flex;flex-direction:column;gap:1.2rem;}
+.side-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.3rem;transition:all 0.3s;}
+.side-card:hover{border-color:rgba(198,40,40,0.2);transform:translateY(-2px);}
+.side-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.side-title i{color:var(--red-l);}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.stat-box{background:var(--bg3);border-radius:12px;padding:0.8rem;text-align:center;}
+.stat-box .num{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--text);}
+.stat-box .lbl{font-size:0.68rem;color:var(--text3);margin-top:2px;}
+.area-list{display:flex;flex-direction:column;gap:0.5rem;}
+.area-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--border);font-size:0.8rem;}
+.area-name{color:var(--text2);}
+.area-count{background:rgba(198,40,40,0.12);color:var(--red-l);padding:2px 10px;border-radius:50px;font-size:0.7rem;font-weight:600;}
+.cta-card{background:linear-gradient(135deg,var(--red-d),var(--red));border:none;}
+.cta-card .side-title{color:#fff;margin-bottom:0.8rem;}
+.cta-card p{font-size:0.8rem;color:rgba(255,255,255,0.65);margin-bottom:1rem;line-height:1.5;}
+.cta-btn{display:block;width:100%;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:10px;border-radius:50px;text-align:center;font-size:0.82rem;font-weight:600;cursor:pointer;transition:all 0.2s;margin-bottom:0.5rem;text-decoration:none;}
+.cta-btn:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px);}
+.activity-list{display:flex;flex-direction:column;gap:0.7rem;}
+.activity-item{display:flex;gap:10px;font-size:0.78rem;align-items:flex-start;}
+.activity-dot{width:6px;height:6px;border-radius:50%;background:var(--success);margin-top:5px;flex-shrink:0;animation:dot-pulse 2s infinite;}
+.activity-dot.gold{background:var(--amber-l);}
+.activity-text{color:var(--text2);line-height:1.4;}
+.activity-text strong{color:var(--text);}
 
-        /* ─── FILTER BAR ─── */
-        .filter-section {
-            background: white;
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 5%;
-            position: sticky;
-            top: 100px;
-            z-index: 89;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-        }
-        .filter-section.hide { display: none; }
-        .filter-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: flex;
-            gap: 0.8rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .search-box { flex: 1; min-width: 200px; position: relative; }
-        .search-box i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-        .search-box input {
-            width: 100%;
-            padding: 10px 14px 10px 38px;
-            border: 1.5px solid var(--border);
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-size: 0.85rem;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        .search-box input:focus { border-color: var(--accent); }
-        .filter-select {
-            padding: 10px 16px;
-            border: 1.5px solid var(--border);
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-size: 0.82rem;
-            outline: none;
-            cursor: pointer;
-            background: white;
-            color: var(--text);
-            min-width: 130px;
-        }
-        .filter-select:focus { border-color: var(--accent); }
-        .filter-chip {
-            padding: 8px 16px;
-            border: 1.5px solid var(--border);
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            background: white;
-            color: var(--muted);
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-        .filter-chip:hover, .filter-chip.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-        .filter-chip.urgent-chip.active { background: var(--urgent); border-color: var(--urgent); }
-        .result-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; margin-left: auto; }
-        .result-count strong { color: var(--primary); }
+/* FAB Button */
+.fab{position:fixed;bottom:28px;right:28px;background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:999;box-shadow:0 6px 20px rgba(198,40,40,0.4);transition:all 0.2s;cursor:pointer;border:none;font-size:1.2rem;}
+.fab:hover{transform:scale(1.1) rotate(90deg);}
+.fab-label{position:absolute;right:68px;background:var(--card);color:#fff;padding:6px 12px;border-radius:8px;font-size:0.7rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s;}
+.fab:hover .fab-label{opacity:1;}
 
-        /* ─── MAIN CONTENT ─── */
-        .main-content {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 2rem 5%;
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: 2rem;
-            align-items: start;
-        }
-        .main-content.single-post {
-            grid-template-columns: 1fr;
-            max-width: 700px;
-        }
-        .main-content.single-post .sidebar { display: none; }
+/* Password Modal */
+.password-modal .modal-box{max-width:400px;}
+.password-error{color:#ff4444;font-size:0.75rem;margin-top:5px;display:none;}
 
-        /* ─── TUITION CARDS ─── */
-        .tuition-grid { display: flex; flex-direction: column; gap: 1rem; }
+/* Share Modal */
+.share-link-box{background:var(--bg3);padding:1rem;border-radius:12px;margin:1rem 0;word-break:break-all;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.copy-btn{background:var(--red);color:#fff;border:none;padding:8px 16px;border-radius:50px;cursor:pointer;font-weight:600;}
+.social-share-buttons{display:flex;gap:1rem;margin-top:1rem;}
+.social-share-btn{flex:1;padding:10px;border-radius:50px;text-decoration:none;text-align:center;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;}
+.social-share-btn.facebook{background:#1877F2;color:#fff;}
+.social-share-btn.whatsapp{background:#25D366;color:#fff;}
 
-        .tuition-card {
-            background: white;
-            border-radius: 16px;
-            border: 1.5px solid var(--border);
-            padding: 1.4rem 1.5rem;
-            transition: all 0.25s;
-            position: relative;
-            overflow: hidden;
-        }
-        .tuition-card::before {
-            content: '';
-            position: absolute;
-            left: 0; top: 0; bottom: 0;
-            width: 4px;
-            background: linear-gradient(180deg, var(--primary), var(--accent));
-            border-radius: 4px 0 0 4px;
-        }
-        .tuition-card:hover {
-            border-color: var(--primary-light);
-            box-shadow: 0 8px 30px rgba(198,40,40,0.12);
-            transform: translateY(-2px);
-        }
-        .tuition-card.urgent-card::before {
-            background: linear-gradient(180deg, var(--urgent), #ff6b6b);
-        }
-        .tuition-card.urgent-card { border-color: rgba(239,68,68,0.2); }
+/* Modals */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);z-index:3000;justify-content:center;align-items:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--card2);border:1px solid var(--border2);border-radius:22px;padding:2rem;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes modalIn{from{opacity:0;transform:scale(0.88) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--text);}
+.modal-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;color:var(--text2);font-size:0.9rem;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.form-group{margin-bottom:1rem;}
+.form-group label{font-size:0.8rem;font-weight:600;color:var(--text2);margin-bottom:0.4rem;display:block;}
+.form-group input,.form-group select{width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--text);outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--red-l);}
+.post-summary{background:var(--bg3);border-radius:12px;padding:1rem;margin-bottom:1.2rem;}
+.post-summary strong{color:var(--red-l);display:block;font-size:1rem;margin-bottom:0.3rem;}
+.post-summary span{color:var(--text3);font-size:0.8rem;}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:1rem;}
+.plan-option{border:1px solid var(--border2);border-radius:12px;padding:0.9rem;cursor:pointer;transition:all 0.2s;text-align:center;}
+.plan-option:hover,.plan-option.selected{border-color:var(--red);background:rgba(198,40,40,0.08);}
+.plan-name{font-weight:700;font-size:0.9rem;color:var(--text);}
+.plan-price{font-size:1.1rem;font-weight:800;color:var(--red-l);}
+.plan-desc{font-size:0.7rem;color:var(--text3);margin-top:3px;}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;border:none;padding:13px;border-radius:50px;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--glow);}
+.empty-state{text-align:center;padding:3rem;color:var(--text3);}
+.empty-state i{font-size:3rem;color:var(--border);margin-bottom:1rem;display:block;}
 
-        .card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.9rem;
-            gap: 1rem;
-        }
-        .card-left { flex: 1; }
-        .badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 10px;
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        .badge-new { background: rgba(16,185,129,0.1); color: var(--success); }
-        .badge-urgent { background: rgba(239,68,68,0.1); color: var(--urgent); }
-        .badge-class { background: rgba(198,40,40,0.08); color: var(--primary); }
-        .badge-group { background: rgba(255,138,101,0.12); color: var(--primary-dark); }
+/* Footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 2rem;margin-top:3rem;}
+.footer-inner{max-width:1320px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.ft-brand p{font-size:0.82rem;color:var(--text3);line-height:1.6;max-width:260px;margin:1rem 0 1rem;}
+.ft-socials{display:flex;gap:0.6rem;}
+.ft-social{width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.85rem;text-decoration:none;transition:all 0.2s;}
+.ft-social:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
+.ft-col h4{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:1rem;}
+.ft-col a{display:block;color:var(--text3);text-decoration:none;font-size:0.8rem;margin-bottom:0.4rem;transition:color 0.2s;}
+.ft-col a:hover{color:var(--text);}
+.ft-col p{font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem;}
+.ft-col p i{color:var(--red-l);margin-right:6px;width:16px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.75rem;color:var(--text3);}
 
-        .card-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 0.2rem;
-        }
-        .card-area {
-            font-size: 0.82rem;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .card-area i { color: var(--accent); font-size: 0.75rem; }
+/* Skeleton & Scroll Reveal */
+.skel{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:300%;animation:skel 1.8s infinite;border-radius:8px;}
+@keyframes skel{0%{background-position:100%}100%{background-position:-100%}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
 
-        .salary-box {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 8px 14px;
-            border-radius: 12px;
-            text-align: center;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .salary-amount {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
-        .salary-label { font-size: 0.65rem; opacity: 0.7; margin-top: -2px; }
-
-        .card-details {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            padding: 0.8rem;
-            background: var(--bg);
-            border-radius: 10px;
-        }
-        .detail-item {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
-        .detail-item i { color: var(--accent); width: 14px; font-size: 0.8rem; }
-        .detail-item strong { color: var(--text); font-weight: 600; }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .time-info {
-            font-size: 0.78rem;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .time-info i { color: var(--accent); }
-        .post-id { font-size: 0.72rem; color: #94a3b8; }
-
-        .button-group { display: flex; gap: 0.6rem; }
-        .share-btn {
-            background: #F1F5F9;
-            border: 1px solid var(--border);
-            padding: 9px 16px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--primary);
-        }
-        .share-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-        .share-btn:hover i { color: white; }
-        .apply-btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 9px 22px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.82rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .apply-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(198,40,40,0.4);
-        }
-
-        /* ─── BACK BUTTON ─── */
-        .back-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: white;
-            border: 1.5px solid var(--border);
-            padding: 10px 20px;
-            border-radius: 50px;
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            margin-bottom: 1.5rem;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        .back-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-        .back-btn:hover i { color: white; }
-
-        /* ─── SIDEBAR ─── */
-        .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
-        .sidebar-card {
-            background: white;
-            border-radius: 16px;
-            border: 1.5px solid var(--border);
-            padding: 1.3rem;
-            transition: all 0.25s;
-        }
-        .sidebar-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-            border-color: var(--accent);
-        }
-        .sidebar-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .sidebar-title i { color: var(--accent); }
-        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
-        .stat-box {
-            background: var(--bg);
-            border-radius: 10px;
-            padding: 0.8rem;
-            text-align: center;
-        }
-        .stat-box .num {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-        .stat-box .lbl { font-size: 0.7rem; color: var(--muted); }
-        .area-list { display: flex; flex-direction: column; gap: 0.5rem; }
-        .area-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 6px 0;
-            border-bottom: 1px solid var(--bg);
-            font-size: 0.85rem;
-        }
-        .area-name { font-weight: 500; color: var(--text); }
-        .area-count { background: rgba(198,40,40,0.12); color: var(--primary-dark); padding: 2px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 600; }
-        .cta-card { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border: none; }
-        .cta-card .sidebar-title { color: white; }
-        .cta-card p { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-bottom: 1rem; line-height: 1.5; }
-        .cta-btn {
-            display: block;
-            width: 100%;
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 10px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
-            cursor: pointer;
-            text-align: center;
-            text-decoration: none;
-            margin-bottom: 0.5rem;
-            transition: all 0.2s;
-        }
-        .cta-btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
-        .cta-btn.outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); }
-        .cta-btn.outline:hover { background: rgba(255,255,255,0.1); }
-
-        .activity-list { display: flex; flex-direction: column; gap: 0.6rem; }
-        .activity-item {
-            display: flex;
-            gap: 10px;
-            font-size: 0.8rem;
-            align-items: flex-start;
-        }
-        .activity-dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--success);
-            margin-top: 4px;
-            flex-shrink: 0;
-            animation: pulse 2s infinite;
-        }
-        .activity-dot.gold { background: var(--accent); }
-        .activity-text { color: var(--muted); line-height: 1.4; }
-        .activity-text strong { color: var(--text); }
-
-        /* ─── FAB ─── */
-        .fab {
-            position: fixed;
-            bottom: 28px;
-            right: 28px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            width: 58px; height: 58px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            z-index: 999;
-            box-shadow: 0 6px 20px rgba(198,40,40,0.4);
-            transition: all 0.2s;
-            font-size: 1.3rem;
-            cursor: pointer;
-            border: none;
-        }
-        .fab:hover { transform: scale(1.1) rotate(90deg); }
-        .fab-label {
-            position: absolute;
-            right: 68px;
-            background: var(--primary);
-            color: white;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s;
-        }
-        .fab:hover .fab-label { opacity: 1; }
-
-        /* ─── MODALS ─── */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-        .modal-overlay.open { display: flex; }
-        .modal-box {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            max-width: 480px;
-            width: 100%;
-            animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
-        }
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.2rem;
-        }
-        .modal-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        .modal-close {
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            border: none;
-            background: var(--bg);
-            cursor: pointer;
-            font-size: 1rem;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .modal-close:hover { background: var(--border); }
-        .form-group { margin-bottom: 1rem; }
-        .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 0.4rem; }
-        .form-group input, .form-group select {
-            width: 100%;
-            padding: 10px 14px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            font-family: 'Lexend', sans-serif;
-            font-size: 0.85rem;
-            outline: none;
-        }
-        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
-        .post-summary {
-            background: var(--bg);
-            border-radius: 12px;
-            padding: 1rem;
-            margin-bottom: 1.2rem;
-            font-size: 0.85rem;
-        }
-        .post-summary strong { color: var(--primary); display: block; font-size: 1rem; margin-bottom: 0.3rem; }
-        .post-summary span { color: var(--muted); }
-        .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
-        .plan-option {
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            padding: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-        }
-        .plan-option:hover, .plan-option.selected { border-color: var(--primary); background: rgba(198,40,40,0.05); }
-        .plan-name { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
-        .plan-price { font-size: 1.1rem; font-weight: 800; color: var(--accent); font-family: 'Outfit', sans-serif; }
-        .plan-desc { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
-        .share-link-box {
-            background: var(--bg);
-            padding: 1rem;
-            border-radius: 12px;
-            margin: 1rem 0;
-            word-break: break-all;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .copy-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-        .social-share-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
-        .social-share-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 50px;
-            text-decoration: none;
-            text-align: center;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .social-share-btn.facebook { background: #1877F2; color: white; }
-        .social-share-btn.whatsapp { background: #25D366; color: white; }
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-
-        .empty-state {
-            text-align: center;
-            padding: 3rem;
-            color: var(--muted);
-        }
-        .empty-state i { font-size: 3rem; color: var(--border); margin-bottom: 1rem; display: block; }
-
-        /* ─── FOOTER ─── */
-        .footer {
-            background: var(--primary-dark);
-            color: rgba(255,255,255,0.6);
-            text-align: center;
-            padding: 1.5rem;
-            font-size: 0.82rem;
-            margin-top: 3rem;
-        }
-        footer a { color: var(--accent); text-decoration: none; }
-        footer a:hover { color: var(--accent-light); }
-
-        /* ─── RESPONSIVE ─── */
-        @media (max-width: 1024px) {
-            .main-content { grid-template-columns: 1fr; }
-            .sidebar { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-        }
-        @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 4%; }
-            .nav-links { display: none; }
-            .mobile-menu { display: block; }
-            .nav-links.open {
-                display: flex; flex-direction: column;
-                position: absolute; top: 62px; left: 0;
-                width: 100%; background: white;
-                padding: 1rem 4%; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-                gap: 1rem;
-            }
-            .page-header { padding: 7rem 4% 2rem; }
-            .page-header h1 { font-size: 1.6rem; }
-            .header-stats { gap: 1rem; }
-            .filter-section { top: 94px; }
-            .live-bar { top: 88px; }
-            .main-content { padding: 1rem 4%; }
-            .sidebar { grid-template-columns: 1fr; }
-            .button-group { flex-direction: column; width: 100%; }
-            .share-btn, .apply-btn { justify-content: center; }
-        }
-    </style>
+/* Responsive */
+@media(max-width:1024px){
+  .main-content{grid-template-columns:1fr;}
+  .sidebar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--bg2);border:1px solid var(--border);padding:1rem 1.5rem;gap:0.25rem;}
+  .page-header{padding:7rem 1.5rem 2rem;}
+  .main-content{padding:0 1rem 3rem;}
+  .filter-bar{top:85px;}
+  .filter-inner{flex-direction:column;align-items:stretch;}
+  .filter-group{flex-wrap:wrap;}
+  .result-count{text-align:center;padding:8px;}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem;}
+  .pc-details{grid-template-columns:1fr;}
+}
+</style>
 </head>
 <body>
 
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <!-- TICKER -->
-<div class="ticker-wrap">
-    <div class="ticker-track">
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Dhanmondi — Class 9 Science</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 3 tutors registered from BUET & DU today</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Urgent tuition in Uttara — Class 8 Math</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Post a tuition free — get matched in 24 hours</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 12 active posts in Dhanmondi right now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor found in Banani — O Level Physics</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Mirpur — Class 6 All Subjects</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Dhanmondi — Class 9 Science</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 3 tutors registered from BUET & DU today</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Urgent tuition in Uttara — Class 8 Math</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Post a tuition free — get matched in 24 hours</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 12 active posts in Dhanmondi right now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Tutor found in Banani — O Level Physics</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> New tuition posted in Mirpur — Class 6 All Subjects</span>
-    </div>
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><i class="fas fa-circle"></i> New tuition posted in Dhanmondi — Class 9 Science</span>
+    <span><i class="fas fa-circle"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
+    <span><i class="fas fa-circle"></i> 3 tutors registered from BUET & DU today</span>
+    <span><i class="fas fa-circle"></i> Urgent tuition in Uttara — Class 8 Math</span>
+    <span><i class="fas fa-circle"></i> Post a tuition free — get matched in 24 hours</span>
+    <span><i class="fas fa-circle"></i> 12 active posts in Dhanmondi right now</span>
+    <span><i class="fas fa-circle"></i> Tutor found in Banani — O Level Physics</span>
+    <span><i class="fas fa-circle"></i> New tuition posted in Mirpur — Class 6 All Subjects</span>
+    <span><i class="fas fa-circle"></i> New tuition posted in Dhanmondi — Class 9 Science</span>
+    <span><i class="fas fa-circle"></i> Tutor confirmed in Gulshan 2 — HSC English</span>
+    <span><i class="fas fa-circle"></i> 3 tutors registered from BUET & DU today</span>
+    <span><i class="fas fa-circle"></i> Urgent tuition in Uttara — Class 8 Math</span>
+    <span><i class="fas fa-circle"></i> Post a tuition free — get matched in 24 hours</span>
+    <span><i class="fas fa-circle"></i> 12 active posts in Dhanmondi right now</span>
+    <span><i class="fas fa-circle"></i> Tutor found in Banani — O Level Physics</span>
+    <span><i class="fas fa-circle"></i> New tuition posted in Mirpur — Class 6 All Subjects</span>
+  </div>
 </div>
 
 <!-- NAVBAR -->
-<nav class="navbar" id="navbar">
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
     <a href="index.html" class="logo">
-        <div class="logo-icon">R</div>
-        <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
+      <div class="logo-mark">R</div>
+      <span class="logo-name">Rajdhani <em>Tuition</em></span>
     </a>
     <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="tuition.html" class="active">Tuition Posts</a>
-        <a href="blog.html">Blog</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-cta"><i class="fas fa-plus"></i> Post Tuition</a>
+      <a href="index.html">Home</a>
+      <a href="tuition.html" class="active">Posts</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-post"><i class="fas fa-plus"></i> Post Tuition</a>
     </div>
-    <div class="mobile-menu" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
 
 <!-- PAGE HEADER -->
 <div class="page-header">
-    <div class="page-header-inner" data-aos="fade-up">
-        <div>
-            <h1>📚 Latest <span>Tuition Posts</span></h1>
-            <p>Browse verified tuition opportunities across all areas of Dhaka</p>
-        </div>
-        <div class="header-stats">
-            <div class="hstat"><div class="hstat-num" id="totalPostsCount">—</div><div class="hstat-label">Active Posts</div></div>
-            <div class="hstat"><div class="hstat-num">30+</div><div class="hstat-label">Areas Covered</div></div>
-            <div class="hstat"><div class="hstat-num">24h</div><div class="hstat-label">Avg Response</div></div>
-        </div>
+  <div class="header-glow"></div>
+  <div class="page-header-inner">
+    <div>
+      <h1>📚 Latest <span>Tuition Posts</span></h1>
+      <p>Browse verified tuition opportunities across all areas of Dhaka</p>
     </div>
+    <div class="header-stats">
+      <div class="hstat"><div class="hstat-num" id="totalPostsCount">—</div><div class="hstat-label">Active Posts</div></div>
+      <div class="hstat"><div class="hstat-num">30<span>+</span></div><div class="hstat-label">Areas Covered</div></div>
+      <div class="hstat"><div class="hstat-num">24<span>h</span></div><div class="hstat-label">Avg Response</div></div>
+    </div>
+  </div>
 </div>
 
-<!-- LIVE BAR -->
-<div class="live-bar">
-    <div class="live-bar-inner">
-        <div class="live-dot">🔴 Platform is live — posts updated in real time</div>
-        <div class="last-updated" id="lastUpdated">Checking for new posts...</div>
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+  <div>
+    <div id="backButtonContainer"></div>
+    
+    <!-- STATUS + FILTER BAR -->
+    <div class="status-bar" id="statusBar">
+      <div class="status-dot loading" id="statusDot"></div>
+      <span id="statusTxt">Loading live posts...</span>
     </div>
-</div>
-
-<!-- FILTER BAR -->
-<div class="filter-section" id="filterSection">
-    <div class="filter-inner">
-        <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search by subject, area, class..." oninput="applyFilters()"></div>
-        <select class="filter-select" id="areaFilter" onchange="applyFilters()">
+    
+    <div class="filter-bar">
+      <div class="filter-inner">
+        <div class="filter-group">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search by subject, area..." oninput="applyFilters()">
+          </div>
+          <select class="filter-select" id="areaFilter" onchange="applyFilters()">
             <option value="">All Areas</option>
             <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option>
             <option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option>
             <option>Bashundhara</option><option>Motijheel</option><option>Malibagh</option>
             <option>Moghbazar</option>
-        </select>
-        <select class="filter-select" id="classFilter" onchange="applyFilters()">
+          </select>
+          <select class="filter-select" id="classFilter" onchange="applyFilters()">
             <option value="">All Classes</option>
             <option>Class 1-5</option><option>Class 6-8</option>
             <option>Class 9-10</option><option>HSC</option><option>O/A Level</option>
-        </select>
-        <button class="filter-chip active" onclick="setFilter(this,'all')">All</button>
-        <button class="filter-chip urgent-chip" onclick="setFilter(this,'urgent')"><i class="fas fa-fire"></i> Urgent</button>
-        <button class="filter-chip" onclick="setFilter(this,'new')"><i class="fas fa-sparkles"></i> New Today</button>
+          </select>
+        </div>
+        <div class="filter-group">
+          <button class="filter-chip active" onclick="setFilter(this,'all')">All</button>
+          <button class="filter-chip" onclick="setFilter(this,'urgent')"><i class="fas fa-fire"></i> Urgent</button>
+          <button class="filter-chip" onclick="setFilter(this,'new')"><i class="fas fa-sparkles"></i> New Today</button>
+        </div>
         <div class="result-count" id="resultCount"><strong>—</strong> posts found</div>
+      </div>
     </div>
-</div>
-
-<!-- MAIN CONTENT -->
-<div class="main-content" id="mainContent">
-    <div>
-        <div id="backButtonContainer"></div>
-        <div class="tuition-grid" id="tuitionGrid">
-            <div style="text-align:center;padding:3rem"><i class="fas fa-spinner fa-spin"></i> Loading posts...</div>
-        </div>
+    
+    <!-- POSTS GRID -->
+    <div class="posts-grid" id="postsGrid">
+      <div style="background:var(--card);border-radius:18px;padding:1.4rem;border:1px solid var(--border)">
+        <div class="skel" style="height:12px;width:35%;margin-bottom:10px"></div>
+        <div class="skel" style="height:18px;width:65%;margin-bottom:8px"></div>
+        <div class="skel" style="height:11px;width:45%;margin-bottom:14px"></div>
+        <div class="skel" style="height:60px;width:100%"></div>
+      </div>
+      <div style="background:var(--card);border-radius:18px;padding:1.4rem;border:1px solid var(--border)">
+        <div class="skel" style="height:12px;width:30%;margin-bottom:10px"></div>
+        <div class="skel" style="height:18px;width:70%;margin-bottom:8px"></div>
+        <div class="skel" style="height:11px;width:50%;margin-bottom:14px"></div>
+        <div class="skel" style="height:60px;width:100%"></div>
+      </div>
     </div>
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar-card" data-aos="fade-up">
-            <div class="sidebar-title"><i class="fas fa-chart-bar"></i> Platform Stats</div>
-            <div class="stat-grid">
-                <div class="stat-box"><div class="num" id="sidebarPosts">—</div><div class="lbl">Active Posts</div></div>
-                <div class="stat-box"><div class="num">1000+</div><div class="lbl">Tutors</div></div>
-                <div class="stat-box"><div class="num">2K+</div><div class="lbl">Matched</div></div>
-                <div class="stat-box"><div class="num">30+</div><div class="lbl">Areas</div></div>
-            </div>
-        </div>
-        <div class="sidebar-card" data-aos="fade-up" data-aos-delay="100">
-            <div class="sidebar-title"><i class="fas fa-map-marker-alt"></i> Hot Areas</div>
-            <div class="area-list" id="hotAreas"><div class="area-row"><span class="area-name">Loading...</span><span class="area-count">—</span></div></div>
-        </div>
-        <div class="sidebar-card" data-aos="fade-up" data-aos-delay="200">
-            <div class="sidebar-title"><i class="fas fa-bolt"></i> Recent Activity</div>
-            <div class="activity-list">
-                <div class="activity-item"><div class="activity-dot"></div><div class="activity-text"><strong>Tutor confirmed</strong> for Class 9 Math in Gulshan <span style="font-size:0.72rem">2 min ago</span></div></div>
-                <div class="activity-item"><div class="activity-dot gold"></div><div class="activity-text"><strong>New post added</strong> — HSC Chemistry in Dhanmondi <span style="font-size:0.72rem">14 min ago</span></div></div>
-                <div class="activity-item"><div class="activity-dot"></div><div class="activity-text"><strong>3 tutors applied</strong> for O Level Physics in Banani <span style="font-size:0.72rem">31 min ago</span></div></div>
-            </div>
-        </div>
-        <div class="sidebar-card cta-card" data-aos="fade-up" data-aos-delay="300">
-            <div class="sidebar-title"><i class="fas fa-chalkboard-user"></i> Are You a Tutor?</div>
-            <p>Register now and get matched with tuition posts in your area within 24 hours.</p>
-            <a href="index.html#register" class="cta-btn">Register as Tutor</a>
-            <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="cta-btn outline">Post a Tuition</a>
-        </div>
+  </div>
+  
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="side-card reveal">
+      <div class="side-title"><i class="fas fa-chart-bar"></i> Platform Stats</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="num" id="sidebarPosts">—</div><div class="lbl">Active Posts</div></div>
+        <div class="stat-box"><div class="num">1000+</div><div class="lbl">Tutors</div></div>
+        <div class="stat-box"><div class="num">2K+</div><div class="lbl">Matched</div></div>
+        <div class="stat-box"><div class="num">30+</div><div class="lbl">Areas</div></div>
+      </div>
     </div>
+    <div class="side-card reveal reveal-d1">
+      <div class="side-title"><i class="fas fa-map-marker-alt"></i> Hot Areas</div>
+      <div class="area-list" id="hotAreas"><div class="area-row"><span class="area-name">Loading...</span><span class="area-count">—</span></div></div>
+    </div>
+    <div class="side-card reveal reveal-d2">
+      <div class="side-title"><i class="fas fa-bolt"></i> Recent Activity</div>
+      <div class="activity-list">
+        <div class="activity-item"><div class="activity-dot"></div><div class="activity-text"><strong>Tutor confirmed</strong> for Class 9 Math in Gulshan <span style="font-size:0.7rem">2 min ago</span></div></div>
+        <div class="activity-item"><div class="activity-dot gold"></div><div class="activity-text"><strong>New post added</strong> — HSC Chemistry in Dhanmondi <span style="font-size:0.7rem">14 min ago</span></div></div>
+        <div class="activity-item"><div class="activity-dot"></div><div class="activity-text"><strong>3 tutors applied</strong> for O Level Physics in Banani <span style="font-size:0.7rem">31 min ago</span></div></div>
+      </div>
+    </div>
+    <div class="side-card cta-card reveal reveal-d3">
+      <div class="side-title"><i class="fas fa-chalkboard-user"></i> Are You a Tutor?</div>
+      <p>Register now and get matched with tuition posts in your area within 24 hours.</p>
+      <a href="index.html#register" class="cta-btn">Register as Tutor</a>
+      <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="cta-btn">Post a Tuition</a>
+    </div>
+  </div>
 </div>
 
 <!-- FAB BUTTON -->
-<button class="fab" onclick="window.open('https://forms.gle/WBhgskvTd78Q3Yaw8', '_blank')">
-    <span class="fab-label">Post Tuition</span>
-    <i class="fas fa-plus"></i>
-</button>
+<button class="fab" id="fabBtn"><span class="fab-label">Post Tuition</span><i class="fas fa-plus"></i></button>
+
+<!-- PASSWORD MODAL -->
+<div class="modal-overlay" id="passwordModal">
+  <div class="modal-box password-modal">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-lock" style="color:var(--red-l);margin-right:8px"></i>Admin Access</div>
+      <button class="modal-close" onclick="closePasswordModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-group"><label>Enter Admin Password</label><input type="password" id="adminPassword" placeholder="Enter password"><div id="passwordError" class="password-error">Incorrect password!</div></div>
+    <button class="submit-btn" onclick="verifyPassword()">Verify Access</button>
+  </div>
+</div>
 
 <!-- SHARE MODAL -->
 <div class="modal-overlay" id="shareModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <div class="modal-title"><i class="fas fa-share-alt" style="color:var(--primary);margin-right:8px"></i>Share this Tuition</div>
-            <button class="modal-close" onclick="closeShareModal()"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="share-link-box"><span id="shareLinkText"></span><button class="copy-btn" onclick="copyShareLink()"><i class="fas fa-copy"></i> Copy</button></div>
-        <div class="social-share-buttons"><a id="facebookShare" target="_blank" class="social-share-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</a><a id="whatsappShare" target="_blank" class="social-share-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title"><i class="fas fa-share-alt" style="color:var(--red-l);margin-right:8px"></i>Share this Tuition</div>
+      <button class="modal-close" onclick="closeShareModal()"><i class="fas fa-times"></i></button>
     </div>
+    <div class="share-link-box"><span id="shareLinkText"></span><button class="copy-btn" onclick="copyShareLink()"><i class="fas fa-copy"></i> Copy</button></div>
+    <div class="social-share-buttons"><a id="facebookShare" target="_blank" class="social-share-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</a><a id="whatsappShare" target="_blank" class="social-share-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
+  </div>
 </div>
 
 <!-- APPLY MODAL -->
 <div class="modal-overlay" id="applyModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <div class="modal-title">Apply for Tuition</div>
-            <button class="modal-close" onclick="closeApplyModal()"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="post-summary" id="modalPostSummary"><strong id="modalPostTitle">—</strong><span id="modalPostDetails">—</span></div>
-        <div class="modal-form">
-            <div class="form-group"><label>Your Full Name</label><input type="text" id="applicantName" placeholder="e.g. Md. Rahim Uddin"></div>
-            <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="applicantPhone" placeholder="e.g. 01712345678"></div>
-            <div class="form-group"><label>Your University / Institution</label><input type="text" id="applicantUniversity" placeholder="e.g. BUET, DU, NSU..."></div>
-            <div class="form-group"><label>Choose Your Plan</label>
-                <div class="plan-grid">
-                    <div class="plan-option selected" id="planBasic" onclick="selectPlan('basic')"><div class="plan-name">Basic</div><div class="plan-price">Free</div><div class="plan-desc">CV submitted, wait for call</div></div>
-                    <div class="plan-option pro-plan" id="planPro" onclick="selectPlan('pro')"><div class="plan-name">⭐ Pro</div><div class="plan-price">50 TK</div><div class="plan-desc">Priority CV + direct number</div></div>
-                </div>
-            </div>
-            <div id="proPaymentInfo" style="display:none; background:var(--bg); border-radius:10px; padding:0.8rem; margin-bottom:1rem; font-size:0.82rem;">
-                <strong style="color:var(--primary)">bKash Payment:</strong>
-                <div style="font-size:1.2rem; font-weight:800; color:var(--accent); margin:4px 0">01748914228</div>
-                <div style="color:var(--muted)">Send 50 TK then enter transaction ID below</div>
-                <input type="text" id="transactionId" placeholder="Transaction ID (e.g. TRX8A3K...)" style="margin-top:0.6rem; width:100%; padding:8px 12px; border:1.5px solid var(--border); border-radius:8px; font-family:Lexend,sans-serif; font-size:0.82rem; outline:none;">
-            </div>
-            <button class="submit-btn" onclick="submitApplication()"><i class="fas fa-paper-plane"></i> Submit Application</button>
-        </div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Apply for Tuition</div>
+      <button class="modal-close" onclick="closeApplyModal()"><i class="fas fa-times"></i></button>
     </div>
+    <div class="post-summary" id="modalPostSummary"><strong id="modalPostTitle">—</strong><span id="modalPostDetails">—</span></div>
+    <div class="modal-form">
+      <div class="form-group"><label>Your Full Name</label><input type="text" id="applicantName" placeholder="e.g. Md. Rahim Uddin"></div>
+      <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="applicantPhone" placeholder="e.g. 01712345678"></div>
+      <div class="form-group"><label>Your University / Institution</label><input type="text" id="applicantUniversity" placeholder="e.g. BUET, DU, NSU..."></div>
+      <div class="form-group"><label>Choose Your Plan</label>
+        <div class="plan-grid">
+          <div class="plan-option selected" id="planBasic" onclick="selectPlan('basic')"><div class="plan-name">Basic</div><div class="plan-price">Free</div><div class="plan-desc">CV submitted, wait for call</div></div>
+          <div class="plan-option" id="planPro" onclick="selectPlan('pro')"><div class="plan-name">⭐ Pro</div><div class="plan-price">50 TK</div><div class="plan-desc">Priority CV + direct number</div></div>
+        </div>
+      </div>
+      <div id="proPaymentInfo" style="display:none; background:var(--bg3); border-radius:10px; padding:0.8rem; margin-bottom:1rem; font-size:0.8rem;">
+        <strong style="color:var(--red-l)">bKash Payment:</strong>
+        <div style="font-size:1.2rem; font-weight:800; color:var(--amber-l); margin:4px 0">01748914228</div>
+        <div style="color:var(--text3)">Send 50 TK then enter transaction ID below</div>
+        <input type="text" id="transactionId" placeholder="Transaction ID (e.g. TRX8A3K...)" style="margin-top:0.6rem; width:100%; padding:8px 12px; background:var(--bg3); border:1px solid var(--border2); border-radius:8px; color:var(--text); outline:none;">
+      </div>
+      <button class="submit-btn" onclick="submitApplication()"><i class="fas fa-paper-plane"></i> Submit Application</button>
+    </div>
+  </div>
 </div>
 
+<!-- FOOTER -->
 <footer class="footer">
-    <p>&copy; 2025 <a href="index.html">Rajdhani Tuition Media</a> · Trusted Tuition Media in Bangladesh · <a href="contact.html">Contact Us</a></p>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">R</div><span class="logo-name">Rajdhani <em>Tuition</em></span></a>
+        <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
+        <div class="ft-socials">
+          <a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank" class="ft-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/8801748914228" target="_blank" class="ft-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:rajdhanituitionmedia@gmail.com" class="ft-social"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="ft-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="tuition.html">Tuition Posts</a><a href="blog.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="ft-col"><h4>For Tutors</h4><a href="index.html#register">Register Free</a><a href="tuition.html">Browse Posts</a><a href="blog.html">Tutor Tips</a></div>
+      <div class="ft-col"><h4>Contact Us</h4><p><i class="fab fa-whatsapp"></i> +880 1748-914228</p><p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p><p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
+      <span>Made with <i class="fas fa-heart" style="color:var(--red-l)"></i> in Dhaka, Bangladesh</span>
+    </div>
+  </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-// ============================================
-// RAJDHANI TUITION MEDIA - TUITION PAGE
-// ============================================
+// ═══════════════════════════════════════════════
+// RAJDHANI TUITION MEDIA — TUITION PAGE
+// ═══════════════════════════════════════════════
 
 // CONFIGURATION
-const API_URL = "https://script.google.com/macros/s/AKfycbz8VkiGUnVsUxMaKS1B9ZVg5kaUuzQOytcNqrWaIA7nDedHGk3EZtPXXqheS7Kx0uZL/exec";
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz8VkiGUnVsUxMaKS1B9ZVg5kaUuzQOytcNqrWaIA7nDedHGk3EZtPXXqheS7Kx0uZL/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycby2tWzYR2DfFLcTOMwgBWmX66SdXVfw3xcYHqRojZVtBd4TmwsAzb_MJDW5xR7hLmi3/exec";
+const WA_NUMBER = "8801748914228";
+const ADMIN_PASSWORD = "rajdhani2024";
+
+// Custom cursor
+const cur = document.getElementById('cursor');
+const curR = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx - 5 + 'px'; cur.style.top = my - 5 + 'px'; });
+(function animCur() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; curR.style.left = rx - 19 + 'px'; curR.style.top = ry - 19 + 'px'; requestAnimationFrame(animCur); })();
+document.querySelectorAll('a, button, .filter-chip, .area-pill, .cta-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'scale(2)'; curR.style.transform = 'scale(1.5)'; curR.style.borderColor = 'rgba(198,40,40,0.8)'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'scale(1)'; curR.style.transform = 'scale(1)'; curR.style.borderColor = 'rgba(198,40,40,0.5)'; });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Navbar scroll
+window.addEventListener('scroll', () => document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 60));
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
 
 // DUMMY POSTS
 const DUMMY_POSTS = [
-    { id:'D1', className:'Class 9', classLevel:'SSC', subjects:'Higher Math, Physics', area:'Dhanmondi', duration:'5 days/week', gender:'Male', salaryRange:'4000-5000 TK/month', group:'Science', timestamp: new Date(Date.now()-25*60000).toISOString(), urgent:true },
-    { id:'D2', className:'HSC 1st Year', classLevel:'HSC', subjects:'Chemistry, Biology', area:'Gulshan 2', duration:'4 days/week', gender:'Female', salaryRange:'5000-6000 TK/month', group:'Science', timestamp: new Date(Date.now()-2*3600000).toISOString(), urgent:false },
-    { id:'D3', className:'Class 7', classLevel:'Junior', subjects:'All Subjects', area:'Uttara', duration:'6 days/week', gender:'Any', salaryRange:'3000-3500 TK/month', group:'', timestamp: new Date(Date.now()-4*3600000).toISOString(), urgent:false },
-    { id:'D4', className:'O Level', classLevel:'O Level', subjects:'Mathematics, Physics, Chemistry', area:'Banani', duration:'3 days/week', gender:'Male', salaryRange:'8000-10000 TK/month', group:'', timestamp: new Date(Date.now()-6*3600000).toISOString(), urgent:true },
-    { id:'D5', className:'Class 10 (SSC)', classLevel:'SSC', subjects:'Bangla, English, Math', area:'Mirpur-10', duration:'5 days/week', gender:'Female', salaryRange:'3500-4000 TK/month', group:'', timestamp: new Date(Date.now()-9*3600000).toISOString(), urgent:false },
-    { id:'D6', className:'Class 8', classLevel:'Junior', subjects:'Science, Math', area:'Mohammadpur', duration:'4 days/week', gender:'Male', salaryRange:'2500-3000 TK/month', group:'', timestamp: new Date(Date.now()-12*3600000).toISOString(), urgent:false },
-    { id:'D7', className:'A Level', classLevel:'A Level', subjects:'Economics, Business Studies', area:'Baridhara', duration:'3 days/week', gender:'Any', salaryRange:'10000-12000 TK/month', group:'', timestamp: new Date(Date.now()-18*3600000).toISOString(), urgent:false },
-    { id:'D8', className:'HSC 2nd Year', classLevel:'HSC', subjects:'Higher Math, Physics', area:'Bashundhara R/A', duration:'5 days/week', gender:'Male', salaryRange:'6000-7000 TK/month', group:'Science', timestamp: new Date(Date.now()-22*3600000).toISOString(), urgent:true },
-    { id:'D9', className:'Class 6', classLevel:'Junior', subjects:'All Subjects', area:'Malibagh', duration:'6 days/week', gender:'Female', salaryRange:'2000-2500 TK/month', group:'', timestamp: new Date(Date.now()-28*3600000).toISOString(), urgent:false },
-    { id:'D10', className:'Class 9', classLevel:'SSC', subjects:'English, Bangla Literature', area:'Moghbazar', duration:'4 days/week', gender:'Any', salaryRange:'3000-4000 TK/month', group:'Humanities', timestamp: new Date(Date.now()-35*3600000).toISOString(), urgent:false },
+  { id:'D1', className:'Class 9', classLevel:'SSC', subjects:'Higher Math, Physics', area:'Dhanmondi', duration:'5 days/week', gender:'Male', salaryRange:'4000-5000 TK/month', group:'Science', timestamp: new Date(Date.now()-25*60000).toISOString(), urgent:true },
+  { id:'D2', className:'HSC 1st Year', classLevel:'HSC', subjects:'Chemistry, Biology', area:'Gulshan 2', duration:'4 days/week', gender:'Female', salaryRange:'5000-6000 TK/month', group:'Science', timestamp: new Date(Date.now()-2*3600000).toISOString(), urgent:false },
+  { id:'D3', className:'Class 7', classLevel:'Junior', subjects:'All Subjects', area:'Uttara', duration:'6 days/week', gender:'Any', salaryRange:'3000-3500 TK/month', group:'', timestamp: new Date(Date.now()-4*3600000).toISOString(), urgent:false },
+  { id:'D4', className:'O Level', classLevel:'O Level', subjects:'Mathematics, Physics, Chemistry', area:'Banani', duration:'3 days/week', gender:'Male', salaryRange:'8000-10000 TK/month', group:'', timestamp: new Date(Date.now()-6*3600000).toISOString(), urgent:true },
+  { id:'D5', className:'Class 10 (SSC)', classLevel:'SSC', subjects:'Bangla, English, Math', area:'Mirpur-10', duration:'5 days/week', gender:'Female', salaryRange:'3500-4000 TK/month', group:'', timestamp: new Date(Date.now()-9*3600000).toISOString(), urgent:false },
+  { id:'D6', className:'Class 8', classLevel:'Junior', subjects:'Science, Math', area:'Mohammadpur', duration:'4 days/week', gender:'Male', salaryRange:'2500-3000 TK/month', group:'', timestamp: new Date(Date.now()-12*3600000).toISOString(), urgent:false }
 ];
 
 let allPosts = [];
@@ -994,248 +512,251 @@ let selectedPlan = 'basic';
 let currentPostData = null;
 let isSinglePostMode = false;
 
-AOS.init({ duration: 800, once: true, offset: 100 });
-
-// Helper Functions
 function timeAgo(ts) {
-    if (!ts) return 'Recently';
-    const diff = Date.now() - new Date(ts);
-    const m = Math.floor(diff/60000), h = Math.floor(diff/3600000), d = Math.floor(diff/86400000);
-    if (m < 1) return '<span style="color:var(--success);font-weight:600">Just now</span>';
-    if (m < 60) return `<span style="color:var(--success);font-weight:600">${m} min ago</span>`;
-    if (h < 24) return `${h} hr${h>1?'s':''} ago`;
-    return `${d} day${d>1?'s':''} ago`;
+  if (!ts) return 'Recently';
+  const diff = Date.now() - new Date(ts);
+  const m = Math.floor(diff/60000), h = Math.floor(diff/3600000), d = Math.floor(diff/86400000);
+  if (m < 1) return '<span style="color:var(--success);font-weight:600">Just now</span>';
+  if (m < 60) return `<span style="color:var(--success);font-weight:600">${m} min ago</span>`;
+  if (h < 24) return `${h} hr${h>1?'s':''} ago`;
+  return `${d} day${d>1?'s':''} ago`;
 }
 
 function isNew(ts) { return ts && (Date.now() - new Date(ts)) < 24*3600000; }
 
-function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
-window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50));
-
-// Share Modal
-function openShareModal(post) {
-    const postUrl = `${window.location.origin}${window.location.pathname}?id=${post.id}`;
-    document.getElementById('shareLinkText').innerHTML = postUrl;
-    document.getElementById('facebookShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`;
-    document.getElementById('whatsappShare').href = `https://wa.me/?text=${encodeURIComponent(`📚 Tuition Available!\nSubject: ${post.subjects}\nClass: ${post.className}\nArea: ${post.area}\nSalary: ${post.salaryRange}\n\nApply here:`)} ${encodeURIComponent(postUrl)}`;
-    document.getElementById('shareModal').classList.add('open');
-}
-function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
-function copyShareLink() { navigator.clipboard.writeText(document.getElementById('shareLinkText').innerText); alert('✅ Link copied! Share it anywhere.'); }
-
-// Apply Modal
-function openApplyModal(post) {
-    currentPostData = post;
-    document.getElementById('modalPostTitle').textContent = (post.subjects||'N/A') + ' — ' + (post.className||post.classLevel||'');
-    document.getElementById('modalPostDetails').textContent = '📍 ' + (post.area||'Dhaka') + ' · 💰 ' + (post.salaryRange||'Negotiable') + ' · 📅 ' + (post.duration||'N/A');
-    document.getElementById('applyModal').classList.add('open');
-    selectedPlan = 'basic';
-    document.getElementById('planBasic').classList.add('selected');
-    document.getElementById('planPro').classList.remove('selected');
-    document.getElementById('proPaymentInfo').style.display = 'none';
-}
-function closeApplyModal() {
-    document.getElementById('applyModal').classList.remove('open');
-    currentPostData = null;
-    document.getElementById('applicantName').value = '';
-    document.getElementById('applicantPhone').value = '';
-    document.getElementById('applicantUniversity').value = '';
-    document.getElementById('transactionId').value = '';
-}
-function selectPlan(plan) {
-    selectedPlan = plan;
-    document.getElementById('planBasic').classList.toggle('selected', plan==='basic');
-    document.getElementById('planPro').classList.toggle('selected', plan==='pro');
-    document.getElementById('proPaymentInfo').style.display = plan==='pro' ? 'block' : 'none';
-}
-function submitApplication() {
-    const name = document.getElementById('applicantName').value.trim();
-    const phone = document.getElementById('applicantPhone').value.trim();
-    const uni = document.getElementById('applicantUniversity').value.trim();
-    if (!name || !phone) { alert('Please fill your name and phone number.'); return; }
-    if (selectedPlan === 'pro' && !document.getElementById('transactionId').value.trim()) { alert('Please enter your bKash transaction ID.'); return; }
-
-    const data = {
-        type: selectedPlan === 'pro' ? 'pro_applicant' : 'basic_applicant',
-        postId: currentPostData?.id || '',
-        postDetails: `${currentPostData?.subjects||''} - ${currentPostData?.className||currentPostData?.classLevel||''} - ${currentPostData?.area||''}`,
-        name, phone, university: uni,
-        plan: selectedPlan === 'pro' ? 'Pro (50 TK)' : 'Basic (Free)',
-        transactionId: document.getElementById('transactionId').value.trim() || '',
-        timestamp: new Date().toLocaleString('en-BD', {timeZone:'Asia/Dhaka'})
-    };
-    
-    // Send to Google Sheets
-    if (GOOGLE_SCRIPT_URL !== "#") {
-        fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
-    }
-    
-    let apps = JSON.parse(localStorage.getItem('rajdhani_applications') || '[]');
-    apps.push(data);
-    localStorage.setItem('rajdhani_applications', JSON.stringify(apps));
-    
-    closeApplyModal();
-    if (selectedPlan === 'pro') {
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi! I applied for Pro plan: ${data.postDetails}. Name: ${name}, Phone: ${phone}, TxID: ${data.transactionId}`)}`, '_blank');
-        alert('✅ Pro application submitted!\n\nWe will verify your payment and send your CV as priority to the guardian within 24 hours.');
-    } else {
-        alert(`✅ Application submitted!\n\nYour CV has been registered for:\n${data.postDetails}\n\nWe will contact you on ${phone} if shortlisted.`);
-    }
-}
-
-// Render Functions
 function renderCard(post) {
-    const subjects = post.subjects ? post.subjects.split(',').map(s=>s.trim()) : ['N/A'];
-    const isUrgent = post.urgent || false;
-    const newPost = isNew(post.timestamp);
-    const isDummy = String(post.id).startsWith('D');
+  const subjects = post.subjects ? post.subjects.split(',').map(s=>s.trim()) : ['N/A'];
+  const isUrgent = post.urgent || false;
+  const newPost = isNew(post.timestamp);
+  const isDummy = String(post.id).startsWith('D');
 
-    return `<div class="tuition-card ${isUrgent?'urgent-card':''}">
-        <div class="card-top">
-            <div class="card-left">
-                <div class="badge-row">
-                    ${newPost ? '<span class="badge badge-new"><i class="fas fa-circle"></i> NEW</span>' : ''}
-                    ${isUrgent ? '<span class="badge badge-urgent"><i class="fas fa-fire"></i> URGENT</span>' : ''}
-                    <span class="badge badge-class"><i class="fas fa-graduation-cap"></i> ${post.className||post.classLevel||'N/A'}</span>
-                    ${post.group ? `<span class="badge badge-group">${post.group}</span>` : ''}
-                </div>
-                <div class="card-title">${subjects.join(' • ')}</div>
-                <div class="card-area"><i class="fas fa-map-marker-alt"></i> ${post.area||'Dhaka'}</div>
-            </div>
-            <div class="salary-box"><div class="salary-amount">${post.salaryRange ? post.salaryRange.replace(' TK/month','') : 'N/A'}</div><div class="salary-label">TK / month</div></div>
-        </div>
-        <div class="card-details">
-            <div class="detail-item"><i class="fas fa-calendar-week"></i><span><strong>${post.duration||'N/A'}</strong></span></div>
-            <div class="detail-item"><i class="fas fa-venus-mars"></i><span><strong>${post.gender||'Any'}</strong> Tutor</span></div>
-            <div class="detail-item"><i class="fas fa-users"></i><span>1 Student</span></div>
-            <div class="detail-item"><i class="fas fa-home"></i><span>Home Tuition</span></div>
-        </div>
-        <div class="card-footer">
-            <div><div class="time-info"><i class="fas fa-clock"></i> Posted: ${timeAgo(post.timestamp)}</div><div class="post-id">Post #${isDummy ? 'RTM'+post.id.replace('D','0') : post.id}</div></div>
-            <div class="button-group">
-                <button class="share-btn" onclick="openShareModal(${JSON.stringify(post).replace(/"/g,'&quot;')})"><i class="fas fa-share-alt"></i> Share</button>
-                <button class="apply-btn" onclick="openApplyModal(${JSON.stringify(post).replace(/"/g,'&quot;')})"><i class="fas fa-hand-point-right"></i> I'm Interested</button>
-            </div>
-        </div>
-    </div>`;
+  return `<div class="post-card ${isUrgent?'urgent':''}" onclick="openApplyModal(${JSON.stringify(post).replace(/"/g,'&quot;')})">
+    <div class="pc-top">
+      <div class="pc-badges">
+        ${newPost ? '<span class="badge-new">● NEW</span>' : ''}
+        ${isUrgent ? '<span class="badge-urg"><i class="fas fa-fire"></i> URGENT</span>' : ''}
+        <span class="badge-new" style="background:rgba(198,40,40,0.12);color:var(--red-l);border-color:rgba(198,40,40,0.2)">${post.className||post.classLevel||'N/A'}</span>
+        ${post.group ? `<span class="badge-new" style="background:rgba(255,111,0,0.1);color:var(--amber-l)">${post.group}</span>` : ''}
+      </div>
+      <div class="pc-time">${timeAgo(post.timestamp)}</div>
+    </div>
+    <div class="pc-subject">${subjects.join(' • ')}</div>
+    <div class="pc-class"><i class="fas fa-graduation-cap"></i> ${post.className||post.classLevel||'N/A'}</div>
+    <div class="pc-details">
+      <div class="pc-detail"><i class="fas fa-map-marker-alt"></i> ${post.area||'Dhaka'}</div>
+      <div class="pc-detail"><i class="fas fa-calendar-week"></i> ${post.duration||'N/A'}</div>
+      <div class="pc-detail"><i class="fas fa-venus-mars"></i> ${post.gender||'Any'} Tutor</div>
+      <div class="pc-detail"><i class="fas fa-clock"></i> ${post.daysPerWeek || '5 days'}/week</div>
+    </div>
+    <div class="pc-foot">
+      <div class="pc-salary">${post.salaryRange ? post.salaryRange.replace(' TK/month','') : 'Negotiable'}<em> TK/mo</em></div>
+      <button class="pc-apply">Apply Now</button>
+    </div>
+  </div>`;
 }
 
 function renderPosts(posts) {
-    const grid = document.getElementById('tuitionGrid');
-    if (!posts.length) { grid.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>No posts match your filter.</p></div>'; return; }
-    grid.innerHTML = posts.map(renderCard).join('');
-    document.getElementById('resultCount').innerHTML = `<strong>${posts.length}</strong> posts found`;
+  const grid = document.getElementById('postsGrid');
+  if (!posts.length) { grid.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>No posts match your filter.</p></div>'; return; }
+  grid.innerHTML = posts.map(renderCard).join('');
+  document.getElementById('resultCount').innerHTML = `<strong>${posts.length}</strong> posts found`;
+  document.getElementById('totalPostsCount').innerHTML = posts.length + '<span>+</span>';
+  document.getElementById('sidebarPosts').innerHTML = posts.length + '+';
 }
 
-// Filter Functions
 function setFilter(btn, type) {
-    document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentFilter = type;
-    applyFilters();
-}
-function applyFilters() {
-    const search = document.getElementById('searchInput').value.toLowerCase();
-    const area = document.getElementById('areaFilter').value.toLowerCase();
-    const cls = document.getElementById('classFilter').value.toLowerCase();
-    filteredPosts = allPosts.filter(p => {
-        const matchSearch = !search || (p.subjects||'').toLowerCase().includes(search) || (p.area||'').toLowerCase().includes(search);
-        const matchArea = !area || (p.area||'').toLowerCase().includes(area);
-        const matchClass = !cls || (p.className||'').toLowerCase().includes(cls);
-        const matchFilter = currentFilter === 'all' || (currentFilter === 'urgent' && p.urgent) || (currentFilter === 'new' && isNew(p.timestamp));
-        return matchSearch && matchArea && matchClass && matchFilter;
-    });
-    renderPosts(filteredPosts);
-}
-function buildHotAreas(posts) {
-    const counts = {};
-    posts.forEach(p => { if(p.area) counts[p.area.split(',')[0].trim()] = (counts[p.area.split(',')[0].trim()]||0)+1; });
-    const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);
-    document.getElementById('hotAreas').innerHTML = sorted.map(([a,c]) => `<div class="area-row"><span class="area-name">${a}</span><span class="area-count">${c} post${c>1?'s':''}</span></div>`).join('') || '<div style="font-size:0.82rem">Loading...</div>';
-}
-function updateStats(count) {
-    document.getElementById('totalPostsCount').textContent = count + '+';
-    document.getElementById('sidebarPosts').textContent = count + '+';
+  document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = type;
+  applyFilters();
 }
 
-// Load Posts
+function applyFilters() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const area = document.getElementById('areaFilter').value.toLowerCase();
+  const cls = document.getElementById('classFilter').value.toLowerCase();
+  filteredPosts = allPosts.filter(p => {
+    const matchSearch = !search || (p.subjects||'').toLowerCase().includes(search) || (p.area||'').toLowerCase().includes(search);
+    const matchArea = !area || (p.area||'').toLowerCase().includes(area);
+    const matchClass = !cls || (p.className||'').toLowerCase().includes(cls);
+    const matchFilter = currentFilter === 'all' || (currentFilter === 'urgent' && p.urgent) || (currentFilter === 'new' && isNew(p.timestamp));
+    return matchSearch && matchArea && matchClass && matchFilter;
+  });
+  renderPosts(filteredPosts);
+}
+
+function buildHotAreas(posts) {
+  const counts = {};
+  posts.forEach(p => { if(p.area) counts[p.area.split(',')[0].trim()] = (counts[p.area.split(',')[0].trim()]||0)+1; });
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);
+  document.getElementById('hotAreas').innerHTML = sorted.map(([a,c]) => `<div class="area-row"><span class="area-name">${a}</span><span class="area-count">${c} post${c>1?'s':''}</span></div>`).join('') || '<div style="font-size:0.8rem">Loading...</div>';
+}
+
 async function loadPosts() {
-    allPosts = [...DUMMY_POSTS];
-    filteredPosts = [...allPosts];
-    renderPosts(filteredPosts);
-    buildHotAreas(allPosts);
-    updateStats(allPosts.length);
-    if (API_URL !== "#") {
-        try {
-            const res = await fetch(API_URL + "?action=getPosts&t=" + Date.now());
-            const real = await res.json();
-            if (real && real.length > 0) allPosts = [...real, ...DUMMY_POSTS];
-        } catch(e) {}
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusTxt');
+  
+  allPosts = [...DUMMY_POSTS];
+  filteredPosts = [...allPosts];
+  renderPosts(filteredPosts);
+  buildHotAreas(allPosts);
+  
+  try {
+    const res = await fetch(API_URL + "?action=getPosts&t=" + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const real = await res.json();
+    if (real && real.length > 0) {
+      allPosts = [...real, ...DUMMY_POSTS];
+      filteredPosts = [...allPosts];
+      applyFilters();
+      buildHotAreas(allPosts);
+      dot.className = 'status-dot';
+      txt.textContent = `${real.length} live posts loaded`;
+    } else {
+      dot.className = 'status-dot';
+      txt.textContent = `${allPosts.length} posts ready`;
     }
-    filteredPosts = [...allPosts];
-    applyFilters();
-    buildHotAreas(allPosts);
-    updateStats(allPosts.length);
-    document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleTimeString('en-BD', {hour:'2-digit', minute:'2-digit'});
+  } catch(e) {
+    console.warn('API error:', e.message);
+    dot.className = 'status-dot err';
+    txt.textContent = 'Showing sample posts';
+  }
+  document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleTimeString('en-BD', {hour:'2-digit', minute:'2-digit'});
+}
+
+// Share Modal Functions
+function openShareModal(post) {
+  const postUrl = `${window.location.origin}${window.location.pathname}?id=${post.id}`;
+  document.getElementById('shareLinkText').innerHTML = postUrl;
+  document.getElementById('facebookShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(postUrl)}`;
+  document.getElementById('whatsappShare').href = `https://wa.me/?text=${encodeURIComponent(`📚 Tuition Available!\nSubject: ${post.subjects}\nClass: ${post.className}\nArea: ${post.area}\nSalary: ${post.salaryRange}\n\nApply here:`)} ${encodeURIComponent(postUrl)}`;
+  document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
+function copyShareLink() { navigator.clipboard.writeText(document.getElementById('shareLinkText').innerText); alert('✅ Link copied! Share it anywhere.'); }
+
+// Apply Modal Functions
+function openApplyModal(post) {
+  currentPostData = post;
+  document.getElementById('modalPostTitle').textContent = (post.subjects||'N/A') + ' — ' + (post.className||post.classLevel||'');
+  document.getElementById('modalPostDetails').textContent = '📍 ' + (post.area||'Dhaka') + ' · 💰 ' + (post.salaryRange||'Negotiable') + ' · 📅 ' + (post.duration||'N/A');
+  document.getElementById('applyModal').classList.add('open');
+  selectedPlan = 'basic';
+  document.getElementById('planBasic').classList.add('selected');
+  document.getElementById('planPro').classList.remove('selected');
+  document.getElementById('proPaymentInfo').style.display = 'none';
+}
+
+function closeApplyModal() {
+  document.getElementById('applyModal').classList.remove('open');
+  currentPostData = null;
+  document.getElementById('applicantName').value = '';
+  document.getElementById('applicantPhone').value = '';
+  document.getElementById('applicantUniversity').value = '';
+  document.getElementById('transactionId').value = '';
+}
+
+function selectPlan(plan) {
+  selectedPlan = plan;
+  document.getElementById('planBasic').classList.toggle('selected', plan==='basic');
+  document.getElementById('planPro').classList.toggle('selected', plan==='pro');
+  document.getElementById('proPaymentInfo').style.display = plan==='pro' ? 'block' : 'none';
+}
+
+function submitApplication() {
+  const name = document.getElementById('applicantName').value.trim();
+  const phone = document.getElementById('applicantPhone').value.trim();
+  const uni = document.getElementById('applicantUniversity').value.trim();
+  if (!name || !phone) { alert('Please fill your name and phone number.'); return; }
+  if (selectedPlan === 'pro' && !document.getElementById('transactionId').value.trim()) { alert('Please enter your bKash transaction ID.'); return; }
+
+  const data = {
+    type: selectedPlan === 'pro' ? 'pro_applicant' : 'basic_applicant',
+    postId: currentPostData?.id || '',
+    postDetails: `${currentPostData?.subjects||''} - ${currentPostData?.className||currentPostData?.classLevel||''} - ${currentPostData?.area||''}`,
+    name, phone, university: uni,
+    plan: selectedPlan === 'pro' ? 'Pro (50 TK)' : 'Basic (Free)',
+    transactionId: document.getElementById('transactionId').value.trim() || '',
+    timestamp: new Date().toLocaleString('en-BD', {timeZone:'Asia/Dhaka'})
+  };
+  
+  fetch(API_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) });
+  closeApplyModal();
+  if (selectedPlan === 'pro') {
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi! I applied for Pro plan: ${data.postDetails}. Name: ${name}, Phone: ${phone}, TxID: ${data.transactionId}`)}`, '_blank');
+    alert('✅ Pro application submitted! We will verify your payment and contact you within 24 hours.');
+  } else {
+    alert(`✅ Application submitted!\n\nYour CV has been registered for:\n${data.postDetails}\n\nWe will contact you on ${phone} if shortlisted.`);
+  }
+}
+
+// Password Functions
+function openPasswordModal() { document.getElementById('passwordModal').classList.add('open'); }
+function closePasswordModal() { document.getElementById('passwordModal').classList.remove('open'); document.getElementById('adminPassword').value = ''; document.getElementById('passwordError').style.display = 'none'; }
+function verifyPassword() {
+  if (document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
+    closePasswordModal();
+    window.open('https://forms.gle/WBhgskvTd78Q3Yaw8', '_blank');
+  } else {
+    document.getElementById('passwordError').style.display = 'block';
+  }
 }
 
 // Single Post Mode
 function checkForSinglePost() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const postId = urlParams.get('id');
-    if (postId && allPosts.length > 0) {
-        const post = allPosts.find(p => p.id == postId || p.id === postId);
-        if (post) {
-            isSinglePostMode = true;
-            document.getElementById('filterSection').classList.add('hide');
-            document.getElementById('mainContent').classList.add('single-post');
-            document.getElementById('sidebar').style.display = 'none';
-            document.getElementById('backButtonContainer').innerHTML = `<button class="back-btn" onclick="window.location.href='tuition.html'"><i class="fas fa-arrow-left"></i> Back to all posts</button>`;
-            renderSinglePost(post);
-            return true;
-        }
+  const urlParams = new URLSearchParams(window.location.search);
+  const postId = urlParams.get('id');
+  if (postId && allPosts.length > 0) {
+    const post = allPosts.find(p => p.id == postId || p.id === postId);
+    if (post) {
+      isSinglePostMode = true;
+      document.getElementById('mainContent').classList.add('single-post');
+      document.getElementById('sidebar').style.display = 'none';
+      document.getElementById('statusBar').style.display = 'none';
+      document.querySelector('.filter-bar').style.display = 'none';
+      document.getElementById('backButtonContainer').innerHTML = `<button class="back-btn" onclick="window.location.href='tuition.html'"><i class="fas fa-arrow-left"></i> Back to all posts</button>`;
+      renderSinglePost(post);
+      return true;
     }
-    return false;
+  }
+  return false;
 }
+
 function renderSinglePost(post) {
-    const subjects = post.subjects ? post.subjects.split(',').map(s=>s.trim()) : ['N/A'];
-    const isUrgent = post.urgent || false;
-    const newPost = isNew(post.timestamp);
-    const isDummy = String(post.id).startsWith('D');
-    const cardHtml = `<div class="tuition-card ${isUrgent?'urgent-card':''}">
-        <div class="card-top">
-            <div class="card-left">
-                <div class="badge-row">
-                    ${newPost ? '<span class="badge badge-new"><i class="fas fa-circle"></i> NEW</span>' : ''}
-                    ${isUrgent ? '<span class="badge badge-urgent"><i class="fas fa-fire"></i> URGENT</span>' : ''}
-                    <span class="badge badge-class"><i class="fas fa-graduation-cap"></i> ${post.className||post.classLevel||'N/A'}</span>
-                    ${post.group ? `<span class="badge badge-group">${post.group}</span>` : ''}
-                </div>
-                <div class="card-title">${subjects.join(' • ')}</div>
-                <div class="card-area"><i class="fas fa-map-marker-alt"></i> ${post.area||'Dhaka'}</div>
-            </div>
-            <div class="salary-box"><div class="salary-amount">${post.salaryRange ? post.salaryRange.replace(' TK/month','') : 'N/A'}</div><div class="salary-label">TK / month</div></div>
-        </div>
-        <div class="card-details">
-            <div class="detail-item"><i class="fas fa-calendar-week"></i><span><strong>${post.duration||'N/A'}</strong></span></div>
-            <div class="detail-item"><i class="fas fa-venus-mars"></i><span><strong>${post.gender||'Any'}</strong> Tutor</span></div>
-            <div class="detail-item"><i class="fas fa-users"></i><span>1 Student</span></div>
-            <div class="detail-item"><i class="fas fa-home"></i><span>Home Tuition</span></div>
-        </div>
-        <div class="card-footer">
-            <div><div class="time-info"><i class="fas fa-clock"></i> Posted: ${timeAgo(post.timestamp)}</div><div class="post-id">Post #${isDummy ? 'RTM'+post.id.replace('D','0') : post.id}</div></div>
-            <div class="button-group">
-                <button class="share-btn" onclick="openShareModal(${JSON.stringify(post).replace(/"/g,'&quot;')})"><i class="fas fa-share-alt"></i> Share</button>
-                <button class="apply-btn" onclick="openApplyModal(${JSON.stringify(post).replace(/"/g,'&quot;')})"><i class="fas fa-hand-point-right"></i> I'm Interested</button>
-            </div>
-        </div>
-    </div>`;
-    document.getElementById('tuitionGrid').innerHTML = cardHtml;
+  const subjects = post.subjects ? post.subjects.split(',').map(s=>s.trim()) : ['N/A'];
+  const isUrgent = post.urgent || false;
+  const newPost = isNew(post.timestamp);
+  const isDummy = String(post.id).startsWith('D');
+  const cardHtml = `<div class="post-card ${isUrgent?'urgent':''}">
+    <div class="pc-top">
+      <div class="pc-badges">
+        ${newPost ? '<span class="badge-new">● NEW</span>' : ''}
+        ${isUrgent ? '<span class="badge-urg"><i class="fas fa-fire"></i> URGENT</span>' : ''}
+        <span class="badge-new" style="background:rgba(198,40,40,0.12);color:var(--red-l)">${post.className||post.classLevel||'N/A'}</span>
+      </div>
+      <div class="pc-time">${timeAgo(post.timestamp)}</div>
+    </div>
+    <div class="pc-subject">${subjects.join(' • ')}</div>
+    <div class="pc-class"><i class="fas fa-map-marker-alt"></i> ${post.area||'Dhaka'}</div>
+    <div class="pc-details">
+      <div class="pc-detail"><i class="fas fa-calendar-week"></i> ${post.duration||'N/A'}</div>
+      <div class="pc-detail"><i class="fas fa-venus-mars"></i> ${post.gender||'Any'} Tutor</div>
+      <div class="pc-detail"><i class="fas fa-clock"></i> ${post.daysPerWeek || '5 days'}/week</div>
+    </div>
+    <div class="pc-foot">
+      <div class="pc-salary">${post.salaryRange ? post.salaryRange.replace(' TK/month','') : 'Negotiable'}<em> TK/mo</em></div>
+      <button class="pc-apply" onclick="openApplyModal(${JSON.stringify(post).replace(/"/g,'&quot;')})">Apply Now</button>
+    </div>
+  </div>`;
+  document.getElementById('postsGrid').innerHTML = cardHtml;
 }
 
 // Event Listeners
 document.getElementById('applyModal')?.addEventListener('click', e => { if(e.target === e.currentTarget) closeApplyModal(); });
 document.getElementById('shareModal')?.addEventListener('click', e => { if(e.target === e.currentTarget) closeShareModal(); });
+document.getElementById('passwordModal')?.addEventListener('click', e => { if(e.target === e.currentTarget) closePasswordModal(); });
+document.getElementById('fabBtn')?.addEventListener('click', openPasswordModal);
 
 window.setFilter = setFilter;
 window.applyFilters = applyFilters;
@@ -1246,6 +767,8 @@ window.openApplyModal = openApplyModal;
 window.closeApplyModal = closeApplyModal;
 window.selectPlan = selectPlan;
 window.submitApplication = submitApplication;
+window.verifyPassword = verifyPassword;
+window.closePasswordModal = closePasswordModal;
 window.toggleNav = toggleNav;
 
 setTimeout(() => { loadPosts(); setTimeout(checkForSinglePost, 500); }, 100);

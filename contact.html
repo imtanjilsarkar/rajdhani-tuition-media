@@ -1,645 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Contact Us - Rajdhani Tuition Media | Get in Touch</title>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #D84315;
-            --primary-dark: #BF360C;
-            --primary-light: #FF7043;
-            --primary-soft: #FFAB91;
-            --accent: #FFAB91;
-            --bg: #FFF5F0;
-            --white: #ffffff;
-            --text: #3E2723;
-            --muted: #8D6E63;
-            --border: #FBE9E7;
-            --success: #10b981;
-            --radius: 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Rajdhani Tuition Media | Get in Touch</title>
+<meta name="description" content="Get in touch with Rajdhani Tuition Media. We're here to help you find the perfect tutor or answer your questions.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --red:#C62828;--red-d:#8B0000;--red-l:#FF5252;
+  --amber:#FF6F00;--amber-l:#FFB300;
+  --bg:#0A0A0B;--bg2:#111113;--bg3:#18181C;
+  --card:#1C1C20;--card2:#222228;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#F0EDE8;--text2:#9A9490;--text3:#5A5652;
+  --success:#00C896;--radius:16px;
+  --glow:rgba(198,40,40,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* Custom cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red-l);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(198,40,40,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:screen;}
 
-        body {
-            font-family: 'Lexend', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 
-        /* Ticker */
-        .ticker-wrap {
-            background: var(--primary-dark);
-            padding: 8px 0;
-            overflow: hidden;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1100;
-        }
-        .ticker-track {
-            display: flex;
-            gap: 3.5rem;
-            animation: tick 40s linear infinite;
-            white-space: nowrap;
-        }
-        .ticker-track span { font-size: 0.75rem; color: rgba(255,255,255,0.88); font-weight: 500; }
-        .ticker-track span i { color: var(--primary-soft); margin-right: 5px; }
-        @keyframes tick {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
+/* Ticker */
+.ticker{background:var(--red-d);padding:7px 0;overflow:hidden;position:fixed;top:0;width:100%;z-index:1100;border-bottom:1px solid rgba(255,82,82,0.2);}
+.ticker-inner{display:flex;gap:4rem;animation:ticker 50s linear infinite;white-space:nowrap;}
+.ticker-inner span{font-size:0.72rem;color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.3px;}
+.ticker-inner span i{color:var(--amber-l);margin-right:6px;font-size:0.5rem;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        /* Navbar */
-        .navbar {
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(16px);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 32px;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .navbar.scrolled {
-            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
-            padding: 0.7rem 5%;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            border-radius: 11px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 900; color: white; font-size: 1.1rem;
-        }
-        .logo-text { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
-        .logo-text span { color: var(--primary); }
-        .nav-links { display: flex; gap: 1.8rem; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.88rem; transition: color 0.2s; position: relative; }
-        .nav-links a::after {
-            content:''; position: absolute; bottom:-3px; left:0; width:0; height:2px;
-            background: var(--primary); transition: width 0.3s; border-radius: 2px;
-        }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
-        .mobile-menu { display: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+/* Navbar */
+.nav{position:fixed;top:31px;width:100%;z-index:1000;transition:all 0.4s;}
+.nav-inner{max-width:1320px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav.scrolled .nav-inner{background:rgba(10,10,11,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.75rem 2rem;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--amber));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:1rem;position:relative;overflow:hidden;}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:-0.3px;}
+.logo-name em{color:var(--red-l);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:0.25rem;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);}
+.nav-post{background:var(--red)!important;color:#fff!important;padding:9px 20px!important;border-radius:50px!important;font-weight:600!important;transition:all 0.2s!important;}
+.nav-post:hover{background:var(--red-d)!important;transform:translateY(-1px);box-shadow:0 4px 20px var(--glow)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s;}
 
-        /* Page Header */
-        .page-header {
-            padding: 9rem 5% 3rem;
-            margin-top: 32px;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-        .page-header::before {
-            content: '';
-            position: absolute;
-            top: -50%; right: -10%;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(255,171,145,0.2) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .page-header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: white;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .page-header p {
-            color: rgba(255,255,255,0.9);
-            font-size: 1rem;
-            position: relative;
-            z-index: 1;
-        }
+/* Page Header */
+.page-header{padding:8rem 2rem 3rem;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,black 30%,transparent 80%);}
+.header-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(198,40,40,0.12) 0%,transparent 65%);pointer-events:none;}
+.page-header-inner{max-width:1320px;margin:0 auto;position:relative;z-index:1;text-align:center;}
+.page-header h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;}
+.page-header h1 span{color:var(--red-l);}
+.page-header p{color:var(--text3);font-size:0.9rem;margin-top:0.5rem;}
 
-        /* Contact Container */
-        .contact-container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-        }
+/* Contact Container */
+.contact-container{max-width:1320px;margin:0 auto;padding:2rem 2rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
 
-        /* Contact Info Cards */
-        .contact-info {
-            background: var(--white);
-            border-radius: 24px;
-            padding: 2rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .contact-info:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(216,67,21,0.08);
-            border-color: var(--primary-soft);
-        }
-        .contact-info h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .contact-info h2 i {
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
+/* Contact Info Cards */
+.contact-info{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2rem;transition:all 0.3s;}
+.contact-info:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.contact-info h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:1.8rem;display:flex;align-items:center;gap:10px;}
+.contact-info h2 i{color:var(--red-l);font-size:1.6rem;}
+.info-item{display:flex;align-items:center;gap:1.2rem;padding:1rem 0;border-bottom:1px solid var(--border);transition:all 0.3s;}
+.info-item:hover{transform:translateX(8px);}
+.info-item i{width:48px;height:48px;background:rgba(198,40,40,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;color:var(--red-l);font-size:1.3rem;flex-shrink:0;}
+.info-item h4{font-family:'Syne',sans-serif;font-weight:700;color:var(--text);margin-bottom:0.2rem;font-size:0.95rem;}
+.info-item p,.info-item a{color:var(--text3);font-size:0.88rem;text-decoration:none;transition:color 0.2s;}
+.info-item a:hover{color:var(--red-l);}
 
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .info-item:hover {
-            transform: translateX(5px);
-        }
-        .info-item i {
-            width: 48px;
-            height: 48px;
-            background: rgba(216,67,21,0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.3rem;
-            flex-shrink: 0;
-        }
-        .info-item h4 {
-            font-family: 'Outfit', sans-serif;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 0.3rem;
-            font-size: 1rem;
-        }
-        .info-item p {
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-        .info-item a {
-            color: var(--muted);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .info-item a:hover {
-            color: var(--primary);
-        }
+/* Contact Form */
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2rem;transition:all 0.3s;}
+.contact-form:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.contact-form h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:1.8rem;display:flex;align-items:center;gap:10px;}
+.contact-form h2 i{color:var(--red-l);font-size:1.6rem;}
+.form-group{margin-bottom:1.2rem;}
+.form-group input,.form-group textarea{width:100%;padding:14px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text);outline:none;transition:all 0.2s;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--red-l);box-shadow:0 0 0 3px rgba(198,40,40,0.1);}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text3);}
+.submit-btn{width:100%;background:linear-gradient(135deg,var(--red),var(--red-d));color:#fff;border:none;padding:14px;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.3s;margin-top:0.5rem;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--glow);}
 
-        /* Contact Form */
-        .contact-form {
-            background: var(--white);
-            border-radius: 24px;
-            padding: 2rem;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .contact-form:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(216,67,21,0.08);
-            border-color: var(--primary-soft);
-        }
-        .contact-form h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .contact-form h2 i {
-            color: var(--primary);
-            font-size: 1.8rem;
-        }
+/* Map Section */
+.map-section{max-width:1320px;margin:0 auto;padding:0 2rem 4rem;}
+.map-placeholder{background:var(--card);border:1px solid var(--border);border-radius:24px;height:350px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:1rem;flex-direction:column;gap:1rem;transition:all 0.3s;}
+.map-placeholder:hover{border-color:rgba(198,40,40,0.3);transform:translateY(-4px);}
+.map-placeholder i{font-size:3rem;color:var(--red-l);opacity:0.5;}
+.map-placeholder p{font-size:0.85rem;}
 
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            font-family: 'Lexend', sans-serif;
-            font-size: 0.9rem;
-            background: var(--white);
-            color: var(--text);
-            transition: all 0.3s;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(216,67,21,0.1);
-        }
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: var(--muted);
-            opacity: 0.6;
-        }
+/* Success Message */
+.success-message{background:rgba(0,200,150,0.1);border:1px solid var(--success);color:var(--success);padding:12px;border-radius:12px;margin-bottom:1.2rem;text-align:center;font-size:0.85rem;display:none;}
+.success-message.show{display:block;animation:slideDown 0.3s ease;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 14px;
-            border-radius: 50px;
-            font-family: 'Lexend', sans-serif;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(216,67,21,0.3);
-        }
+/* Footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 2rem;margin-top:3rem;}
+.footer-inner{max-width:1320px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.ft-brand p{font-size:0.82rem;color:var(--text3);line-height:1.6;max-width:260px;margin:1rem 0 1rem;}
+.ft-socials{display:flex;gap:0.6rem;}
+.ft-social{width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.85rem;text-decoration:none;transition:all 0.2s;}
+.ft-social:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
+.ft-col h4{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:1rem;}
+.ft-col a{display:block;color:var(--text3);text-decoration:none;font-size:0.8rem;margin-bottom:0.4rem;transition:color 0.2s;}
+.ft-col a:hover{color:var(--text);}
+.ft-col p{font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem;}
+.ft-col p i{color:var(--red-l);margin-right:6px;width:16px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.75rem;color:var(--text3);}
 
-        /* Map Section */
-        .map-section {
-            max-width: 1300px;
-            margin: 2rem auto 0;
-            padding: 0 5% 4rem;
-        }
-        .map-placeholder {
-            background: linear-gradient(135deg, var(--bg), var(--border));
-            height: 320px;
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-size: 1.1rem;
-            border: 1px solid var(--border);
-        }
-        .map-placeholder i {
-            color: var(--primary);
-            font-size: 1.5rem;
-            margin-right: 10px;
-        }
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
 
-        /* Footer */
-        .footer {
-            background: var(--primary-dark);
-            color: rgba(255,255,255,0.7);
-            padding: 3rem 5% 1.5rem;
-            margin-top: 2rem;
-        }
-        .footer-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-        .footer-brand .logo { margin-bottom: 1rem; display: inline-flex; }
-        .footer-brand .logo-text { color: white; }
-        .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 260px; margin-bottom: 1rem; color: rgba(255,255,255,0.75); }
-        .social-row { display: flex; gap: 0.7rem; }
-        .social-btn {
-            width: 36px; height: 36px;
-            background: rgba(255,255,255,0.12);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.8);
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .social-btn:hover { background: var(--primary-light); color: white; transform: translateY(-2px); }
-        .footer-col h4 { color: white; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem; }
-        .footer-col a { display: block; color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; margin-bottom: 0.5rem; transition: color 0.2s; }
-        .footer-col a:hover { color: var(--primary-soft); }
-        .footer-col p { font-size: 0.85rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.65); }
-        .footer-col p i { color: var(--primary-soft); margin-right: 6px; }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-        }
-
-        /* Success Message */
-        .success-message {
-            background: rgba(16,185,129,0.1);
-            border: 1px solid var(--success);
-            color: var(--success);
-            padding: 12px;
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            text-align: center;
-            font-size: 0.85rem;
-            display: none;
-        }
-        .success-message.show {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-        }
-        @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 4%; }
-            .nav-links { display: none; }
-            .mobile-menu { display: block; }
-            .nav-links.open {
-                display: flex; flex-direction: column;
-                position: absolute; top: 62px; left: 0;
-                width: 100%; background: white;
-                padding: 1rem 4%; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-                gap: 1rem;
-            }
-            .page-header { padding: 7rem 4% 2rem; }
-            .page-header h1 { font-size: 1.8rem; }
-            .contact-container { grid-template-columns: 1fr; padding: 2rem 4%; gap: 2rem; }
-            .contact-info, .contact-form { padding: 1.5rem; }
-            .contact-info h2, .contact-form h2 { font-size: 1.3rem; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-            .map-placeholder { height: 220px; }
-        }
-    </style>
+/* Responsive */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--bg2);border:1px solid var(--border);padding:1rem 1.5rem;gap:0.25rem;}
+  .page-header{padding:7rem 1.5rem 2rem;}
+  .contact-container{grid-template-columns:1fr;padding:1.5rem;gap:2rem;}
+  .contact-info,.contact-form{padding:1.5rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem;}
+  .map-section{padding:0 1rem 3rem;}
+  .map-placeholder{height:250px;}
+}
+</style>
 </head>
 <body>
 
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <!-- TICKER -->
-<div class="ticker-wrap">
-    <div class="ticker-track">
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 1000+ Verified Tutors Across 30+ Areas</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 500+ Active Tuition Posts Right Now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Free Registration for Tutors & Students</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24-Hour Fast Matching Guarantee</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 2000+ Happy Families Served</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 30+ Areas Covered in Dhaka City</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24/7 Customer Support Available</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 1000+ Verified Tutors Across 30+ Areas</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 500+ Active Tuition Posts Right Now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Free Registration for Tutors & Students</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24-Hour Fast Matching Guarantee</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 2000+ Happy Families Served</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 30+ Areas Covered in Dhaka City</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24/7 Customer Support Available</span>
-    </div>
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><i class="fas fa-circle"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
+    <span><i class="fas fa-circle"></i> 1000+ Verified Tutors Across 30+ Areas</span>
+    <span><i class="fas fa-circle"></i> 500+ Active Tuition Posts Right Now</span>
+    <span><i class="fas fa-circle"></i> Free Registration for Tutors & Students</span>
+    <span><i class="fas fa-circle"></i> 24-Hour Fast Matching Guarantee</span>
+    <span><i class="fas fa-circle"></i> 2000+ Happy Families Served</span>
+    <span><i class="fas fa-circle"></i> 24/7 Customer Support Available</span>
+    <span><i class="fas fa-circle"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
+    <span><i class="fas fa-circle"></i> 1000+ Verified Tutors Across 30+ Areas</span>
+    <span><i class="fas fa-circle"></i> 500+ Active Tuition Posts Right Now</span>
+    <span><i class="fas fa-circle"></i> Free Registration for Tutors & Students</span>
+    <span><i class="fas fa-circle"></i> 24-Hour Fast Matching Guarantee</span>
+    <span><i class="fas fa-circle"></i> 2000+ Happy Families Served</span>
+    <span><i class="fas fa-circle"></i> 24/7 Customer Support Available</span>
+  </div>
 </div>
 
 <!-- NAVBAR -->
-<nav class="navbar" id="navbar">
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
     <a href="index.html" class="logo">
-        <div class="logo-icon">R</div>
-        <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
+      <div class="logo-mark">R</div>
+      <span class="logo-name">Rajdhani <em>Tuition</em></span>
     </a>
     <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="tuition.html">Tuition Posts</a>
-        <a href="blog.html">Blog</a>
-        <a href="about.html">About</a>
-        <a href="contact.html" class="active">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="tuition.html">Posts</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-post"><i class="fas fa-plus"></i> Post Tuition</a>
     </div>
-    <div class="mobile-menu" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
 
 <!-- PAGE HEADER -->
-<div class="page-header" data-aos="fade-up">
-    <h1>📞 Contact Us</h1>
+<div class="page-header">
+  <div class="header-glow"></div>
+  <div class="page-header-inner">
+    <h1>📞 <span>Contact</span> Us</h1>
     <p>We're here to help — reach out anytime</p>
+  </div>
 </div>
 
+<!-- CONTENT -->
 <div class="contact-container">
-    <!-- Contact Info -->
-    <div class="contact-info" data-aos="fade-right">
-        <h2><i class="fas fa-address-card"></i> Get in Touch</h2>
-        
-        <div class="info-item">
-            <i class="fab fa-whatsapp"></i>
-            <div>
-                <h4>WhatsApp</h4>
-                <p><a href="https://wa.me/8801748914228" target="_blank">+880 1748-914228</a></p>
-            </div>
-        </div>
-        
-        <div class="info-item">
-            <i class="fas fa-phone-alt"></i>
-            <div>
-                <h4>Phone</h4>
-                <p><a href="tel:+8801748914228">+880 1748-914228</a></p>
-            </div>
-        </div>
-        
-        <div class="info-item">
-            <i class="fas fa-envelope"></i>
-            <div>
-                <h4>Email</h4>
-                <p><a href="mailto:rajdhanituitionmedia@gmail.com">rajdhanituitionmedia@gmail.com</a></p>
-            </div>
-        </div>
-        
-        <div class="info-item">
-            <i class="fab fa-facebook"></i>
-            <div>
-                <h4>Facebook</h4>
-                <p><a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank">Rajdhani Tuition Media</a></p>
-            </div>
-        </div>
-        
-        <div class="info-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <div>
-                <h4>Working Hours</h4>
-                <p>Monday - Saturday: 9:00 AM - 8:00 PM<br>Sunday: Closed</p>
-            </div>
-        </div>
+  <!-- Left: Contact Info -->
+  <div class="contact-info reveal">
+    <h2><i class="fas fa-address-card"></i> Get in Touch</h2>
+    
+    <div class="info-item">
+      <i class="fab fa-whatsapp"></i>
+      <div>
+        <h4>WhatsApp</h4>
+        <p><a href="https://wa.me/8801748914228" target="_blank">+880 1748-914228</a></p>
+      </div>
     </div>
-
-    <!-- Contact Form -->
-    <div class="contact-form" data-aos="fade-left">
-        <h2><i class="fas fa-paper-plane"></i> Send us a Message</h2>
-        <div id="successMessage" class="success-message">
-            ✅ Thank you! Your message has been sent. We'll get back to you within 24 hours.
-        </div>
-        <form id="contactForm">
-            <div class="form-group">
-                <input type="text" id="contactName" placeholder="Your Full Name" required>
-            </div>
-            <div class="form-group">
-                <input type="email" id="contactEmail" placeholder="Your Email Address" required>
-            </div>
-            <div class="form-group">
-                <input type="tel" id="contactPhone" placeholder="Your WhatsApp Number">
-            </div>
-            <div class="form-group">
-                <textarea id="contactMessage" rows="5" placeholder="How can we help you?" required></textarea>
-            </div>
-            <button type="submit" class="submit-btn">
-                <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-        </form>
+    
+    <div class="info-item">
+      <i class="fas fa-phone-alt"></i>
+      <div>
+        <h4>Phone</h4>
+        <p><a href="tel:+8801748914228">+880 1748-914228</a></p>
+      </div>
     </div>
+    
+    <div class="info-item">
+      <i class="fas fa-envelope"></i>
+      <div>
+        <h4>Email</h4>
+        <p><a href="mailto:rajdhanituitionmedia@gmail.com">rajdhanituitionmedia@gmail.com</a></p>
+      </div>
+    </div>
+    
+    <div class="info-item">
+      <i class="fab fa-facebook"></i>
+      <div>
+        <h4>Facebook</h4>
+        <p><a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank">Rajdhani Tuition Media</a></p>
+      </div>
+    </div>
+    
+    <div class="info-item">
+      <i class="fas fa-clock"></i>
+      <div>
+        <h4>Working Hours</h4>
+        <p>Monday - Saturday: 9:00 AM - 8:00 PM<br>Sunday: Closed</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Right: Contact Form -->
+  <div class="contact-form reveal reveal-d1">
+    <h2><i class="fas fa-paper-plane"></i> Send us a Message</h2>
+    <div id="successMessage" class="success-message">
+      ✅ Thank you! Your message has been sent. We'll get back to you within 24 hours.
+    </div>
+    <form id="contactForm">
+      <div class="form-group">
+        <input type="text" id="contactName" placeholder="Your Full Name" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="contactEmail" placeholder="Your Email Address" required>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="contactPhone" placeholder="Your WhatsApp Number">
+      </div>
+      <div class="form-group">
+        <textarea id="contactMessage" rows="5" placeholder="How can we help you?" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-paper-plane"></i> Send Message
+      </button>
+    </form>
+  </div>
 </div>
 
-<!-- Map Section -->
-<div class="map-section" data-aos="fade-up">
-    <div class="map-placeholder">
-        <i class="fas fa-map-marker-alt"></i>
-        Dhaka, Bangladesh — We serve all 30+ areas of Dhaka city
-    </div>
+<!-- MAP SECTION -->
+<div class="map-section reveal reveal-d2">
+  <div class="map-placeholder">
+    <i class="fas fa-map-marker-alt"></i>
+    <p>📍 Dhaka, Bangladesh — We serve all 30+ areas of Dhaka city</p>
+    <p style="font-size:0.75rem; opacity:0.6">Dhanmondi • Gulshan • Banani • Uttara • Mirpur • Mohammadpur • Motijheel • and more</p>
+  </div>
 </div>
 
 <!-- FOOTER -->
 <footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex">
-                    <div class="logo-icon">R</div>
-                    <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
-                </a>
-                <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
-                <div class="social-row">
-                    <a href="https://www.facebook.com/share/18Lwyd93w1/" class="social-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://wa.me/8801748914228" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:rajdhanituitionmedia@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="tuition.html">Tuition Posts</a>
-                <a href="blog.html">Blog</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="footer-col">
-                <h4>For Tutors</h4>
-                <a href="index.html#register">Register Free</a>
-                <a href="tuition.html">Browse Posts</a>
-                <a href="blog.html">Tutor Tips</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <p><i class="fab fa-whatsapp"></i> +880 1748-914228</p>
-                <p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p>
-                <p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p>
-            </div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">R</div><span class="logo-name">Rajdhani <em>Tuition</em></span></a>
+        <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
+        <div class="ft-socials">
+          <a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank" class="ft-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/8801748914228" target="_blank" class="ft-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:rajdhanituitionmedia@gmail.com" class="ft-social"><i class="fas fa-envelope"></i></a>
         </div>
-        <div class="footer-bottom">
-            <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
-            <span>Made with <i class="fas fa-heart" style="color:var(--primary-soft)"></i> in Dhaka, Bangladesh</span>
-        </div>
+      </div>
+      <div class="ft-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="tuition.html">Tuition Posts</a><a href="blog.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="ft-col"><h4>For Tutors</h4><a href="index.html#register">Register Free</a><a href="tuition.html">Browse Posts</a><a href="blog.html">Tutor Tips</a></div>
+      <div class="ft-col"><h4>Contact Us</h4><p><i class="fab fa-whatsapp"></i> +880 1748-914228</p><p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p><p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p></div>
     </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
+      <span>Made with <i class="fas fa-heart" style="color:var(--red-l)"></i> in Dhaka, Bangladesh</span>
+    </div>
+  </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init({ duration: 800, once: true, offset: 100 });
+// Custom cursor
+const cur = document.getElementById('cursor');
+const curR = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx - 5 + 'px'; cur.style.top = my - 5 + 'px'; });
+(function animCur() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; curR.style.left = rx - 19 + 'px'; curR.style.top = ry - 19 + 'px'; requestAnimationFrame(animCur); })();
+document.querySelectorAll('a, button, .ft-social, .submit-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'scale(2)'; curR.style.transform = 'scale(1.5)'; curR.style.borderColor = 'rgba(198,40,40,0.8)'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'scale(1)'; curR.style.transform = 'scale(1)'; curR.style.borderColor = 'rgba(198,40,40,0.5)'; });
+});
 
-    function toggleNav() {
-        document.getElementById('navLinks').classList.toggle('open');
-    }
+// Scroll reveal
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    window.addEventListener('scroll', () => {
-        const nav = document.getElementById('navbar');
-        if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
-    });
+// Navbar scroll
+window.addEventListener('scroll', () => document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 60));
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
 
-    // Contact Form Handler
-    const contactForm = document.getElementById('contactForm');
-    const successMessage = document.getElementById('successMessage');
+// Contact Form Handler
+const API_URL = "https://script.google.com/macros/s/AKfycby2tWzYR2DfFLcTOMwgBWmX66SdXVfw3xcYHqRojZVtBd4TmwsAzb_MJDW5xR7hLmi3/exec";
 
-    contactForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const submitBtn = this.querySelector('button');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+const contactForm = document.getElementById('contactForm');
+const successMessage = document.getElementById('successMessage');
 
-        const formData = {
-            type: 'contact',
-            name: document.getElementById('contactName').value,
-            email: document.getElementById('contactEmail').value,
-            phone: document.getElementById('contactPhone').value,
-            message: document.getElementById('contactMessage').value,
-            timestamp: new Date().toLocaleString('en-BD', { timeZone: 'Asia/Dhaka' })
-        };
+contactForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const submitBtn = this.querySelector('button');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
-        // Store in localStorage for demo (will be replaced with Google Script)
-        let messages = JSON.parse(localStorage.getItem('contactMessages') || '[]');
-        messages.push(formData);
-        localStorage.setItem('contactMessages', JSON.stringify(messages));
+  const formData = {
+    type: 'contact',
+    name: document.getElementById('contactName').value,
+    email: document.getElementById('contactEmail').value,
+    phone: document.getElementById('contactPhone').value,
+    message: document.getElementById('contactMessage').value,
+    timestamp: new Date().toLocaleString('en-BD', { timeZone: 'Asia/Dhaka' })
+  };
 
-        // Show success message
-        successMessage.classList.add('show');
-        
-        // Reset form
-        contactForm.reset();
-        
-        // Reset button
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
+  try {
+    await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
+  } catch(err) { console.warn(err); }
 
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-            successMessage.classList.remove('show');
-        }, 5000);
+  // Show success message
+  successMessage.classList.add('show');
+  contactForm.reset();
+  
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = originalText;
 
-        // Optional: Send email notification (will work when you add Apps Script)
-        console.log('Contact form submitted:', formData);
-    });
+  setTimeout(() => { successMessage.classList.remove('show'); }, 5000);
+});
 </script>
 </body>
 </html>

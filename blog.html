@@ -1,695 +1,506 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Blog - Rajdhani Tuition Media | Tips, Guides & Updates</title>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- AOS Animation -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #D84315;
-            --primary-dark: #BF360C;
-            --primary-light: #FF7043;
-            --primary-soft: #FFAB91;
-            --accent: #FFAB91;
-            --bg: #FFF5F0;
-            --white: #ffffff;
-            --text: #3E2723;
-            --muted: #8D6E63;
-            --border: #FBE9E7;
-            --success: #10b981;
-            --radius: 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - Rajdhani Tuition Media | Tips, Guides & Updates for Tutors & Students</title>
+<meta name="description" content="Expert tips, guides, and updates for tutors and students in Dhaka. Learn how to find the best tuition, improve teaching skills, and succeed in tutoring.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --red:#C62828;--red-d:#8B0000;--red-l:#FF5252;
+  --amber:#FF6F00;--amber-l:#FFB300;
+  --bg:#0A0A0B;--bg2:#111113;--bg3:#18181C;
+  --card:#1C1C20;--card2:#222228;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);
+  --text:#F0EDE8;--text2:#9A9490;--text3:#5A5652;
+  --success:#00C896;--radius:16px;
+  --glow:rgba(198,40,40,0.35);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* Custom cursor */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red-l);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.1s;mix-blend-mode:screen;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(198,40,40,0.5);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.15s ease;mix-blend-mode:screen;}
 
-        body {
-            font-family: 'Lexend', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.4;}
 
-        /* Ticker */
-        .ticker-wrap {
-            background: var(--primary-dark);
-            padding: 8px 0;
-            overflow: hidden;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1100;
-        }
-        .ticker-track {
-            display: flex;
-            gap: 3.5rem;
-            animation: tick 40s linear infinite;
-            white-space: nowrap;
-        }
-        .ticker-track span { font-size: 0.75rem; color: rgba(255,255,255,0.88); font-weight: 500; }
-        .ticker-track span i { color: var(--primary-soft); margin-right: 5px; }
-        @keyframes tick {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
+/* Ticker */
+.ticker{background:var(--red-d);padding:7px 0;overflow:hidden;position:fixed;top:0;width:100%;z-index:1100;border-bottom:1px solid rgba(255,82,82,0.2);}
+.ticker-inner{display:flex;gap:4rem;animation:ticker 50s linear infinite;white-space:nowrap;}
+.ticker-inner span{font-size:0.72rem;color:rgba(255,255,255,0.7);font-weight:500;letter-spacing:0.3px;}
+.ticker-inner span i{color:var(--amber-l);margin-right:6px;font-size:0.5rem;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        /* Navbar */
-        .navbar {
-            background: rgba(255,255,255,0.98);
-            backdrop-filter: blur(16px);
-            padding: 0.9rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 32px;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .navbar.scrolled {
-            box-shadow: 0 4px 25px rgba(0,0,0,0.06);
-            padding: 0.7rem 5%;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo-icon {
-            width: 38px; height: 38px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            border-radius: 11px;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Outfit', sans-serif;
-            font-weight: 900; color: white; font-size: 1.1rem;
-        }
-        .logo-text { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
-        .logo-text span { color: var(--primary); }
-        .nav-links { display: flex; gap: 1.8rem; align-items: center; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.88rem; transition: color 0.2s; position: relative; }
-        .nav-links a::after {
-            content:''; position: absolute; bottom:-3px; left:0; width:0; height:2px;
-            background: var(--primary); transition: width 0.3s; border-radius: 2px;
-        }
-        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
-        .mobile-menu { display: none; font-size: 1.4rem; cursor: pointer; color: var(--primary); }
+/* Navbar */
+.nav{position:fixed;top:31px;width:100%;z-index:1000;transition:all 0.4s;}
+.nav-inner{max-width:1320px;margin:0 auto;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav.scrolled .nav-inner{background:rgba(10,10,11,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.75rem 2rem;}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--red),var(--amber));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:1rem;position:relative;overflow:hidden;}
+.logo-mark::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);}
+.logo-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);letter-spacing:-0.3px;}
+.logo-name em{color:var(--red-l);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:0.25rem;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--card);}
+.nav-post{background:var(--red)!important;color:#fff!important;padding:9px 20px!important;border-radius:50px!important;font-weight:600!important;transition:all 0.2s!important;}
+.nav-post:hover{background:var(--red-d)!important;transform:translateY(-1px);box-shadow:0 4px 20px var(--glow)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all 0.3s;}
 
-        /* Page Header */
-        .page-header {
-            padding: 9rem 5% 3rem;
-            margin-top: 32px;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-        .page-header::before {
-            content: '';
-            position: absolute;
-            top: -50%; right: -10%;
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, rgba(255,171,145,0.2) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .page-header h1 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: white;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        .page-header p {
-            color: rgba(255,255,255,0.9);
-            font-size: 1rem;
-            position: relative;
-            z-index: 1;
-        }
+/* Page Header */
+.page-header{padding:8rem 2rem 3rem;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 0%,black 30%,transparent 80%);}
+.header-glow{position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(198,40,40,0.12) 0%,transparent 65%);pointer-events:none;}
+.page-header-inner{max-width:1320px;margin:0 auto;position:relative;z-index:1;text-align:center;}
+.page-header h1{font-family:'Syne',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;}
+.page-header h1 span{color:var(--red-l);}
+.page-header p{color:var(--text3);font-size:0.9rem;margin-top:0.5rem;}
 
-        /* Category Filter */
-        .category-bar {
-            padding: 1.5rem 5%;
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 100px;
-            z-index: 90;
-        }
-        .category-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-        .category-chip {
-            padding: 8px 20px;
-            border: 1.5px solid var(--border);
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            background: var(--white);
-            color: var(--muted);
-            transition: all 0.2s;
-        }
-        .category-chip:hover, .category-chip.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
+/* Category Filter */
+.category-bar{max-width:1320px;margin:0 auto 2rem;padding:0 2rem;}
+.category-inner{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;}
+.category-chip{background:var(--card);border:1px solid var(--border);border-radius:50px;padding:10px 24px;font-size:0.85rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;}
+.category-chip i{font-size:0.8rem;}
+.category-chip:hover,.category-chip.active{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
 
-        /* Blog Grid */
-        .blog-container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 3rem 5%;
-        }
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-            gap: 2rem;
-        }
+/* Blog Grid */
+.blog-container{max-width:1320px;margin:0 auto;padding:0 2rem 4rem;}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:2rem;}
 
-        /* Blog Card */
-        .blog-card {
-            background: var(--white);
-            border-radius: 20px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: all 0.3s;
-        }
-        .blog-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 35px rgba(216,67,21,0.1);
-            border-color: var(--primary-soft);
-        }
-        .blog-image {
-            height: 220px;
-            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-        .blog-image i {
-            font-size: 4rem;
-            color: rgba(255,255,255,0.9);
-            transition: transform 0.3s;
-        }
-        .blog-card:hover .blog-image i {
-            transform: scale(1.1);
-        }
-        .blog-category {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: var(--primary);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-        .blog-content {
-            padding: 1.5rem;
-        }
-        .blog-meta {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 0.8rem;
-            font-size: 0.75rem;
-            color: var(--muted);
-        }
-        .blog-meta i {
-            color: var(--primary);
-            margin-right: 4px;
-        }
-        .blog-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 0.8rem;
-            line-height: 1.4;
-        }
-        .blog-excerpt {
-            color: var(--muted);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-        .read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: gap 0.2s;
-        }
-        .read-more:hover {
-            gap: 10px;
-            color: var(--primary-dark);
-        }
+/* Blog Card */
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:24px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.blog-card:hover{transform:translateY(-6px);border-color:rgba(198,40,40,0.3);box-shadow:0 20px 40px rgba(0,0,0,0.3);}
+.blog-image{height:200px;background:linear-gradient(135deg,var(--bg3),var(--card2));position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.blog-image i{font-size:3.5rem;color:var(--red-l);opacity:0.4;transition:all 0.3s;}
+.blog-card:hover .blog-image i{transform:scale(1.1);opacity:0.6;}
+.blog-category{position:absolute;top:1rem;left:1rem;background:var(--red);color:#fff;padding:4px 14px;border-radius:50px;font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.blog-content{padding:1.5rem;}
+.blog-meta{display:flex;gap:1rem;margin-bottom:0.8rem;font-size:0.72rem;color:var(--text3);}
+.blog-meta i{color:var(--red-l);margin-right:4px;}
+.blog-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--text);margin-bottom:0.8rem;line-height:1.4;}
+.blog-excerpt{color:var(--text2);font-size:0.85rem;line-height:1.6;margin-bottom:1rem;}
+.read-more{display:inline-flex;align-items:center;gap:6px;color:var(--red-l);font-size:0.85rem;font-weight:600;text-decoration:none;transition:gap 0.2s;}
+.read-more:hover{gap:10px;}
 
-        /* Modal for Blog Post */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(5px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 1rem;
-        }
-        .modal-overlay.open {
-            display: flex;
-        }
-        .modal-box {
-            background: var(--white);
-            border-radius: 24px;
-            max-width: 700px;
-            width: 100%;
-            max-height: 85vh;
-            overflow-y: auto;
-            animation: popIn 0.3s ease;
-        }
-        @keyframes popIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        .modal-header {
-            padding: 1.5rem 1.5rem 0.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            background: var(--white);
-            z-index: 1;
-        }
-        .modal-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-        }
-        .modal-close {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: none;
-            background: var(--bg);
-            cursor: pointer;
-            font-size: 1rem;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .modal-close:hover {
-            background: var(--border);
-        }
-        .modal-body {
-            padding: 0.5rem 1.5rem 1.5rem;
-        }
-        .modal-body h3 {
-            color: var(--primary);
-            margin: 1rem 0 0.5rem;
-        }
-        .modal-body p {
-            color: var(--muted);
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-        .modal-body ul {
-            margin: 1rem 0;
-            padding-left: 1.5rem;
-            color: var(--muted);
-        }
-        .modal-body li {
-            margin-bottom: 0.5rem;
-        }
+/* Modal for Blog Post */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(12px);z-index:3000;justify-content:center;align-items:center;padding:1.5rem;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--card2);border:1px solid var(--border2);border-radius:28px;max-width:720px;width:100%;max-height:85vh;overflow-y:auto;animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{padding:1.5rem 1.5rem 0.5rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--card2);z-index:1;border-bottom:1px solid var(--border);margin-bottom:0;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--text);}
+.modal-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;color:var(--text2);font-size:1rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.modal-body{padding:1rem 1.5rem 1.8rem;}
+.modal-meta{display:flex;gap:1.5rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.modal-meta span{font-size:0.8rem;color:var(--text3);display:flex;align-items:center;gap:6px;}
+.modal-meta i{color:var(--red-l);}
+.modal-body h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--red-l);margin:1.2rem 0 0.6rem;}
+.modal-body p{color:var(--text2);font-size:0.9rem;line-height:1.75;margin-bottom:1rem;}
+.modal-body ul,.modal-body ol{margin:1rem 0;padding-left:1.5rem;color:var(--text2);}
+.modal-body li{margin-bottom:0.5rem;font-size:0.88rem;}
+.modal-body strong{color:var(--text);}
+.modal-share{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;gap:1rem;justify-content:flex-end;}
+.modal-share a{width:38px;height:38px;border-radius:50%;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);text-decoration:none;transition:all 0.2s;}
+.modal-share a:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
 
-        /* Footer */
-        .footer {
-            background: var(--primary-dark);
-            color: rgba(255,255,255,0.7);
-            padding: 3rem 5% 1.5rem;
-            margin-top: 2rem;
-        }
-        .footer-inner {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1fr;
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-        .footer-brand .logo { margin-bottom: 1rem; display: inline-flex; }
-        .footer-brand .logo-text { color: white; }
-        .footer-brand p { font-size: 0.85rem; line-height: 1.6; max-width: 260px; margin-bottom: 1rem; color: rgba(255,255,255,0.75); }
-        .social-row { display: flex; gap: 0.7rem; }
-        .social-btn {
-            width: 36px; height: 36px;
-            background: rgba(255,255,255,0.12);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.8);
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .social-btn:hover { background: var(--primary-light); color: white; transform: translateY(-2px); }
-        .footer-col h4 { color: white; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 1rem; }
-        .footer-col a { display: block; color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; margin-bottom: 0.5rem; transition: color 0.2s; }
-        .footer-col a:hover { color: var(--primary-soft); }
-        .footer-col p { font-size: 0.85rem; margin-bottom: 0.5rem; color: rgba(255,255,255,0.65); }
-        .footer-col p i { color: var(--primary-soft); margin-right: 6px; }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            font-size: 0.8rem;
-        }
+/* Footer */
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 2rem 2rem;margin-top:2rem;}
+.footer-inner{max-width:1320px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2rem;}
+.ft-brand p{font-size:0.82rem;color:var(--text3);line-height:1.6;max-width:260px;margin:1rem 0 1rem;}
+.ft-socials{display:flex;gap:0.6rem;}
+.ft-social{width:34px;height:34px;background:var(--card);border:1px solid var(--border);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:0.85rem;text-decoration:none;transition:all 0.2s;}
+.ft-social:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
+.ft-col h4{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:1rem;}
+.ft-col a{display:block;color:var(--text3);text-decoration:none;font-size:0.8rem;margin-bottom:0.4rem;transition:color 0.2s;}
+.ft-col a:hover{color:var(--text);}
+.ft-col p{font-size:0.8rem;color:var(--text3);margin-bottom:0.4rem;}
+.ft-col p i{color:var(--red-l);margin-right:6px;width:16px;}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;font-size:0.75rem;color:var(--text3);}
 
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-        }
-        @media (max-width: 768px) {
-            .navbar { padding: 0.8rem 4%; }
-            .nav-links { display: none; }
-            .mobile-menu { display: block; }
-            .nav-links.open {
-                display: flex; flex-direction: column;
-                position: absolute; top: 62px; left: 0;
-                width: 100%; background: white;
-                padding: 1rem 4%; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-                gap: 1rem;
-            }
-            .page-header { padding: 7rem 4% 2rem; }
-            .page-header h1 { font-size: 1.8rem; }
-            .category-bar { top: 88px; }
-            .blog-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-            .blog-container { padding: 2rem 4%; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-        }
-    </style>
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* Empty State */
+.empty-state{text-align:center;padding:4rem;color:var(--text3);grid-column:1/-1;}
+.empty-state i{font-size:3.5rem;color:var(--border);margin-bottom:1rem;display:block;}
+
+/* Responsive */
+@media(max-width:1024px){
+  .blog-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;width:100%;background:var(--bg2);border:1px solid var(--border);padding:1rem 1.5rem;gap:0.25rem;}
+  .page-header{padding:7rem 1.5rem 2rem;}
+  .category-bar{padding:0 1rem;margin-bottom:1.5rem;}
+  .blog-container{padding:0 1rem 3rem;}
+  .blog-grid{grid-template-columns:1fr;gap:1.2rem;}
+  .modal-box{max-width:95%;}
+  .modal-body{padding:1rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.5rem;}
+}
+</style>
 </head>
 <body>
 
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
 <!-- TICKER -->
-<div class="ticker-wrap">
-    <div class="ticker-track">
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 1000+ Verified Tutors Across 30+ Areas</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 500+ Active Tuition Posts Right Now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Free Registration for Tutors & Students</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24-Hour Fast Matching Guarantee</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 2000+ Happy Families Served</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 30+ Areas Covered in Dhaka City</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Expert Tips & Guides for Tutors</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 1000+ Verified Tutors Across 30+ Areas</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 500+ Active Tuition Posts Right Now</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Free Registration for Tutors & Students</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 24-Hour Fast Matching Guarantee</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 2000+ Happy Families Served</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> 30+ Areas Covered in Dhaka City</span>
-        <span><i class="fas fa-circle" style="font-size:.45rem"></i> Expert Tips & Guides for Tutors</span>
-    </div>
+<div class="ticker">
+  <div class="ticker-inner">
+    <span><i class="fas fa-circle"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
+    <span><i class="fas fa-circle"></i> 1000+ Verified Tutors Across 30+ Areas</span>
+    <span><i class="fas fa-circle"></i> 500+ Active Tuition Posts Right Now</span>
+    <span><i class="fas fa-circle"></i> Free Registration for Tutors & Students</span>
+    <span><i class="fas fa-circle"></i> 24-Hour Fast Matching Guarantee</span>
+    <span><i class="fas fa-circle"></i> Expert Tips & Guides for Tutors</span>
+    <span><i class="fas fa-circle"></i> 2000+ Happy Families Served</span>
+    <span><i class="fas fa-circle"></i> Rajdhani Tuition Media — #1 Trusted Platform in Dhaka</span>
+    <span><i class="fas fa-circle"></i> 1000+ Verified Tutors Across 30+ Areas</span>
+    <span><i class="fas fa-circle"></i> 500+ Active Tuition Posts Right Now</span>
+    <span><i class="fas fa-circle"></i> Free Registration for Tutors & Students</span>
+    <span><i class="fas fa-circle"></i> 24-Hour Fast Matching Guarantee</span>
+    <span><i class="fas fa-circle"></i> Expert Tips & Guides for Tutors</span>
+    <span><i class="fas fa-circle"></i> 2000+ Happy Families Served</span>
+  </div>
 </div>
 
 <!-- NAVBAR -->
-<nav class="navbar" id="navbar">
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
     <a href="index.html" class="logo">
-        <div class="logo-icon">R</div>
-        <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
+      <div class="logo-mark">R</div>
+      <span class="logo-name">Rajdhani <em>Tuition</em></span>
     </a>
     <div class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="tuition.html">Tuition Posts</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+      <a href="index.html">Home</a>
+      <a href="tuition.html">Posts</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://forms.gle/WBhgskvTd78Q3Yaw8" target="_blank" class="nav-post"><i class="fas fa-plus"></i> Post Tuition</a>
     </div>
-    <div class="mobile-menu" onclick="toggleNav()"><i class="fas fa-bars"></i></div>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
 </nav>
 
 <!-- PAGE HEADER -->
-<div class="page-header" data-aos="fade-up">
-    <h1>📝 Our Blog</h1>
+<div class="page-header">
+  <div class="header-glow"></div>
+  <div class="page-header-inner">
+    <h1>📝 <span>Blog</span> & Articles</h1>
     <p>Tips, guides, and updates for tutors and students</p>
+  </div>
 </div>
 
 <!-- CATEGORY FILTER -->
 <div class="category-bar">
-    <div class="category-inner">
-        <button class="category-chip active" data-category="all">All Posts</button>
-        <button class="category-chip" data-category="tips"><i class="fas fa-lightbulb"></i> Tips</button>
-        <button class="category-chip" data-category="guides"><i class="fas fa-book"></i> Guides</button>
-        <button class="category-chip" data-category="updates"><i class="fas fa-megaphone"></i> Updates</button>
-        <button class="category-chip" data-category="success"><i class="fas fa-star"></i> Success Stories</button>
-    </div>
+  <div class="category-inner">
+    <button class="category-chip active" data-category="all"><i class="fas fa-newspaper"></i> All Posts</button>
+    <button class="category-chip" data-category="tips"><i class="fas fa-lightbulb"></i> Tips</button>
+    <button class="category-chip" data-category="guides"><i class="fas fa-book"></i> Guides</button>
+    <button class="category-chip" data-category="updates"><i class="fas fa-megaphone"></i> Updates</button>
+    <button class="category-chip" data-category="success"><i class="fas fa-star"></i> Success Stories</button>
+  </div>
 </div>
 
 <!-- BLOG CONTAINER -->
 <div class="blog-container">
-    <div class="blog-grid" id="blogGrid">
-        <!-- Blog cards will be injected here -->
-    </div>
+  <div class="blog-grid" id="blogGrid">
+    <!-- Loading skeletons -->
+    <div class="blog-card"><div class="blog-image"><i class="fas fa-spinner fa-pulse"></i></div><div class="blog-content"><div class="skel" style="height:12px;width:30%;background:var(--bg3);border-radius:4px;margin-bottom:8px"></div><div class="skel" style="height:20px;width:80%;background:var(--bg3);border-radius:4px;margin-bottom:12px"></div><div class="skel" style="height:60px;width:100%;background:var(--bg3);border-radius:4px"></div></div></div>
+    <div class="blog-card"><div class="blog-image"><i class="fas fa-spinner fa-pulse"></i></div><div class="blog-content"><div class="skel" style="height:12px;width:30%;background:var(--bg3);border-radius:4px;margin-bottom:8px"></div><div class="skel" style="height:20px;width:80%;background:var(--bg3);border-radius:4px;margin-bottom:12px</div><div class="skel" style="height:60px;width:100%;background:var(--bg3);border-radius:4px"></div></div></div>
+  </div>
 </div>
 
 <!-- BLOG MODAL -->
 <div class="modal-overlay" id="blogModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <div class="modal-title" id="modalTitle"></div>
-            <button class="modal-close" onclick="closeBlogModal()"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="modal-body" id="modalBody"></div>
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeBlogModal()"><i class="fas fa-times"></i></button>
     </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
 </div>
 
 <!-- FOOTER -->
 <footer class="footer">
-    <div class="footer-inner">
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex">
-                    <div class="logo-icon">R</div>
-                    <span class="logo-text">Rajdhani <span>Tuition Media</span></span>
-                </a>
-                <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
-                <div class="social-row">
-                    <a href="https://www.facebook.com/share/18Lwyd93w1/" class="social-btn" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://wa.me/8801748914228" class="social-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="mailto:rajdhanituitionmedia@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="tuition.html">Tuition Posts</a>
-                <a href="blog.html">Blog</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact</a>
-            </div>
-            <div class="footer-col">
-                <h4>For Tutors</h4>
-                <a href="index.html#register">Register Free</a>
-                <a href="tuition.html">Browse Posts</a>
-                <a href="blog.html">Tutor Tips</a>
-            </div>
-            <div class="footer-col">
-                <h4>Contact Us</h4>
-                <p><i class="fab fa-whatsapp"></i> +880 1748-914228</p>
-                <p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p>
-                <p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p>
-            </div>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><div class="logo-mark">R</div><span class="logo-name">Rajdhani <em>Tuition</em></span></a>
+        <p>Dhaka's trusted tuition media connecting students with verified home tutors across all areas since 2024.</p>
+        <div class="ft-socials">
+          <a href="https://www.facebook.com/share/18Lwyd93w1/" target="_blank" class="ft-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/8801748914228" target="_blank" class="ft-social"><i class="fab fa-whatsapp"></i></a>
+          <a href="mailto:rajdhanituitionmedia@gmail.com" class="ft-social"><i class="fas fa-envelope"></i></a>
         </div>
-        <div class="footer-bottom">
-            <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
-            <span>Made with <i class="fas fa-heart" style="color:var(--primary-soft)"></i> in Dhaka, Bangladesh</span>
-        </div>
+      </div>
+      <div class="ft-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="tuition.html">Tuition Posts</a><a href="blog.html">Blog</a><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+      <div class="ft-col"><h4>For Tutors</h4><a href="index.html#register">Register Free</a><a href="tuition.html">Browse Posts</a><a href="blog.html">Tutor Tips</a></div>
+      <div class="ft-col"><h4>Contact Us</h4><p><i class="fab fa-whatsapp"></i> +880 1748-914228</p><p><i class="fas fa-envelope"></i> rajdhanituitionmedia@gmail.com</p><p><i class="fab fa-facebook-f"></i> Rajdhani Tuition Media</p></div>
     </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Rajdhani Tuition Media · All Rights Reserved</span>
+      <span>Made with <i class="fas fa-heart" style="color:var(--red-l)"></i> in Dhaka, Bangladesh</span>
+    </div>
+  </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init({ duration: 800, once: true, offset: 100 });
+// Custom cursor
+const cur = document.getElementById('cursor');
+const curR = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx - 5 + 'px'; cur.style.top = my - 5 + 'px'; });
+(function animCur() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; curR.style.left = rx - 19 + 'px'; curR.style.top = ry - 19 + 'px'; requestAnimationFrame(animCur); })();
+document.querySelectorAll('a, button, .category-chip, .ft-social, .blog-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform = 'scale(2)'; curR.style.transform = 'scale(1.5)'; curR.style.borderColor = 'rgba(198,40,40,0.8)'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform = 'scale(1)'; curR.style.transform = 'scale(1)'; curR.style.borderColor = 'rgba(198,40,40,0.5)'; });
+});
 
-    function toggleNav() {
-        document.getElementById('navLinks').classList.toggle('open');
+// Scroll reveal
+const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Navbar scroll
+window.addEventListener('scroll', () => document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 60));
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+
+// Blog Data - 12 Rich Articles
+const blogPosts = [
+  {
+    id: 1,
+    title: "10 Tips to Become a Successful Home Tutor in Dhaka",
+    category: "tips",
+    date: "May 15, 2025",
+    readTime: "6 min read",
+    excerpt: "Discover the proven strategies that top tutors use to build successful tutoring careers in Dhaka. From creating a professional CV to building a strong network.",
+    content: "<p>Becoming a successful home tutor requires more than just subject knowledge. Here are 10 proven tips to help you stand out:</p><ul><li><strong>Create a professional CV and portfolio</strong> - Highlight your qualifications, experience, and teaching style</li><li><strong>Build a strong online presence</strong> - Join tuition media platforms like Rajdhani Tuition Media</li><li><strong>Prepare lesson plans in advance</strong> - Show professionalism and dedication</li><li><strong>Communicate clearly with parents</strong> - Regular updates build trust</li><li><strong>Be punctual and reliable</strong> - Consistency is key to success</li><li><strong>Use modern teaching methods</strong> - Incorporate technology and interactive learning</li><li><strong>Take feedback seriously</strong> - Improve based on student and parent input</li><li><strong>Stay updated with curriculum changes</strong> - Follow the latest syllabus</li><li><strong>Build a referral network</strong> - Happy parents refer other students</li><li><strong>Never stop learning yourself</strong> - Continuous improvement keeps you relevant</li></ul><p>Follow these tips and watch your tutoring career grow with Rajdhani Tuition Media!</p>"
+  },
+  {
+    id: 2,
+    title: "How to Choose the Right Tutor for Your Child",
+    category: "guides",
+    date: "May 10, 2025",
+    readTime: "5 min read",
+    excerpt: "A complete guide for parents to find the perfect tutor for their children's educational needs. What to look for and what to avoid.",
+    content: "<p>Choosing the right tutor is crucial for your child's academic success. Here's what to consider:</p><ul><li><strong>Check the tutor's qualifications and experience</strong> - Verify their educational background</li><li><strong>Look for verified credentials</strong> - Use platforms that verify tutors like Rajdhani Tuition Media</li><li><strong>Take a demo class first</strong> - Assess teaching style and compatibility</li><li><strong>Discuss teaching methodology</strong> - Ensure it matches your child's learning style</li><li><strong>Set clear expectations from the start</strong> - Define goals, schedule, and communication</li><li><strong>Monitor progress regularly</strong> - Track improvements and address issues early</li><li><strong>Maintain open communication</strong> - Regular updates build a strong partnership</li></ul><p>At Rajdhani Tuition Media, we verify every tutor before they join our platform, so you can trust the quality.</p>"
+  },
+  {
+    id: 3,
+    title: "Top 10 Highest Demand Subjects for Home Tutoring in Dhaka",
+    category: "tips",
+    date: "May 5, 2025",
+    readTime: "4 min read",
+    excerpt: "Find out which subjects are most sought after by parents and students in Dhaka. Specialize in these for more tuition opportunities.",
+    content: "<p>Based on our platform data, these subjects have the highest demand in Dhaka:</p><ol><li><strong>Mathematics</strong> (Class 6-10) - Most requested subject across all levels</li><li><strong>Physics</strong> (HSC & O/A Level) - High demand for science students</li><li><strong>English Language & Literature</strong> - Essential for all streams</li><li><strong>Chemistry</strong> (Science group) - Critical for medical aspirants</li><li><strong>Higher Mathematics</strong> - For engineering aspirants</li><li><strong>Biology</strong> - Pre-medical students need strong biology tutors</li><li><strong>Accounting & Business Studies</strong> - Commerce students demand these</li><li><strong>Programming & ICT</strong> - Growing demand for computer skills</li><li><strong>Bengali (First Language)</strong> - Required for all students</li><li><strong>Economics</strong> - Popular among commerce and arts students</li></ol><p>Specializing in these subjects can help you get more tuition opportunities through our platform.</p>"
+  },
+  {
+    id: 4,
+    title: "New Features Launched on Rajdhani Tuition Media",
+    category: "updates",
+    date: "April 28, 2025",
+    readTime: "3 min read",
+    excerpt: "Check out the latest features we've added to make your tutoring experience even better. Enhanced search, direct sharing, and more.",
+    content: "<p>We're excited to announce several new features to improve your experience:</p><ul><li><strong>Enhanced search filters</strong> - Find tuition posts faster with advanced filtering</li><li><strong>Direct WhatsApp sharing</strong> - Share tuition posts directly to WhatsApp</li><li><strong>Priority Pro plan for tutors</strong> - Get your CV seen first by guardians</li><li><strong>Better mobile responsiveness</strong> - Full functionality on all devices</li><li><strong>Faster post loading times</strong> - Optimized API for speed</li><li><strong>Email notifications</strong> - Get alerts for new matching posts</li></ul><p>These features are designed to make tuition matching faster and more efficient. Try them out today!</p>"
+  },
+  {
+    id: 5,
+    title: "From Student to Successful Tutor: Sumaiya's Journey",
+    category: "success",
+    date: "April 20, 2025",
+    readTime: "5 min read",
+    excerpt: "Read the inspiring story of how a university student built a thriving tutoring career while studying full-time at DU.",
+    content: "<p>Meet Sumaiya Akter, a DU student who started tutoring during her 2nd year at Dhaka University. Within 6 months on our platform, she was earning 15,000+ TK per month while studying full-time.</p><p><strong>'Rajdhani Tuition Media helped me get verified leads in my area. The platform is easy to use, and the team is very supportive,'</strong> she says.</p><p>Her advice to new tutors:</p><ul><li>Be patient - good opportunities take time</li><li>Stay professional - treat tutoring as a real job</li><li>Prepare well for every class - students notice dedication</li><li>Build relationships with parents - referrals come from trust</li></ul><p>Today, Sumaiya has 5 regular students and is saving for her master's degree abroad.</p>"
+  },
+  {
+    id: 6,
+    title: "How to Set Your Tutoring Rates Professionally",
+    category: "guides",
+    date: "April 15, 2025",
+    readTime: "4 min read",
+    excerpt: "Learn how to price your tutoring services competitively while ensuring fair compensation for your expertise and time.",
+    content: "<p>Setting the right rates is important for your tutoring business success. Consider these factors:</p><ul><li><strong>Your qualifications and experience</strong> - More experience = higher rates</li><li><strong>The subject difficulty level</strong> - Advanced subjects command premium rates</li><li><strong>Class level</strong> - O/A Level generally pays more than primary level</li><li><strong>Travel distance and time</strong> - Factor in transportation costs</li><li><strong>Number of days per week</strong> - Package discounts for more days</li></ul><p><strong>Average market rates in Dhaka (2025):</strong></p><ul><li>Classes 1-5: 2,000-3,000 TK/month</li><li>Classes 6-8: 2,500-4,000 TK/month</li><li>Classes 9-10: 3,500-5,000 TK/month</li><li>HSC Level: 4,500-7,000 TK/month</li><li>O/A Level: 8,000-15,000 TK/month</li><li>University Level: 10,000-20,000 TK/month</li></ul><p>Remember: Quality tutoring deserves fair compensation. Don't undervalue your expertise!</p>"
+  },
+  {
+    id: 7,
+    title: "Top 5 Mistakes New Tutors Make (And How to Avoid Them)",
+    category: "tips",
+    date: "April 8, 2025",
+    readTime: "5 min read",
+    excerpt: "Avoid these common pitfalls that can hurt your tutoring career. Learn from experienced tutors who have been there.",
+    content: "<p>New tutors often make these mistakes. Here's how to avoid them:</p><ul><li><strong>Not preparing lesson plans</strong> - Always come prepared with structured lessons</li><li><strong>Being too casual with students</strong> - Maintain professional boundaries</li><li><strong>Not communicating with parents</strong> - Regular updates build trust</li><li><strong>Setting rates too low</strong> - Value your expertise appropriately</li><li><strong>Taking too many students at once</strong> - Quality over quantity</li></ul><p>Learn from these mistakes and build a sustainable tutoring career with Rajdhani Tuition Media.</p>"
+  },
+  {
+    id: 8,
+    title: "Parent's Guide: How to Support Your Child's Tutoring Journey",
+    category: "guides",
+    date: "April 1, 2025",
+    readTime: "4 min read",
+    excerpt: "Tips for parents to maximize the benefits of home tutoring. Create the right environment for learning success.",
+    content: "<p>As a parent, your role is crucial in your child's tutoring success. Here's how to help:</p><ul><li><strong>Create a distraction-free study space</strong> - Dedicated area for learning</li><li><strong>Set realistic goals with the tutor</strong> - Clear expectations from both sides</li><li><strong>Communicate regularly with the tutor</strong> - Weekly progress updates</li><li><strong>Encourage consistent attendance</strong> - Regular sessions build momentum</li><li><strong>Provide feedback</strong> - Share what's working and what isn't</li><li><strong>Celebrate improvements</strong> - Positive reinforcement works wonders</li></ul><p>When parents and tutors work together, students achieve the best results.</p>"
+  },
+  {
+    id: 9,
+    title: "The Rise of Online Tutoring: What Dhaka Tutors Need to Know",
+    category: "updates",
+    date: "March 25, 2025",
+    readTime: "4 min read",
+    excerpt: "How online tutoring is changing the education landscape in Dhaka. Opportunities and challenges for local tutors.",
+    content: "<p>Online tutoring is growing rapidly in Dhaka. Here's what tutors need to know:</p><ul><li><strong>Digital literacy is essential</strong> - Learn Zoom, Google Meet, and online whiteboards</li><li><strong>Reliable internet connection</strong> - Invest in quality equipment</li><li><strong>Online teaching methods</strong> - Different from in-person teaching</li><li><strong>Wider reach</strong> - Tutor students across Dhaka without travel</li><li><strong>Flexible scheduling</strong> - More convenience for both parties</li></ul><p>Rajdhani Tuition Media now supports both in-person and online tuition posts. Update your profile to indicate your preference!</p>"
+  },
+  {
+    id: 10,
+    title: "How I Found My Dream Tutor: A Parent's Success Story",
+    category: "success",
+    date: "March 18, 2025",
+    readTime: "3 min read",
+    excerpt: "One parent's experience finding the perfect tutor for their SSC candidate daughter through Rajdhani Tuition Media.",
+    content: "<p>Mrs. Farhana Begum from Dhanmondi shares her experience:</p><p><strong>'I was worried about my daughter's SSC Math preparation. Traditional tuition agencies were expensive and unresponsive. Then I discovered Rajdhani Tuition Media.'</strong></p><p>Within 24 hours of posting her demand, she received 4 tutor applications. After taking demo classes, she found the perfect match - a female BUET student who specialized in SSC Math.</p><p><strong>'My daughter's grades improved from 65% to 85% in just 3 months. The tutor is patient, knowledgeable, and very professional.'</strong></p><p>Mrs. Farhana has since recommended Rajdhani Tuition Media to 5 other parents in her building.</p>"
+  },
+  {
+    id: 11,
+    title: "Essential Classroom Management Skills for Home Tutors",
+    category: "tips",
+    date: "March 10, 2025",
+    readTime: "5 min read",
+    excerpt: "Master the art of managing one-on-one tutoring sessions effectively. Keep students engaged and motivated.",
+    content: "<p>Effective classroom management is crucial for tutoring success:</p><ul><li><strong>Set clear expectations from day one</strong> - Establish rules and routines</li><li><strong>Use positive reinforcement</strong> - Praise effort and improvement</li><li><strong>Keep sessions interactive</strong> - Avoid boring lectures</li><li><strong>Address problems immediately</strong> - Don't let issues escalate</li><li><strong>Build rapport with students</strong> - Show genuine interest in their success</li><li><strong>Be consistent</strong> - Reliable routines build trust</li></ul><p>Good management leads to better learning outcomes and longer student retention.</p>"
+  },
+  {
+    id: 12,
+    title: "How to Prepare for SSC and HSC Exams: A Tutor's Strategy Guide",
+    category: "guides",
+    date: "March 5, 2025",
+    readTime: "6 min read",
+    excerpt: "Comprehensive exam preparation strategies for SSC and HSC tutors. Help your students achieve top grades.",
+    content: "<p>Exam preparation requires strategic planning. Here's a proven framework:</p><h3>3 Months Before Exams:</h3><ul><li>Complete syllabus coverage</li><li>Start chapter-wise revision</li><li>Identify weak areas</li></ul><h3>2 Months Before Exams:</h3><ul><li>Begin practice tests</li><li>Focus on time management</li><li>Work on common mistakes</li></ul><h3>1 Month Before Exams:</h3><ul><li>Full-length mock tests</li><li>Exam strategy and technique</li><li>Stress management tips</li></ul><p>Follow this framework to help your students achieve top results in board exams.</p>"
+  }
+];
+
+let currentCategory = "all";
+let currentPost = null;
+
+function renderBlogPosts(category) {
+  const filtered = category === "all" 
+    ? blogPosts 
+    : blogPosts.filter(post => post.category === category);
+  
+  const grid = document.getElementById("blogGrid");
+  
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><i class="fas fa-newspaper"></i><p>No blog posts found in this category. Check back soon!</p></div>`;
+    return;
+  }
+  
+  // Get icon based on category
+  const getCategoryIcon = (cat) => {
+    switch(cat) {
+      case 'tips': return 'fa-lightbulb';
+      case 'guides': return 'fa-book';
+      case 'updates': return 'fa-megaphone';
+      case 'success': return 'fa-star';
+      default: return 'fa-newspaper';
     }
+  };
+  
+  grid.innerHTML = filtered.map(post => `
+    <div class="blog-card reveal" onclick="openBlogModal(${post.id})">
+      <div class="blog-image">
+        <i class="fas ${getCategoryIcon(post.category)}"></i>
+        <span class="blog-category">${post.category.charAt(0).toUpperCase() + post.category.slice(1)}</span>
+      </div>
+      <div class="blog-content">
+        <div class="blog-meta">
+          <span><i class="fas fa-calendar-alt"></i> ${post.date}</span>
+          <span><i class="fas fa-clock"></i> ${post.readTime}</span>
+        </div>
+        <h3 class="blog-title">${post.title}</h3>
+        <p class="blog-excerpt">${post.excerpt}</p>
+        <span class="read-more">Read Full Article <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>
+  `).join('');
+  
+  // Re-observe new cards
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
 
-    window.addEventListener('scroll', () => {
-        const nav = document.getElementById('navbar');
-        if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
-    });
+function openBlogModal(postId) {
+  currentPost = blogPosts.find(p => p.id === postId);
+  if (currentPost) {
+    document.getElementById("modalTitle").textContent = currentPost.title;
+    
+    const getCategoryIcon = (cat) => {
+      switch(cat) {
+        case 'tips': return 'fa-lightbulb';
+        case 'guides': return 'fa-book';
+        case 'updates': return 'fa-megaphone';
+        case 'success': return 'fa-star';
+        default: return 'fa-newspaper';
+      }
+    };
+    
+    document.getElementById("modalBody").innerHTML = `
+      <div class="modal-meta">
+        <span><i class="fas fa-calendar-alt"></i> ${currentPost.date}</span>
+        <span><i class="fas fa-clock"></i> ${currentPost.readTime}</span>
+        <span><i class="fas fa-tag"></i> ${currentPost.category.charAt(0).toUpperCase() + currentPost.category.slice(1)}</span>
+      </div>
+      ${currentPost.content}
+      <div class="modal-share">
+        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/?text=${encodeURIComponent(currentPost.title + ' - ' + window.location.href)}" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" onclick="copyBlogLink()"><i class="fas fa-link"></i></a>
+      </div>
+    `;
+    document.getElementById("blogModal").classList.add("open");
+  }
+}
 
-    // Blog Data
-    const blogPosts = [
-        {
-            id: 1,
-            title: "10 Tips to Become a Successful Home Tutor in Dhaka",
-            category: "tips",
-            date: "March 15, 2025",
-            readTime: "5 min read",
-            excerpt: "Discover the proven strategies that top tutors use to build successful tutoring careers in Dhaka...",
-            content: "<p>Becoming a successful home tutor requires more than just subject knowledge. Here are 10 proven tips to help you stand out:</p><ul><li>Create a professional CV and portfolio</li><li>Build a strong online presence</li><li>Prepare lesson plans in advance</li><li>Communicate clearly with parents</li><li>Be punctual and reliable</li><li>Use modern teaching methods</li><li>Take feedback seriously</li><li>Stay updated with curriculum changes</li><li>Build a referral network</li><li>Never stop learning yourself</li></ul><p>Follow these tips and watch your tutoring career grow with Rajdhani Tuition Media!</p>"
-        },
-        {
-            id: 2,
-            title: "How to Choose the Right Tutor for Your Child",
-            category: "guides",
-            date: "March 10, 2025",
-            readTime: "6 min read",
-            excerpt: "A complete guide for parents to find the perfect tutor for their children's educational needs...",
-            content: "<p>Choosing the right tutor is crucial for your child's academic success. Here's what to consider:</p><ul><li>Check the tutor's qualifications and experience</li><li>Look for verified credentials</li><li>Take a demo class first</li><li>Discuss teaching methodology</li><li>Set clear expectations from the start</li><li>Monitor progress regularly</li><li>Maintain open communication</li></ul><p>At Rajdhani Tuition Media, we verify every tutor before they join our platform, so you can trust the quality.</p>"
-        },
-        {
-            id: 3,
-            title: "Top 10 Highest Demand Subjects for Home Tutoring",
-            category: "tips",
-            date: "March 5, 2025",
-            readTime: "4 min read",
-            excerpt: "Find out which subjects are most sought after by parents and students in Dhaka...",
-            content: "<p>Based on our platform data, these subjects have the highest demand:</p><ol><li>Mathematics (Class 6-10)</li><li>Physics (HSC level)</li><li>English Language & Literature</li><li>Chemistry (Science group)</li><li>Higher Mathematics</li><li>Biology</li><li>Accounting & Business Studies</li><li>Programming & ICT</li><li>Bangla (First Language)</li><li>Economics</li></ol><p>Specializing in these subjects can help you get more tuition opportunities through our platform.</p>"
-        },
-        {
-            id: 4,
-            title: "New Features Launched on Rajdhani Tuition Media",
-            category: "updates",
-            date: "February 28, 2025",
-            readTime: "3 min read",
-            excerpt: "Check out the latest features we've added to make your tutoring experience even better...",
-            content: "<p>We're excited to announce several new features:</p><ul><li>Enhanced search filters for tuition posts</li><li>Direct WhatsApp sharing for posts</li><li>Priority Pro plan for tutors</li><li>Better mobile responsiveness</li><li>Faster post loading times</li></ul><p>Stay tuned for more updates coming soon!</p>"
-        },
-        {
-            id: 5,
-            title: "From Student to Successful Tutor: A Journey",
-            category: "success",
-            date: "February 20, 2025",
-            readTime: "5 min read",
-            excerpt: "Read the inspiring story of how a university student built a thriving tutoring career...",
-            content: "<p>Meet Sumaiya, a DU student who started tutoring during her 2nd year. Within 6 months on our platform, she was earning 15,000+ TK per month while studying full-time.</p><p>'Rajdhani Tuition Media helped me get verified leads in my area. The platform is easy to use, and the team is very supportive,' she says.</p><p>Her advice to new tutors: 'Be patient, stay professional, and always prepare well for every class.'</p>"
-        },
-        {
-            id: 6,
-            title: "How to Set Your Tutoring Rates Professionally",
-            category: "guides",
-            date: "February 15, 2025",
-            readTime: "4 min read",
-            excerpt: "Learn how to price your tutoring services competitively while ensuring fair compensation...",
-            content: "<p>Setting the right rates is important for your tutoring business. Consider these factors:</p><ul><li>Your qualifications and experience</li><li>The subject difficulty level</li><li>Class level (O/A Level generally pays more)</li><li>Travel distance and time</li><li>Number of days per week</li></ul><p><strong>Average rates in Dhaka:</strong></p><ul><li>Classes 1-5: 2,000-3,000 TK/month</li><li>Classes 6-8: 2,500-4,000 TK/month</li><li>Classes 9-10: 3,500-5,000 TK/month</li><li>HSC Level: 4,500-7,000 TK/month</li><li>O/A Level: 8,000-15,000 TK/month</li></ul>"
-        }
-    ];
+function copyBlogLink() {
+  navigator.clipboard.writeText(window.location.href);
+  alert('✅ Link copied! Share it with others.');
+}
 
-    let currentCategory = "all";
+function closeBlogModal() {
+  document.getElementById("blogModal").classList.remove("open");
+}
 
-    function renderBlogPosts(category) {
-        const filtered = category === "all" 
-            ? blogPosts 
-            : blogPosts.filter(post => post.category === category);
-        
-        const grid = document.getElementById("blogGrid");
-        
-        if (filtered.length === 0) {
-            grid.innerHTML = `<div style="text-align:center; padding:3rem; color:var(--muted); grid-column:1/-1;">
-                <i class="fas fa-newspaper" style="font-size:3rem; margin-bottom:1rem; display:block;"></i>
-                <p>No blog posts found in this category. Check back soon!</p>
-            </div>`;
-            return;
-        }
-        
-        grid.innerHTML = filtered.map(post => `
-            <div class="blog-card" data-aos="fade-up" data-aos-delay="0">
-                <div class="blog-image">
-                    <i class="fas ${post.category === 'tips' ? 'fa-lightbulb' : post.category === 'guides' ? 'fa-book' : post.category === 'updates' ? 'fa-megaphone' : 'fa-star'}"></i>
-                    <span class="blog-category">${post.category.charAt(0).toUpperCase() + post.category.slice(1)}</span>
-                </div>
-                <div class="blog-content">
-                    <div class="blog-meta">
-                        <span><i class="fas fa-calendar-alt"></i> ${post.date}</span>
-                        <span><i class="fas fa-clock"></i> ${post.readTime}</span>
-                    </div>
-                    <h3 class="blog-title">${post.title}</h3>
-                    <p class="blog-excerpt">${post.excerpt}</p>
-                    <a href="#" class="read-more" onclick="openBlogModal(${post.id}); return false;">Read Full Article <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        `).join('');
-    }
+// Category Filter Event Listeners
+document.querySelectorAll(".category-chip").forEach(chip => {
+  chip.addEventListener("click", function() {
+    document.querySelectorAll(".category-chip").forEach(c => c.classList.remove("active"));
+    this.classList.add("active");
+    currentCategory = this.dataset.category;
+    renderBlogPosts(currentCategory);
+  });
+});
 
-    function openBlogModal(postId) {
-        const post = blogPosts.find(p => p.id === postId);
-        if (post) {
-            document.getElementById("modalTitle").textContent = post.title;
-            document.getElementById("modalBody").innerHTML = `
-                <div style="margin-bottom:1rem; color:var(--muted); font-size:0.85rem;">
-                    <span><i class="fas fa-calendar-alt"></i> ${post.date}</span>
-                    <span style="margin-left:1rem;"><i class="fas fa-clock"></i> ${post.readTime}</span>
-                    <span style="margin-left:1rem;"><i class="fas fa-tag"></i> ${post.category.charAt(0).toUpperCase() + post.category.slice(1)}</span>
-                </div>
-                ${post.content}
-                <hr style="margin:1.5rem 0; border-color:var(--border);">
-                <p style="font-size:0.85rem;"><i class="fas fa-share-alt"></i> Share this article with fellow tutors and students!</p>
-            `;
-            document.getElementById("blogModal").classList.add("open");
-        }
-    }
+// Close modal on outside click
+document.getElementById("blogModal").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeBlogModal();
+});
 
-    function closeBlogModal() {
-        document.getElementById("blogModal").classList.remove("open");
-    }
-
-    // Category Filter Event Listeners
-    document.querySelectorAll(".category-chip").forEach(chip => {
-        chip.addEventListener("click", function() {
-            document.querySelectorAll(".category-chip").forEach(c => c.classList.remove("active"));
-            this.classList.add("active");
-            currentCategory = this.dataset.category;
-            renderBlogPosts(currentCategory);
-        });
-    });
-
-    // Close modal on outside click
-    document.getElementById("blogModal").addEventListener("click", (e) => {
-        if (e.target === e.currentTarget) closeBlogModal();
-    });
-
-    // Initial render
-    renderBlogPosts("all");
+// Initial render
+renderBlogPosts("all");
 </script>
 </body>
 </html>
